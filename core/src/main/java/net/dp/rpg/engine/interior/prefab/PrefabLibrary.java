@@ -9,7 +9,6 @@ import net.dp.rpg.engine.interior.corpus.CorpusIssue;
 import net.dp.rpg.engine.interior.corpus.CorpusSample;
 
 public final class PrefabLibrary {
-
   private final Map<String, List<Prefab>> byGroup;
 
   private PrefabLibrary(Map<String, List<Prefab>> byGroup) {

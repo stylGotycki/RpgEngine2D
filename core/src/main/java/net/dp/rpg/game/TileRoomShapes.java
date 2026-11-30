@@ -1,5 +1,7 @@
 package net.dp.rpg.game;
 
+import java.util.ArrayList;
+import java.util.List;
 import net.dp.rpg.engine.tile.TileGrid;
 import net.dp.rpg.engine.tile.TileMapData;
 import net.dp.rpg.engine.tile.exception.InvalidRoomShapeException;
@@ -7,12 +9,7 @@ import net.dp.rpg.engine.tile.room.RoomCell;
 import net.dp.rpg.engine.tile.room.RoomGeometry;
 import net.dp.rpg.engine.tile.room.RoomShape;
 
-import java.util.ArrayList;
-import java.util.List;
-
-public final class TileRoomShapes
-{
-
+public final class TileRoomShapes {
   public static final String SHAPE_PROPERTY = "roomCells";
 
   private static final String ROW_SEPARATOR = "|";
@@ -50,8 +47,7 @@ public final class TileRoomShapes
     int across = map.width() / RoomGeometry.CELL_WIDTH;
     int down = map.height() / RoomGeometry.CELL_HEIGHT;
 
-    if (across < 1 || down < 1
-        || map.width() % RoomGeometry.CELL_WIDTH != 0
+    if (across < 1 || down < 1 || map.width() % RoomGeometry.CELL_WIDTH != 0
         || map.height() % RoomGeometry.CELL_HEIGHT != 0) {
       throw new InvalidRoomShapeException("Map is %dx%d tiles, which is not a whole number of %dx%d cells"
           .formatted(map.width(), map.height(), RoomGeometry.CELL_WIDTH, RoomGeometry.CELL_HEIGHT));

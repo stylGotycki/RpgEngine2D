@@ -4,10 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-// Simon says: a new random sequence on every start, never the same plate twice in a row; one
-// wrong plate ends the attempt.
 public final class SequenceGame {
-
   public enum Result {
     IGNORED,
     CORRECT,

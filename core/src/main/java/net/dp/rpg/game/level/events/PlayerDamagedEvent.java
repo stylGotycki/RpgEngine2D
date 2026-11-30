@@ -4,7 +4,6 @@ import net.dp.rpg.engine.systems.gameEvent.GameEvent;
 import net.dp.rpg.game.TileRoom;
 
 public class PlayerDamagedEvent implements GameEvent {
-
   public float amount;
 
   public String source;

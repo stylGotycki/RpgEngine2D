@@ -13,7 +13,6 @@ import net.dp.rpg.engine.tile.room.RoomEdge;
 import net.dp.rpg.engine.tile.room.RoomGeometry;
 
 final class FloorOverlays {
-
   private static final Color ROUTE = new Color(0.2f, 0.9f, 0.95f, 0.45f);
 
   private static final Color SELECTION = new Color(1f, 1f, 1f, 0.95f);

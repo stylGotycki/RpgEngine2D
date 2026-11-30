@@ -9,13 +9,11 @@ import net.dp.rpg.engine.interior.corpus.PrefabRegion;
 import net.dp.rpg.engine.interior.corpus.Zone;
 import net.dp.rpg.engine.tile.TileGrid;
 import net.dp.rpg.engine.tile.TileLayer;
-import net.dp.rpg.engine.tile.TileLayerKind;
 import net.dp.rpg.engine.tile.TileMapObject;
 import net.dp.rpg.engine.tile.room.Direction;
 import net.dp.rpg.engine.tile.tiled.TiledAxis;
 
 public final class PrefabExtractor {
-
   public static final String ANCHOR_PROPERTY = "anchor";
 
   public static final String FLIPPABLE_PROPERTY = "flippable";
@@ -37,8 +35,7 @@ public final class PrefabExtractor {
     return prefabs;
   }
 
-  private static Prefab extractOne(CorpusSample sample, PrefabRegion region,
-                                   List<CorpusIssue> issues) {
+  private static Prefab extractOne(CorpusSample sample, PrefabRegion region, List<CorpusIssue> issues) {
     TileGrid ground = cut(sample.ground().grid(), region);
     TileGrid details = sample.details().map(TileLayer::grid).map(grid -> cut(grid, region))
         .orElse(new TileGrid(region.width(), region.height()));
@@ -47,8 +44,8 @@ public final class PrefabExtractor {
     double weight = readWeight(sample, region, issues);
     List<TileMapObject> localObjects = translate(region);
 
-    return new Prefab(region.group(), sample.source(), region.width(), region.height(), ground,
-        details, anchor.anchor(), anchor.facing(), flippable, weight, localObjects);
+    return new Prefab(region.group(), sample.source(), region.width(), region.height(), ground, details,
+        anchor.anchor(), anchor.facing(), flippable, weight, localObjects);
   }
 
   private record AnchorAndFacing(PrefabAnchor anchor, Direction facing) {
@@ -67,15 +64,13 @@ public final class PrefabExtractor {
   }
 
   private static List<TileMapObject> translate(PrefabRegion region) {
-    return region.objects().stream()
-        .map(object -> new TileMapObject(object.id(), object.name(), object.type(),
-            object.x() - region.x(), object.y() - region.y(), object.width(), object.height(),
-            object.properties()))
+    return region
+        .objects().stream().map(object -> new TileMapObject(object.id(), object.name(), object.type(),
+            object.x() - region.x(), object.y() - region.y(), object.width(), object.height(), object.properties()))
         .toList();
   }
 
-  private static AnchorAndFacing readAnchor(CorpusSample sample, PrefabRegion region,
-                                            List<CorpusIssue> issues) {
+  private static AnchorAndFacing readAnchor(CorpusSample sample, PrefabRegion region, List<CorpusIssue> issues) {
     Object declared = region.properties().get(ANCHOR_PROPERTY);
     Direction wallSide = wallSideOf(sample, region);
 
@@ -86,8 +81,7 @@ public final class PrefabExtractor {
         anchor = PrefabAnchor.of(text);
       } catch (IllegalArgumentException exception) {
         issues.add(CorpusIssue.warningAt(sample.source(), region.x(), tiledTop(sample, region),
-            "PREFAB '%s': %s; defaulting to ANY".formatted(region.group(),
-                exception.getMessage())));
+            "PREFAB '%s': %s; defaulting to ANY".formatted(region.group(), exception.getMessage())));
 
         return new AnchorAndFacing(PrefabAnchor.ANY, null);
       }
@@ -121,8 +115,7 @@ public final class PrefabExtractor {
     return found;
   }
 
-  private static boolean touchesWall(CorpusSample sample, PrefabRegion region,
-                                     Direction direction) {
+  private static boolean touchesWall(CorpusSample sample, PrefabRegion region, Direction direction) {
     boolean vertical = direction.isVertical();
     int fixed = switch (direction) {
       case NORTH -> region.y() + region.height();
@@ -156,8 +149,7 @@ public final class PrefabExtractor {
     return !Boolean.FALSE.equals(declared);
   }
 
-  private static double readWeight(CorpusSample sample, PrefabRegion region,
-                                   List<CorpusIssue> issues) {
+  private static double readWeight(CorpusSample sample, PrefabRegion region, List<CorpusIssue> issues) {
     Object declared = region.properties().get(WEIGHT_PROPERTY);
 
     if (declared == null) {
@@ -169,8 +161,8 @@ public final class PrefabExtractor {
     }
 
     issues.add(CorpusIssue.warningAt(sample.source(), region.x(), tiledTop(sample, region),
-        "PREFAB '%s' has a non-positive weight '%s'; defaulting to %.1f".formatted(region.group(),
-            declared, DEFAULT_WEIGHT)));
+        "PREFAB '%s' has a non-positive weight '%s'; defaulting to %.1f".formatted(region.group(), declared,
+            DEFAULT_WEIGHT)));
 
     return DEFAULT_WEIGHT;
   }

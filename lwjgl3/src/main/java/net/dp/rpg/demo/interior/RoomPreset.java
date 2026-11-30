@@ -13,11 +13,10 @@ import net.dp.rpg.engine.tile.room.RoomCell;
 import net.dp.rpg.engine.tile.room.RoomEdge;
 
 final class RoomPreset {
-
   static final List<RoomShapeDef> SHAPES = Shapes.ALL;
 
-  static final List<RoomType> TYPES = List.of(RoomType.NORMAL, RoomType.SHOP,
-      RoomType.POWER_FIELD, RoomType.VAULT, RoomType.BOSS);
+  static final List<RoomType> TYPES =
+      List.of(RoomType.NORMAL, RoomType.SHOP, RoomType.POWER_FIELD, RoomType.VAULT, RoomType.BOSS);
 
   private RoomPreset() {
   }

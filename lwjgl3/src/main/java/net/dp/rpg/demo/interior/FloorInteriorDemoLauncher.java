@@ -5,7 +5,6 @@ import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 import net.dp.rpg.engine.lwjgl3.StartupHelper;
 
 public final class FloorInteriorDemoLauncher {
-
   private FloorInteriorDemoLauncher() {
   }
 

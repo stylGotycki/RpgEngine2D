@@ -3,10 +3,7 @@ package net.dp.rpg.engine.puzzle;
 import java.util.ArrayList;
 import java.util.List;
 
-// A puzzle laid out in a room: its area in local tiles (x, y is the bottom-left corner) and the
-// seed its board is generated from. questId is null for a puzzle room's own puzzle.
 public record PuzzleSpec(PuzzleKind kind, int x, int y, long seed, String questId) {
-
   public static final int CIRCUIT_BOARD_WIDTH = 5;
 
   public static final int TOGGLE_BOARD_WIDTH = 4;

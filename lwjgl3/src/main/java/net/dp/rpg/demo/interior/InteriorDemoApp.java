@@ -18,14 +18,7 @@ import net.dp.rpg.engine.tile.debug.TileLogger;
 import net.dp.rpg.engine.tile.exception.TileException;
 import net.dp.rpg.engine.tile.render.TileMapRenderer;
 
-/**
- * Single-room workbench for the interior generator: reroll a seed, cycle through shapes and room
- * types, toggle the zone overlay, and see whether the room came out of the normal pipeline or fell
- * back to the plain emergency room. Everything goes through {@link InteriorGenerator}, the same
- * entry point the whole-floor demo uses.
- */
 public final class InteriorDemoApp extends ApplicationAdapter {
-
   private static final long FIRST_SEED = 20261004L;
 
   private static final float MIN_ZOOM = 0.3f;
@@ -98,11 +91,11 @@ public final class InteriorDemoApp extends ApplicationAdapter {
     camera.zoom = 1f;
 
     if (room.isFallback()) {
-      logger.log("FALLBACK %s/%s seed %d (%s)".formatted(blueprint.variant().id(),
-          blueprint.type(), seed, room.note()));
+      logger
+          .log("FALLBACK %s/%s seed %d (%s)".formatted(blueprint.variant().id(), blueprint.type(), seed, room.note()));
     } else {
-      logger.log("generated %s/%s seed %d: room attempts=%d time=%.2fms".formatted(
-          blueprint.variant().id(), blueprint.type(), seed, room.roomAttempts(), millis));
+      logger.log("generated %s/%s seed %d: room attempts=%d time=%.2fms".formatted(blueprint.variant().id(),
+          blueprint.type(), seed, room.roomAttempts(), millis));
     }
 
     updateTitle();
@@ -197,8 +190,7 @@ public final class InteriorDemoApp extends ApplicationAdapter {
   }
 
   private void handleZoom() {
-    boolean zoomIn = Gdx.input.isKeyJustPressed(Input.Keys.EQUALS)
-        || Gdx.input.isKeyJustPressed(Input.Keys.PLUS);
+    boolean zoomIn = Gdx.input.isKeyJustPressed(Input.Keys.EQUALS) || Gdx.input.isKeyJustPressed(Input.Keys.PLUS);
 
     if (zoomIn) {
       camera.zoom = Math.max(MIN_ZOOM, camera.zoom / ZOOM_STEP);
@@ -229,12 +221,10 @@ public final class InteriorDemoApp extends ApplicationAdapter {
     }
   }
 
-  /** The exported map carries roomCells and roomType, so it is a valid corpus sample as it is. */
   private void exportRoom() {
     try {
       tiles.exportMap(map, PlaceholderMotif.TILESET_ID,
-          "export/interior/room-%s-%d.tmx".formatted(
-              room.blueprint().variant().id(), room.blueprint().seed()));
+          "export/interior/room-%s-%d.tmx".formatted(room.blueprint().variant().id(), room.blueprint().seed()));
 
       logger.log("Exported TMX for seed " + seed);
     } catch (TileException exception) {
@@ -245,10 +235,9 @@ public final class InteriorDemoApp extends ApplicationAdapter {
   private void updateTitle() {
     String status = room.isFallback() ? "FALLBACK" : "attempts=%d".formatted(room.roomAttempts());
 
-    Gdx.graphics.setTitle(
-        "Interior %s/%s seed %d - %s - zones %s - zoom %.2f".formatted(
-            room.blueprint().variant().id(), room.blueprint().type(), seed, status,
-            showZones ? "ON" : "off", camera.zoom)
+    Gdx.graphics
+        .setTitle("Interior %s/%s seed %d - %s - zones %s - zoom %.2f".formatted(room.blueprint().variant().id(),
+            room.blueprint().type(), seed, status, showZones ? "ON" : "off", camera.zoom)
             + " - [LEFT/RIGHT] shape [TAB] type [R] seed [Z] zones [F1/F2] debug [E] export");
   }
 }

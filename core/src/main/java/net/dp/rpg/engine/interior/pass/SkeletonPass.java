@@ -12,7 +12,6 @@ import net.dp.rpg.engine.wfc.WfcResult;
 import net.dp.rpg.engine.wfc.WfcSolver;
 
 public final class SkeletonPass {
-
   private final InteriorModel model;
 
   private final DoorPalette doors;
@@ -23,11 +22,10 @@ public final class SkeletonPass {
 
   private final WfcSolver solver;
 
-  public SkeletonPass(InteriorModel model, DoorPalette doors, WalkableClasses walkable,
-                      PrefabPhase prefabs, int maxAttempts) {
+  public SkeletonPass(InteriorModel model, DoorPalette doors, WalkableClasses walkable, PrefabPhase prefabs,
+      int maxAttempts) {
     if (model == null || doors == null || walkable == null || prefabs == null) {
-      throw new IllegalArgumentException(
-          "Model, door palette, walkable classes and prefab phase must not be null");
+      throw new IllegalArgumentException("Model, door palette, walkable classes and prefab phase must not be null");
     }
 
     this.model = model;
@@ -39,30 +37,26 @@ public final class SkeletonPass {
 
   public Result generate(RoomBlueprint blueprint) {
     RoomCanvas canvas = RoomCanvas.of(blueprint, model, doors);
-    List<TileMapObject> accessPoints =
-        prefabs.apply(canvas, RandomSource.derive(blueprint.seed(), "interior.prefab"));
-    boolean spineOk = spine.apply(canvas, accessPoints,
-        RandomSource.derive(blueprint.seed(), "interior.spine"));
+    List<TileMapObject> accessPoints = prefabs.apply(canvas, RandomSource.derive(blueprint.seed(), "interior.prefab"));
+    boolean spineOk = spine.apply(canvas, accessPoints, RandomSource.derive(blueprint.seed(), "interior.spine"));
 
     if (!spineOk) {
       return new Result(canvas, null, null);
     }
 
-    WfcResult ground = solver.solve(canvas.ground(),
-        attempt -> RandomSource.derive(blueprint.seed(), "interior.ground#" + attempt));
+    WfcResult ground =
+        solver.solve(canvas.ground(), attempt -> RandomSource.derive(blueprint.seed(), "interior.ground#" + attempt));
 
     if (!ground.isSolved()) {
       return new Result(canvas, ground, null);
     }
 
-    TileMapData map =
-        canvas.toMapData(ground.state(), RandomSource.derive(blueprint.seed(), "interior.skin"));
+    TileMapData map = canvas.toMapData(ground.state(), RandomSource.derive(blueprint.seed(), "interior.skin"));
 
     return new Result(canvas, ground, map);
   }
 
   public record Result(RoomCanvas canvas, WfcResult ground, TileMapData map) {
-
     public boolean isSolved() {
       return map != null;
     }

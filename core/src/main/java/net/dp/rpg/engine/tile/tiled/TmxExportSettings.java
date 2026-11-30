@@ -3,7 +3,6 @@ package net.dp.rpg.engine.tile.tiled;
 import net.dp.rpg.engine.tile.tileset.TilesetDefinition;
 
 public record TmxExportSettings(TilesetDefinition tileset, String targetPath, Long variantSeed) {
-
   public TmxExportSettings {
     if (tileset == null) {
       throw new IllegalArgumentException("Target tileset must not be null");

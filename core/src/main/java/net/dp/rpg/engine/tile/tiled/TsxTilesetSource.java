@@ -9,7 +9,6 @@ import net.dp.rpg.engine.tile.tileset.TilesetDefinition;
 import net.dp.rpg.engine.tile.tileset.TilesetSource;
 
 public final class TsxTilesetSource implements TilesetSource {
-
   private final TsxTilesetParser parser = new TsxTilesetParser();
 
   @Override

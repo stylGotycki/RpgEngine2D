@@ -12,9 +12,7 @@ import net.dp.rpg.engine.floor.FloorLayout;
 import net.dp.rpg.engine.floor.graph.RoomNode;
 import net.dp.rpg.engine.puzzle.PuzzleKind;
 
-// What the quests of a floor need in each room, and the goal counts once it has been placed.
 public final class QuestContent {
-
   public record ItemRequest(String questId, String itemId) {
   }
 
@@ -27,7 +25,6 @@ public final class QuestContent {
   private QuestContent() {
   }
 
-  // Least enemies of a tag the room must hold; KILL spreads its count over its rooms.
   public static Map<String, Integer> enemies(List<Quest> quests, int room) {
     Map<String, Integer> needed = new LinkedHashMap<>();
 
@@ -90,7 +87,6 @@ public final class QuestContent {
     return puzzles;
   }
 
-  // The count over the goal's rooms in order, the first rooms taking the remainder.
   private static int share(QuestGoal goal, int room) {
     int position = goal.rooms().indexOf(room);
 
@@ -103,10 +99,7 @@ public final class QuestContent {
     return goal.count() / rooms + (position < goal.count() % rooms ? 1 : 0);
   }
 
-  // Goal counts as placed: KILL counts the target enemies in its rooms, CHALLENGE every enemy
-  // of its room (it means clearing it), COLLECT the quest's items.
-  public static List<Quest> reconcile(List<Quest> quests, FloorLayout layout,
-      FloorContent content) {
+  public static List<Quest> reconcile(List<Quest> quests, FloorLayout layout, FloorContent content) {
     List<Quest> result = new ArrayList<>();
 
     for (Quest quest : quests) {
@@ -120,19 +113,17 @@ public final class QuestContent {
 
           for (ContentSpot spot : content.of(room).spots()) {
             placed += switch (goal.type()) {
-              case KILL -> spot.kind() == ContentKind.ENEMY && spot.tag().equals(goal.target())
-                  ? 1 : 0;
+              case KILL -> spot.kind() == ContentKind.ENEMY && spot.tag().equals(goal.target()) ? 1 : 0;
               case CHALLENGE -> spot.kind() == ContentKind.ENEMY ? 1 : 0;
-              case COLLECT -> spot.kind() == ContentKind.ITEM
-                  && spot.tag().equals(ContentTags.questItem(goal.target()))
+              case COLLECT -> spot.kind() == ContentKind.ITEM && spot.tag().equals(ContentTags.questItem(goal.target()))
                   && quest.id().equals(spot.questId()) ? 1 : 0;
               default -> 0;
             };
           }
         }
 
-        boolean counted = goal.type() == GoalType.KILL || goal.type() == GoalType.CHALLENGE
-            || goal.type() == GoalType.COLLECT;
+        boolean counted =
+            goal.type() == GoalType.KILL || goal.type() == GoalType.CHALLENGE || goal.type() == GoalType.COLLECT;
 
         if (goal.type() == GoalType.PUZZLE) {
           goals.add(placedPuzzle(quest, goal, layout, content));
@@ -147,16 +138,11 @@ public final class QuestContent {
     return result;
   }
 
-  // A tight room may hold another kind of puzzle than the planner chose.
-  private static QuestGoal placedPuzzle(Quest quest, QuestGoal goal, FloorLayout layout,
-      FloorContent content) {
+  private static QuestGoal placedPuzzle(Quest quest, QuestGoal goal, FloorLayout layout, FloorContent content) {
     RoomNode room = layout.graph().rooms().get(goal.rooms().get(0));
 
-    return content.of(room).puzzles().stream()
-        .filter(puzzle -> quest.id().equals(puzzle.questId()))
-        .findFirst()
-        .map(puzzle -> new QuestGoal(goal.id(), goal.type(), puzzle.kind().name(), 1,
-            goal.rooms(), goal.requires()))
+    return content.of(room).puzzles().stream().filter(puzzle -> quest.id().equals(puzzle.questId())).findFirst()
+        .map(puzzle -> new QuestGoal(goal.id(), goal.type(), puzzle.kind().name(), 1, goal.rooms(), goal.requires()))
         .orElse(goal);
   }
 }

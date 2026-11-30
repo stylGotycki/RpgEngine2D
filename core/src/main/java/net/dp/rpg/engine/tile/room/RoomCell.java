@@ -1,7 +1,6 @@
 package net.dp.rpg.engine.tile.room;
 
 public record RoomCell(int x, int y) {
-
   public static final RoomCell ORIGIN = new RoomCell(0, 0);
 
   public RoomCell neighbour(Direction direction) {

@@ -7,7 +7,6 @@ import net.dp.rpg.engine.tile.TileTypeRegistry;
 import net.dp.rpg.engine.tile.tileset.TilesetDefinition;
 
 public final class TmxMapExporter {
-
   private final TmxMapWriter writer;
 
   public TmxMapExporter(TileTypeRegistry typeRegistry) {
@@ -25,8 +24,8 @@ public final class TmxMapExporter {
     target.parent().mkdirs();
     target.writeString(tmx, false, "UTF-8");
 
-    Gdx.app.log("TmxMapExporter", "Exported %dx%d map as '%s' to %s"
-        .formatted(map.width(), map.height(), settings.tileset().id(), target.path()));
+    Gdx.app.log("TmxMapExporter", "Exported %dx%d map as '%s' to %s".formatted(map.width(), map.height(),
+        settings.tileset().id(), target.path()));
 
     return target;
   }

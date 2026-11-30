@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.Map;
 
 public final class DialogueLibrary {
-
   private final Map<String, Dialogue> dialogues = new LinkedHashMap<>();
 
   public DialogueLibrary add(String json) {
@@ -32,14 +31,13 @@ public final class DialogueLibrary {
 
       if (choiceList != null) {
         for (JsonValue choice : choiceList) {
-          choices.add(new DialogueChoice(choice.getString("text"),
-              choice.getString("next", null), choice.getString("action", null)));
+          choices.add(new DialogueChoice(choice.getString("text"), choice.getString("next", null),
+              choice.getString("action", null)));
         }
       }
 
       nodes.put(node.name(), new DialogueNode(node.name(), node.getString("speaker", null),
-          node.getString("text", null), node.getString("next", null),
-          node.getString("action", null), choices));
+          node.getString("text", null), node.getString("next", null), node.getString("action", null), choices));
     }
 
     return new Dialogue(entry.getString("id"), entry.getString("start"), nodes);
@@ -60,8 +58,7 @@ public final class DialogueLibrary {
   }
 
   public List<Dialogue> withPrefix(String prefix) {
-    return dialogues.values().stream().filter(dialogue -> dialogue.id().startsWith(prefix))
-        .toList();
+    return dialogues.values().stream().filter(dialogue -> dialogue.id().startsWith(prefix)).toList();
   }
 
   public List<Dialogue> all() {

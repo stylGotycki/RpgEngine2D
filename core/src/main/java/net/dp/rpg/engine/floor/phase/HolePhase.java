@@ -21,7 +21,6 @@ import net.dp.rpg.engine.tile.room.RoomCell;
 import net.dp.rpg.engine.tile.room.RoomEdge;
 
 public final class HolePhase {
-
   public int fill(FloorGraph graph, FloorContext context) {
     Random holeRandom = context.stream("hole");
     Random shapeRandom = context.stream("holeShape");
@@ -45,8 +44,7 @@ public final class HolePhase {
           continue;
         }
 
-        RoomType type = context.loadout().next(AbilityPhase.HOLE, Math.max(1, remaining),
-            RoomType.VAULT, typeRandom);
+        RoomType type = context.loadout().next(AbilityPhase.HOLE, Math.max(1, remaining), RoomType.VAULT, typeRandom);
         ShapePool pool = context.types().poolFor(type);
 
         if (placeInside(graph, host, cells, type, pool, context, shapeRandom) != null) {
@@ -71,14 +69,12 @@ public final class HolePhase {
     return hosts.stream().mapToInt(host -> host.variant().holeRegions().size()).sum();
   }
 
-  private RoomNode placeInside(FloorGraph graph, RoomNode host, List<RoomCell> region, RoomType type,
-                               ShapePool pool, FloorContext context, Random shapeRandom) {
+  private RoomNode placeInside(FloorGraph graph, RoomNode host, List<RoomCell> region, RoomType type, ShapePool pool,
+      FloorContext context, Random shapeRandom) {
     Set<RoomCell> allowed = new LinkedHashSet<>(region);
     List<RoomShapeDef> candidates = new ArrayList<>();
 
-    pool.entries().stream()
-        .map(ShapePool.ShapeEntry::shape)
-        .filter(shape -> shape.size() <= region.size())
+    pool.entries().stream().map(ShapePool.ShapeEntry::shape).filter(shape -> shape.size() <= region.size())
         .forEach(candidates::add);
     Collections.shuffle(candidates, shapeRandom);
     candidates.sort((first, second) -> Integer.compare(second.size(), first.size()));
@@ -89,8 +85,7 @@ public final class HolePhase {
           for (RoomCell anchor : variant.shape().cells()) {
             RoomCell origin = new RoomCell(target.x() - anchor.x(), target.y() - anchor.y());
 
-            if (!fitsInside(variant, origin, allowed)
-                || !graph.canPlace(variant, origin, context.bounds())) {
+            if (!fitsInside(variant, origin, allowed) || !graph.canPlace(variant, origin, context.bounds())) {
               continue;
             }
 

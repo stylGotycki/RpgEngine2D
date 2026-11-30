@@ -6,9 +6,7 @@ import net.dp.rpg.engine.SceneScript;
 import net.dp.rpg.engine.systems.input.InputListener;
 import net.dp.rpg.game.menu.MenuBuilder;
 
-// Enter on the victory screen goes back to the menu.
 public class VictoryScript extends SceneScript implements InputListener {
-
   @Override
   public void update(float delta) {
   }

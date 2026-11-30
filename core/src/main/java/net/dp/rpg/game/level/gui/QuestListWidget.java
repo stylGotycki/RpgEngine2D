@@ -8,7 +8,6 @@ import java.util.List;
 import net.dp.rpg.game.quest.QuestTracker;
 
 public class QuestListWidget extends Table {
-
   private final QuestTracker quests;
 
   private final Label text;

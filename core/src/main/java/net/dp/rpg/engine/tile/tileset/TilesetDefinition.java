@@ -1,15 +1,12 @@
 package net.dp.rpg.engine.tile.tileset;
 
-import net.dp.rpg.engine.tile.exception.InvalidTilesetException;
-
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import net.dp.rpg.engine.tile.exception.InvalidTilesetException;
 
-public record TilesetDefinition(String id, String sourcePath, String imagePath, int tileWidth,
-                                int tileHeight, int columns, int tileCount, int spacing, int margin,
-                                TilesetBinding binding, Map<String, Object> properties) {
-
+public record TilesetDefinition(String id, String sourcePath, String imagePath, int tileWidth, int tileHeight,
+    int columns, int tileCount, int spacing, int margin, TilesetBinding binding, Map<String, Object> properties) {
   public TilesetDefinition {
     requireText("Tileset id", id);
     requireText("Tileset source path", sourcePath);
@@ -60,12 +57,11 @@ public record TilesetDefinition(String id, String sourcePath, String imagePath, 
   }
 
   private static void validateBindingRange(String id, int tileCount, TilesetBinding binding) {
-    binding.localIdsByTypeId().forEach((typeId, localIds) ->
-        localIds.forEach(localId -> {
-          if (localId >= tileCount) {
-            throw InvalidTilesetException.localIdOutOfRange(id, typeId, localId, tileCount);
-          }
-        }));
+    binding.localIdsByTypeId().forEach((typeId, localIds) -> localIds.forEach(localId -> {
+      if (localId >= tileCount) {
+        throw InvalidTilesetException.localIdOutOfRange(id, typeId, localId, tileCount);
+      }
+    }));
   }
 
   private static Map<String, Object> copyProperties(Map<String, Object> source) {

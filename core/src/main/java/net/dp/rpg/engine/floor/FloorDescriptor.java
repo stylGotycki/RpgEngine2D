@@ -1,7 +1,6 @@
 package net.dp.rpg.engine.floor;
 
 public record FloorDescriptor(String archetypeId, long seed, int attempt, FloorSettings settings) {
-
   public static final int DIRECT = -1;
 
   public FloorDescriptor {

@@ -8,11 +8,7 @@ import net.dp.rpg.engine.floor.FloorArchetype;
 import net.dp.rpg.engine.floor.FloorArchetypes;
 import net.dp.rpg.engine.floor.RandomSource;
 
-// What outlives one floor: the adaptive profile, the session log and the floor being measured.
-// One session is one game: dying ends it, and the next game starts a new session with the
-// neutral profile. Player state (stats, items, health) travels in PlayerCarry.
 public class GameSession {
-
   private final AdaptiveSession adaptive;
 
   private final SessionLog log = new SessionLog();
@@ -48,7 +44,6 @@ public class GameSession {
     return runSeed;
   }
 
-  // The first floor uses the run seed itself, so -Drpg.seed replays it; the others derive theirs.
   public long seedOf(int floor) {
     return floor == 1 ? runSeed : RandomSource.deriveSeed(runSeed, "floor:" + floor);
   }
@@ -78,14 +73,11 @@ public class GameSession {
     log.write(report);
 
     if (Gdx.app != null) {
-      Gdx.app.log("Session", "floor " + report.floor() + " -> " + report.after().values()
-          + ", log " + log.path());
+      Gdx.app.log("Session", "floor " + report.floor() + " -> " + report.after().values() + ", log " + log.path());
     }
     return report;
   }
 
-  // The player died: the floor is logged as abandoned and stops listening. The profile is not
-  // updated, because a new game starts from a new session anyway. Safe to call twice.
   public void abandonFloor() {
     if (collector == null) {
       return;

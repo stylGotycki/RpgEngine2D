@@ -17,7 +17,6 @@ import net.dp.rpg.engine.tile.room.Direction;
 import net.dp.rpg.engine.wfc.WfcGrid;
 
 public final class PrefabPlacer {
-
   private static final int DOOR_CLEARANCE = 1;
 
   private final TileClasses classes;
@@ -37,8 +36,7 @@ public final class PrefabPlacer {
 
     for (Candidate candidate : candidates) {
       if (tryCommit(canvas, candidate)) {
-        return new Placement(prefab, candidate.orientation(), candidate.originX(),
-            candidate.originY());
+        return new Placement(prefab, candidate.orientation(), candidate.originX(), candidate.originY());
       }
     }
 
@@ -58,8 +56,7 @@ public final class PrefabPlacer {
     Direction drawnFacing = prefab.drawnFacing();
 
     for (Direction facing : Direction.values()) {
-      for (PrefabOrientation orientation : PrefabOrientation.allFacing(prefab, drawnFacing,
-          facing)) {
+      for (PrefabOrientation orientation : PrefabOrientation.allFacing(prefab, drawnFacing, facing)) {
         addWallRunCandidates(canvas, orientation, facing, candidates);
       }
     }
@@ -67,8 +64,8 @@ public final class PrefabPlacer {
     return candidates;
   }
 
-  private void addWallRunCandidates(RoomCanvas canvas, PrefabOrientation orientation,
-      Direction facing, List<Candidate> candidates) {
+  private void addWallRunCandidates(RoomCanvas canvas, PrefabOrientation orientation, Direction facing,
+      List<Candidate> candidates) {
     int width = canvas.width();
     int height = canvas.height();
 
@@ -83,8 +80,7 @@ public final class PrefabPlacer {
     }
   }
 
-  private boolean fitsAgainstWall(RoomCanvas canvas, PrefabOrientation orientation,
-      Direction facing, int x, int y) {
+  private boolean fitsAgainstWall(RoomCanvas canvas, PrefabOrientation orientation, Direction facing, int x, int y) {
     if (!fitsInInterior(canvas, orientation, x, y)) {
       return false;
     }
@@ -101,8 +97,7 @@ public final class PrefabPlacer {
     };
   }
 
-  private boolean backRowTouchesWall(RoomCanvas canvas, int fixedX, int fixedY, int span,
-      boolean horizontalSpan) {
+  private boolean backRowTouchesWall(RoomCanvas canvas, int fixedX, int fixedY, int span, boolean horizontalSpan) {
     for (int along = 0; along < span; along++) {
       int x = horizontalSpan ? fixedX + along : fixedX;
       int y = horizontalSpan ? fixedY : fixedY + along;
@@ -118,8 +113,7 @@ public final class PrefabPlacer {
   private List<Candidate> cellCenterCandidates(RoomCanvas canvas, Prefab prefab) {
     List<Candidate> candidates = new ArrayList<>();
 
-    for (PrefabOrientation orientation : PrefabOrientation.allFacing(prefab, Direction.NORTH,
-        Direction.NORTH)) {
+    for (PrefabOrientation orientation : PrefabOrientation.allFacing(prefab, Direction.NORTH, Direction.NORTH)) {
       for (var cell : canvas.blueprint().shape().cells()) {
         int x = cell.centerTileX() - orientation.width() / 2;
         int y = cell.centerTileY() - orientation.height() / 2;
@@ -136,8 +130,7 @@ public final class PrefabPlacer {
   private List<Candidate> anyCandidates(RoomCanvas canvas, Prefab prefab) {
     List<Candidate> candidates = new ArrayList<>();
 
-    for (PrefabOrientation orientation : PrefabOrientation.allFacing(prefab, Direction.NORTH,
-        Direction.NORTH)) {
+    for (PrefabOrientation orientation : PrefabOrientation.allFacing(prefab, Direction.NORTH, Direction.NORTH)) {
       for (int y = 0; y < canvas.height(); y++) {
         for (int x = 0; x < canvas.width(); x++) {
           if (fitsInInterior(canvas, orientation, x, y)) {
@@ -156,10 +149,8 @@ public final class PrefabPlacer {
         int tileX = x + dx;
         int tileY = y + dy;
 
-        if (!canvas.zones().isInside(tileX, tileY)
-            || canvas.zones().zoneAt(tileX, tileY) != Zone.INTERIOR
-            || canvas.ground().isFixed(tileX, tileY)
-            || nearDoorApproach(canvas, tileX, tileY)) {
+        if (!canvas.zones().isInside(tileX, tileY) || canvas.zones().zoneAt(tileX, tileY) != Zone.INTERIOR
+            || canvas.ground().isFixed(tileX, tileY) || nearDoorApproach(canvas, tileX, tileY)) {
           return false;
         }
       }
@@ -225,9 +216,8 @@ public final class PrefabPlacer {
     }
 
     for (TileMapObject object : orientation.objects()) {
-      canvas.addObject(new TileMapObject(object.id(), object.name(), object.type(),
-          object.x() + candidate.originX(), object.y() + candidate.originY(), object.width(),
-          object.height(), object.properties()));
+      canvas.addObject(new TileMapObject(object.id(), object.name(), object.type(), object.x() + candidate.originX(),
+          object.y() + candidate.originY(), object.width(), object.height(), object.properties()));
     }
 
     canvas.addObject(regionOf(candidate));
@@ -247,22 +237,18 @@ public final class PrefabPlacer {
       properties.put(PrefabExtractor.FLIPPABLE_PROPERTY, false);
     }
 
-    return new TileMapObject(0, prefab.group(), CorpusScanner.PREFAB_TYPE, candidate.originX(),
-        candidate.originY(), candidate.orientation().width(), candidate.orientation().height(),
-        properties);
+    return new TileMapObject(0, prefab.group(), CorpusScanner.PREFAB_TYPE, candidate.originX(), candidate.originY(),
+        candidate.orientation().width(), candidate.orientation().height(), properties);
   }
 
   private record Candidate(PrefabOrientation orientation, int originX, int originY) {
   }
 
   public record Placement(Prefab prefab, PrefabOrientation orientation, int originX, int originY) {
-
     public List<TileMapObject> accessPoints() {
-      return orientation.objects().stream()
-          .filter(object -> object.isType(CorpusScanner.ACCESS_TYPE))
-          .map(object -> new TileMapObject(object.id(), object.name(), object.type(),
-              object.x() + originX, object.y() + originY, object.width(), object.height(),
-              object.properties()))
+      return orientation.objects().stream().filter(object -> object.isType(CorpusScanner.ACCESS_TYPE))
+          .map(object -> new TileMapObject(object.id(), object.name(), object.type(), object.x() + originX,
+              object.y() + originY, object.width(), object.height(), object.properties()))
           .toList();
     }
   }

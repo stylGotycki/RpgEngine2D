@@ -2,17 +2,11 @@ package net.dp.rpg.engine.floor.type;
 
 import net.dp.rpg.engine.floor.shape.ShapePool;
 
-public record RoomTypeDefinition(
-    RoomType type,
-    TypePolicy policy,
-    ShapePool shapes,
-    AbilityPhase phase,
-    SlotPreference slot,
-    boolean relocatable) {
-
+public record RoomTypeDefinition(RoomType type, TypePolicy policy, ShapePool shapes, AbilityPhase phase,
+    SlotPreference slot, boolean relocatable) {
   public static RoomTypeDefinition filler(RoomType type, double weight) {
-    return new RoomTypeDefinition(type, new TypePolicy.FillerWeight(weight), null,
-        AbilityPhase.TRUNK, SlotPreference.ANY, false);
+    return new RoomTypeDefinition(type, new TypePolicy.FillerWeight(weight), null, AbilityPhase.TRUNK,
+        SlotPreference.ANY, false);
   }
 
   public ShapePool shapesOr(ShapePool fallback) {

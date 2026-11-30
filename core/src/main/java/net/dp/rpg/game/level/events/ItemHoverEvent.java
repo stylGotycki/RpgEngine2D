@@ -4,7 +4,6 @@ import net.dp.rpg.engine.systems.gameEvent.GameEvent;
 import net.dp.rpg.game.item.ItemDef;
 
 public class ItemHoverEvent implements GameEvent {
-
   public ItemDef item;
 
   public boolean fromShop;

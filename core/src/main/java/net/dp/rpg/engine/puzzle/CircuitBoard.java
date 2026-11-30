@@ -7,10 +7,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
-// Pipes on a grid: the beam enters through the left edge at sourceRow and must
-// leave the right edge at sinkRow. Rotating a piece turns it 90 degrees clockwise.
 public final class CircuitBoard {
-
   public static final int NORTH = 1;
 
   public static final int EAST = 2;
@@ -44,8 +41,7 @@ public final class CircuitBoard {
 
   private final int sinkRow;
 
-  private CircuitBoard(int width, int height, Piece[] pieces, int[] rotations, int sourceRow,
-      int sinkRow) {
+  private CircuitBoard(int width, int height, Piece[] pieces, int[] rotations, int sourceRow, int sinkRow) {
     this.width = width;
     this.height = height;
     this.pieces = pieces;
@@ -55,8 +51,6 @@ public final class CircuitBoard {
     this.sinkRow = sinkRow;
   }
 
-  // A random path from the left edge to the right edge decides the pieces on it; the other
-  // cells get random pieces; then every rotation is scrambled (never left solved).
   public static CircuitBoard generate(int width, int height, Random random) {
     List<int[]> path = path(width, height, random);
     Piece[] pieces = new Piece[width * height];
@@ -76,8 +70,8 @@ public final class CircuitBoard {
       rotations[cell[1] * width + cell[0]] = rotationFor(piece, in | out);
     }
 
-    CircuitBoard board = new CircuitBoard(width, height, pieces, rotations.clone(),
-        path.get(0)[1], path.get(path.size() - 1)[1]);
+    CircuitBoard board =
+        new CircuitBoard(width, height, pieces, rotations.clone(), path.get(0)[1], path.get(path.size() - 1)[1]);
 
     do {
       for (int i = 0; i < pieces.length; i++) {
@@ -188,7 +182,6 @@ public final class CircuitBoard {
     rotations[y * width + x] = (rotations[y * width + x] + 1) % 4;
   }
 
-  // The cells the beam passes through, in order, from the source.
   public List<int[]> powered() {
     List<int[]> cells = new ArrayList<>();
     Set<Integer> seen = new HashSet<>();

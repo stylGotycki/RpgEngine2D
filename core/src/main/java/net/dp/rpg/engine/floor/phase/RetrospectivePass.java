@@ -1,20 +1,18 @@
 package net.dp.rpg.engine.floor.phase;
 
-import net.dp.rpg.engine.floor.type.AbilityPhase;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
 import net.dp.rpg.engine.floor.FloorContext;
+import net.dp.rpg.engine.floor.graph.FloorGraph;
+import net.dp.rpg.engine.floor.graph.RoomNode;
+import net.dp.rpg.engine.floor.type.AbilityPhase;
 import net.dp.rpg.engine.floor.type.Loadout;
 import net.dp.rpg.engine.floor.type.RoomType;
 import net.dp.rpg.engine.floor.type.RoomTypeDefinition;
 import net.dp.rpg.engine.floor.type.SlotPreference;
-import net.dp.rpg.engine.floor.graph.FloorGraph;
-import net.dp.rpg.engine.floor.graph.RoomNode;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Random;
 
 public final class RetrospectivePass {
-
   private static final double MIDPOINT_RATIO = 0.60;
 
   public Result apply(FloorGraph graph, FloorContext context, List<RoomNode> criticalPath) {
@@ -24,7 +22,6 @@ public final class RetrospectivePass {
     for (Loadout.Charge charge : context.loadout().charges(AbilityPhase.RETROSPECTIVE)) {
       int total = charge.remaining();
 
-      // Several rooms of one type spread along the critical path; one keeps the old midpoint.
       for (int index = 0; index < total; index++) {
         RoomNode room = findSlot(graph, context, charge.definition(), criticalPath, index, total);
 
@@ -53,10 +50,7 @@ public final class RetrospectivePass {
     return new Result(List.copyOf(assigned), relocated);
   }
 
-  // After the shops took their dead ends: each remaining dead end off the critical path may end
-  // its branch with a miniboss. Any shape will do, a branch end is rarely an arena.
-  private List<RoomType> deadEndMinibosses(FloorGraph graph, FloorContext context,
-                                           List<RoomNode> criticalPath) {
+  private List<RoomType> deadEndMinibosses(FloorGraph graph, FloorContext context, List<RoomNode> criticalPath) {
     double chance = context.plan().branches().deadEndMinibosses();
     List<RoomType> placed = new ArrayList<>();
 
@@ -67,8 +61,8 @@ public final class RetrospectivePass {
     Random random = context.stream("deadEndMiniboss");
 
     for (RoomNode room : graph.rooms()) {
-      boolean candidate = room.isDeadEnd() && !criticalPath.contains(room)
-          && context.types().definition(room.type()).isFiller();
+      boolean candidate =
+          room.isDeadEnd() && !criticalPath.contains(room) && context.types().definition(room.type()).isFiller();
 
       if (candidate && random.nextDouble() < chance) {
         room.setType(RoomType.MINIBOSS);
@@ -79,7 +73,6 @@ public final class RetrospectivePass {
     return placed;
   }
 
-  // Off the critical path first, so an extra miniboss does not block the way twice.
   private RoomNode anyFiller(FloorGraph graph, FloorContext context, List<RoomNode> criticalPath) {
     RoomNode fallback = null;
 
@@ -99,7 +92,7 @@ public final class RetrospectivePass {
   }
 
   private RoomNode findSlot(FloorGraph graph, FloorContext context, RoomTypeDefinition definition,
-                            List<RoomNode> criticalPath, int index, int total) {
+      List<RoomNode> criticalPath, int index, int total) {
     double ratio = total <= 1 ? MIDPOINT_RATIO : 0.30 + 0.55 * index / (total - 1);
 
     return switch (definition.slot()) {
@@ -109,8 +102,8 @@ public final class RetrospectivePass {
     };
   }
 
-  private RoomNode alongCriticalPath(FloorContext context, RoomTypeDefinition definition,
-                                     List<RoomNode> criticalPath, double ratio) {
+  private RoomNode alongCriticalPath(FloorContext context, RoomTypeDefinition definition, List<RoomNode> criticalPath,
+      double ratio) {
     if (criticalPath.size() < 3) {
       return null;
     }
@@ -135,7 +128,7 @@ public final class RetrospectivePass {
   }
 
   private RoomNode bestBranchTerminal(FloorGraph graph, FloorContext context, RoomTypeDefinition definition,
-                                      List<RoomNode> criticalPath) {
+      List<RoomNode> criticalPath) {
     RoomNode best = null;
     int bestScore = Integer.MIN_VALUE;
 
@@ -166,7 +159,7 @@ public final class RetrospectivePass {
   }
 
   private boolean relocate(FloorGraph graph, FloorContext context, RoomTypeDefinition definition,
-                           List<RoomNode> criticalPath) {
+      List<RoomNode> criticalPath) {
     RoomNode current = null;
 
     for (RoomNode room : graph.rooms()) {

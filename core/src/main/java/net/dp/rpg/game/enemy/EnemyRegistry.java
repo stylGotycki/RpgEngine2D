@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 
 public final class EnemyRegistry {
-
   public static final String PATH = "enemies/enemies.json";
 
   private final Map<String, EnemyDef> enemies = new LinkedHashMap<>();
@@ -19,18 +18,10 @@ public final class EnemyRegistry {
     EnemyRegistry registry = new EnemyRegistry();
 
     for (JsonValue entry : new JsonReader().parse(json).get("enemies")) {
-      EnemyDef enemy = new EnemyDef(
-          entry.getString("id"),
-          entry.getString("name", entry.getString("id")),
-          entry.getString("few", entry.getString("id")),
-          entry.getString("many", entry.getString("id")),
-          entry.getFloat("health"),
-          entry.getFloat("damage"),
-          entry.getFloat("acceleration"),
-          entry.getFloat("size"),
-          entry.getString("sprite"),
-          entry.getFloat("frameTime", 0.1f),
-          entry.getFloat("spriteScale", 1.6f),
+      EnemyDef enemy = new EnemyDef(entry.getString("id"), entry.getString("name", entry.getString("id")),
+          entry.getString("few", entry.getString("id")), entry.getString("many", entry.getString("id")),
+          entry.getFloat("health"), entry.getFloat("damage"), entry.getFloat("acceleration"), entry.getFloat("size"),
+          entry.getString("sprite"), entry.getFloat("frameTime", 0.1f), entry.getFloat("spriteScale", 1.6f),
           entry.getBoolean("boss", false));
 
       if (registry.enemies.put(enemy.id(), enemy) != null) {

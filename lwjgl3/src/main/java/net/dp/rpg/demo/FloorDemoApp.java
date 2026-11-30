@@ -31,7 +31,6 @@ import net.dp.rpg.engine.tile.render.TileMapRenderer;
 import net.dp.rpg.engine.tile.room.RoomGeometry;
 
 public final class FloorDemoApp extends ApplicationAdapter {
-
   private static final String[] TILESET_PATHS = {"tiles/rooms.tsx"};
 
   private static final long FIRST_SEED = 20260928L;
@@ -104,8 +103,8 @@ public final class FloorDemoApp extends ApplicationAdapter {
     sinceStep = 0f;
     playing = true;
 
-    viewport = new FitViewport(RoomGeometry.tileWidth(bounds.width()),
-        RoomGeometry.tileHeight(bounds.height()), camera);
+    viewport =
+        new FitViewport(RoomGeometry.tileWidth(bounds.width()), RoomGeometry.tileHeight(bounds.height()), camera);
     viewport.update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 
     logger.log("%s seed %d: %s".formatted(archetype.id(), seed, layout.summary()));
@@ -224,8 +223,7 @@ public final class FloorDemoApp extends ApplicationAdapter {
 
     file.writeString(FloorJson.write(document), false);
 
-    logger.log("Saved %s (%d rooms, %d doors)".formatted(fileName(), document.rooms().size(),
-        document.doors().size()));
+    logger.log("Saved %s (%d rooms, %d doors)".formatted(fileName(), document.rooms().size(), document.doors().size()));
   }
 
   private void loadFloor() {
@@ -240,9 +238,8 @@ public final class FloorDemoApp extends ApplicationAdapter {
     try {
       FloorRestore.Result restored = FloorRestore.read(FloorJson.read(file.readString()));
 
-      logger.log("Loaded %s: rooms %d of %d, doors %d of %d, quests %d of %d".formatted(
-          fileName(), restored.graph().size(), layout.rooms(),
-          restored.graph().links().size(), layout.graph().links().size(),
+      logger.log("Loaded %s: rooms %d of %d, doors %d of %d, quests %d of %d".formatted(fileName(),
+          restored.graph().size(), layout.rooms(), restored.graph().links().size(), layout.graph().links().size(),
           restored.quests().size(), layout.quests().size()));
 
       restored.warnings().forEach(warning -> logger.log("  warning: " + warning));
@@ -369,8 +366,7 @@ public final class FloorDemoApp extends ApplicationAdapter {
     RoomNode room = rooms.get(focusRoom);
 
     camera.zoom = Math.max(MIN_ZOOM, (float) RoomGeometry.CELL_WIDTH / map.width() * 1.6f);
-    camera.position.set(room.anchor().centerTileX() + 0.5f, room.anchor().centerTileY() + 0.5f,
-        0f);
+    camera.position.set(room.anchor().centerTileX() + 0.5f, room.anchor().centerTileY() + 0.5f, 0f);
 
     updateTitle();
   }
@@ -388,12 +384,11 @@ public final class FloorDemoApp extends ApplicationAdapter {
   private void updateTitle() {
     RoomNode room = layout.graph().rooms().get(focusRoom);
 
-    Gdx.graphics.setTitle(
-        "%s %d - %s %d/%d %s - %d rooms, critical %d, holes %d, quests %d - focus %s %s depth %d - zoom %.2f"
+    Gdx.graphics
+        .setTitle("%s %d - %s %d/%d %s - %d rooms, critical %d, holes %d, quests %d - focus %s %s depth %d - zoom %.2f"
             .formatted(archetype.id(), seed, replay.stage(), replay.step(), replay.totalSteps(),
-                playing ? "playing" : "paused", layout.rooms(), layout.criticalLength(),
-                layout.holeRooms(), layout.quests().size(), room.type(), room.variant().id(),
-                room.depth(), camera.zoom)
+                playing ? "playing" : "paused", layout.rooms(), layout.criticalLength(), layout.holeRooms(),
+                layout.quests().size(), room.type(), room.variant().id(), room.depth(), camera.zoom)
             + " - [TAB] archetype [R] seed [SPACE] play [.] step [ENTER] finish [O] save [L] load [F] fit");
   }
 }

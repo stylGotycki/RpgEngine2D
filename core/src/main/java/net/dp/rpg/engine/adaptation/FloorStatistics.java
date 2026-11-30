@@ -6,13 +6,9 @@ import java.util.Map;
 import java.util.function.ToDoubleFunction;
 import net.dp.rpg.engine.quest.GoalType;
 
-// Means over many floors; one seed says little, the same seeds under two profiles say a lot.
-// Shares (critical path, rooms with enemies) are means of each floor's share.
-public record FloorStatistics(int floors, double rooms, double criticalLength,
-    double criticalShare, double deadEnds, double loops, double enemies, double fightingShare,
-    double minibosses, double shops, double puzzles, double potions, double healing,
-    Map<GoalType, Double> quests) {
-
+public record FloorStatistics(int floors, double rooms, double criticalLength, double criticalShare, double deadEnds,
+    double loops, double enemies, double fightingShare, double minibosses, double shops, double puzzles, double potions,
+    double healing, Map<GoalType, Double> quests) {
   public FloorStatistics {
     Map<GoalType, Double> copy = new EnumMap<>(GoalType.class);
     copy.putAll(quests);
@@ -29,12 +25,10 @@ public record FloorStatistics(int floors, double rooms, double criticalLength,
     return new FloorStatistics(samples.size(), mean(samples, FloorSample::rooms),
         mean(samples, FloorSample::criticalLength),
         mean(samples, sample -> (double) sample.criticalLength() / sample.rooms()),
-        mean(samples, FloorSample::deadEnds), mean(samples, FloorSample::loops),
-        mean(samples, FloorSample::enemies),
+        mean(samples, FloorSample::deadEnds), mean(samples, FloorSample::loops), mean(samples, FloorSample::enemies),
         mean(samples, sample -> (double) sample.fightingRooms() / sample.rooms()),
-        mean(samples, FloorSample::minibosses), mean(samples, FloorSample::shops),
-        mean(samples, FloorSample::puzzles), mean(samples, FloorSample::potions),
-        mean(samples, FloorSample::healing), quests);
+        mean(samples, FloorSample::minibosses), mean(samples, FloorSample::shops), mean(samples, FloorSample::puzzles),
+        mean(samples, FloorSample::potions), mean(samples, FloorSample::healing), quests);
   }
 
   public double quests(GoalType... types) {

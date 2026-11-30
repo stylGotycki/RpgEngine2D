@@ -3,7 +3,6 @@ package net.dp.rpg.engine.floor;
 import net.dp.rpg.engine.tile.room.RoomCell;
 
 public record GridBounds(int width, int height) {
-
   public GridBounds {
     if (width < 1 || height < 1) {
       throw new IllegalArgumentException("Grid must be at least 1x1, got %dx%d".formatted(width, height));

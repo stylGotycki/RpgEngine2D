@@ -6,7 +6,6 @@ import net.dp.rpg.engine.tile.room.RoomCell;
 import net.dp.rpg.engine.tile.room.RoomShape;
 
 public record ShapeVariant(RoomShapeDef definition, RoomShape shape, List<List<RoomCell>> holeRegions) {
-
   public ShapeVariant {
     holeRegions = List.copyOf(holeRegions);
   }
@@ -26,8 +25,7 @@ public record ShapeVariant(RoomShapeDef definition, RoomShape shape, List<List<R
   public List<RoomCell> holeCellsAt(RoomCell origin) {
     List<RoomCell> cells = new ArrayList<>();
 
-    holeRegions.forEach(region ->
-        region.forEach(cell -> cells.add(cell.translated(origin.x(), origin.y()))));
+    holeRegions.forEach(region -> region.forEach(cell -> cells.add(cell.translated(origin.x(), origin.y()))));
 
     return cells;
   }

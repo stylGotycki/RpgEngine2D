@@ -10,7 +10,6 @@ import net.dp.rpg.engine.tile.TileMapData;
 import net.dp.rpg.engine.tile.TileTypeRegistry;
 
 public final class RoomCorpus {
-
   public static final String ROOMS_DIRECTORY = "rooms/";
 
   private static final String MAP_SUFFIX = ".tmx";
@@ -30,24 +29,19 @@ public final class RoomCorpus {
   public static List<String> discover(String motif, Collection<String> assetPaths) {
     String prefix = ROOMS_DIRECTORY + requireMotif(motif) + "/";
 
-    return assetPaths.stream()
-        .map(path -> path.trim().replace('\\', '/'))
-        .filter(path -> path.startsWith(prefix) && path.endsWith(MAP_SUFFIX))
-        .distinct()
-        .sorted()
-        .toList();
+    return assetPaths.stream().map(path -> path.trim().replace('\\', '/'))
+        .filter(path -> path.startsWith(prefix) && path.endsWith(MAP_SUFFIX)).distinct().sorted().toList();
   }
 
-  public static RoomCorpus load(String motif, Collection<String> assetPaths,
-                                Function<String, TileMapData> loader, TileTypeRegistry types) {
+  public static RoomCorpus load(String motif, Collection<String> assetPaths, Function<String, TileMapData> loader,
+      TileTypeRegistry types) {
     List<String> paths = discover(motif, assetPaths);
     List<CorpusIssue> issues = new ArrayList<>();
     List<CorpusSample> samples = new ArrayList<>();
     CorpusScanner scanner = new CorpusScanner(types);
 
     if (paths.isEmpty()) {
-      issues.add(CorpusIssue.error(ROOMS_DIRECTORY + motif,
-          "No " + MAP_SUFFIX + " samples found for this motif"));
+      issues.add(CorpusIssue.error(ROOMS_DIRECTORY + motif, "No " + MAP_SUFFIX + " samples found for this motif"));
     }
 
     for (String path : paths) {
@@ -56,8 +50,8 @@ public final class RoomCorpus {
       try {
         map = loader.apply(path);
       } catch (RuntimeException exception) {
-        issues.add(CorpusIssue.error(path, "Cannot load: %s: %s".formatted(
-            exception.getClass().getSimpleName(), exception.getMessage())));
+        issues.add(CorpusIssue.error(path,
+            "Cannot load: %s: %s".formatted(exception.getClass().getSimpleName(), exception.getMessage())));
         continue;
       }
 

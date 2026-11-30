@@ -11,7 +11,6 @@ import net.dp.rpg.engine.floor.graph.RoomLink;
 import net.dp.rpg.engine.floor.graph.RoomNode;
 
 public final class MinimapModel {
-
   private final FloorLayout layout;
 
   private final Set<RoomNode> visited = new HashSet<>();
@@ -89,8 +88,7 @@ public final class MinimapModel {
   public boolean owns(RoomNode room) {
     List<RoomNode> rooms = layout.graph().rooms();
 
-    return room != null && room.index() >= 0 && room.index() < rooms.size()
-        && rooms.get(room.index()) == room;
+    return room != null && room.index() >= 0 && room.index() < rooms.size() && rooms.get(room.index()) == room;
   }
 
   public FloorLayout layout() {

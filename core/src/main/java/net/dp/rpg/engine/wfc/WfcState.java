@@ -4,7 +4,6 @@ import java.util.function.IntFunction;
 import net.dp.rpg.engine.tile.room.Direction;
 
 public final class WfcState {
-
   private static final Direction[] DIRECTIONS = Direction.values();
 
   private static final int NONE = -1;
@@ -156,7 +155,6 @@ public final class WfcState {
 
     return narrowAndPropagate(index(x, y));
   }
-
 
   public String toDebugString(IntFunction<String> symbols) {
     StringBuilder builder = new StringBuilder((width + 1) * height);
@@ -393,8 +391,7 @@ public final class WfcState {
 
   private int index(int x, int y) {
     if (x < 0 || x >= width || y < 0 || y >= height) {
-      throw new IllegalArgumentException("Cell %d,%d is outside the %dx%d grid"
-          .formatted(x, y, width, height));
+      throw new IllegalArgumentException("Cell %d,%d is outside the %dx%d grid".formatted(x, y, width, height));
     }
 
     return x + y * width;

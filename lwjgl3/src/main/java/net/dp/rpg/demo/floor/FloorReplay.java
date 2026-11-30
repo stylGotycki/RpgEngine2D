@@ -8,7 +8,6 @@ import net.dp.rpg.engine.floor.graph.RoomNode;
 import net.dp.rpg.engine.tile.room.RoomCell;
 
 public final class FloorReplay {
-
   private final FloorLayout layout;
 
   private final List<RoomCell> path;

@@ -4,7 +4,6 @@ import java.util.Arrays;
 import net.dp.rpg.engine.wfc.WeightTable;
 
 public final class ZoneStatistics {
-
   static final double SMOOTHING = 8.0;
 
   private final double[] counts;

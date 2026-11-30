@@ -5,7 +5,6 @@ import net.dp.rpg.game.TileRoom;
 import net.dp.rpg.game.enemy.EnemyDef;
 
 public class EnemyKilledEvent implements GameEvent {
-
   public EnemyDef enemy;
 
   public TileRoom room;

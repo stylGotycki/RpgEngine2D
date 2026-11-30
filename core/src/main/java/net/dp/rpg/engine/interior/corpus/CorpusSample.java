@@ -12,15 +12,8 @@ import net.dp.rpg.engine.tile.TileMapData;
 import net.dp.rpg.engine.tile.TileMapObject;
 import net.dp.rpg.engine.tile.room.RoomShape;
 
-public record CorpusSample(
-    String source,
-    TileMapData map,
-    RoomShape shape,
-    Set<RoomType> roomTypes,
-    ZoneMap zones,
-    List<PrefabRegion> prefabs,
-    List<TileMapObject> markers) {
-
+public record CorpusSample(String source, TileMapData map, RoomShape shape, Set<RoomType> roomTypes, ZoneMap zones,
+    List<PrefabRegion> prefabs, List<TileMapObject> markers) {
   public CorpusSample {
     roomTypes = Collections.unmodifiableSet(EnumSet.copyOf(roomTypes));
     prefabs = List.copyOf(prefabs);

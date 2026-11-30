@@ -1,6 +1,8 @@
 package net.dp.rpg.engine.tile.tiled;
 
 import com.badlogic.gdx.utils.XmlReader.Element;
+import java.util.ArrayList;
+import java.util.List;
 import net.dp.rpg.engine.tile.TileGrid;
 import net.dp.rpg.engine.tile.TileLayer;
 import net.dp.rpg.engine.tile.TileLayerKind;
@@ -11,11 +13,7 @@ import net.dp.rpg.engine.tile.exception.InvalidTiledFormatException;
 import net.dp.rpg.engine.tile.tileset.TilesetDefinition;
 import net.dp.rpg.engine.tile.tileset.TilesetManager;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public final class TmxMapParser {
-
   private static final String ROOT_ELEMENT = "map";
 
   private static final String LAYER_KIND = "layerKind";
@@ -49,8 +47,8 @@ public final class TmxMapParser {
     String orientation = root.getAttribute("orientation", "orthogonal");
 
     if (!"orthogonal".equals(orientation)) {
-      throw new InvalidTiledFormatException("Only orthogonal maps are supported, got '%s' in %s"
-          .formatted(orientation, sourcePath));
+      throw new InvalidTiledFormatException(
+          "Only orthogonal maps are supported, got '%s' in %s".formatted(orientation, sourcePath));
     }
 
     int width = root.getIntAttribute("width");
@@ -83,11 +81,11 @@ public final class TmxMapParser {
       String source = reference.getAttribute("source", null);
 
       if (source == null || source.isBlank()) {
-        throw new InvalidTiledFormatException("Embedded tilesets are not supported, use an external TSX in " + sourcePath);
+        throw new InvalidTiledFormatException(
+            "Embedded tilesets are not supported, use an external TSX in " + sourcePath);
       }
 
-      TilesetDefinition tileset =
-          tilesetManager.load(TiledPaths.resolveSibling(sourcePath, source));
+      TilesetDefinition tileset = tilesetManager.load(TiledPaths.resolveSibling(sourcePath, source));
 
       builder.add(firstGid, tileset);
     }
@@ -95,8 +93,7 @@ public final class TmxMapParser {
     return builder.build();
   }
 
-  private TileLayer parseLayer(Element source, int mapWidth, int mapHeight, GidResolver resolver,
-                               String sourcePath) {
+  private TileLayer parseLayer(Element source, int mapWidth, int mapHeight, GidResolver resolver, String sourcePath) {
     String name = source.getAttribute("name", "layer");
     int width = source.getIntAttribute("width", mapWidth);
     int height = source.getIntAttribute("height", mapHeight);
@@ -107,11 +104,8 @@ public final class TmxMapParser {
       throw InvalidTiledFormatException.missingElement("data", sourcePath);
     }
 
-    int[] gids = TiledGids.decode(
-        data.getAttribute("encoding", null),
-        data.getAttribute("compression", null),
-        data.getText(),
-        width * height);
+    int[] gids = TiledGids.decode(data.getAttribute("encoding", null), data.getAttribute("compression", null),
+        data.getText(), width * height);
 
     TileGrid grid = new TileGrid(width, height);
 
@@ -146,8 +140,7 @@ public final class TmxMapParser {
     }
   }
 
-  private List<TileMapObject> parseObjects(Element root, int tileWidth, int tileHeight,
-      int mapHeight) {
+  private List<TileMapObject> parseObjects(Element root, int tileWidth, int tileHeight, int mapHeight) {
     List<TileMapObject> objects = new ArrayList<>();
 
     for (Element group : root.getChildrenByName("objectgroup")) {
@@ -159,24 +152,16 @@ public final class TmxMapParser {
     return objects;
   }
 
-  private TileMapObject parseObject(Element source, int tileWidth, int tileHeight,
-      int mapHeight) {
+  private TileMapObject parseObject(Element source, int tileWidth, int tileHeight, int mapHeight) {
     float width = source.getFloatAttribute("width", 0f) / tileWidth;
     float height = source.getFloatAttribute("height", 0f) / tileHeight;
     float tiledY = source.getFloatAttribute("y", 0f) / tileHeight;
     boolean tileObject = source.getAttribute("gid", null) != null;
-    float y = tileObject
-        ? TiledAxis.flipObjectY(tiledY, 0f, mapHeight)
-        : TiledAxis.flipObjectY(tiledY, height, mapHeight);
+    float y =
+        tileObject ? TiledAxis.flipObjectY(tiledY, 0f, mapHeight) : TiledAxis.flipObjectY(tiledY, height, mapHeight);
 
-    return new TileMapObject(
-        source.getIntAttribute("id", 0),
-        source.getAttribute("name", ""),
-        source.getAttribute("type", source.getAttribute("class", "")),
-        source.getFloatAttribute("x", 0f) / tileWidth,
-        y,
-        width,
-        height,
-        TiledProperties.read(source).asMap());
+    return new TileMapObject(source.getIntAttribute("id", 0), source.getAttribute("name", ""),
+        source.getAttribute("type", source.getAttribute("class", "")), source.getFloatAttribute("x", 0f) / tileWidth, y,
+        width, height, TiledProperties.read(source).asMap());
   }
 }

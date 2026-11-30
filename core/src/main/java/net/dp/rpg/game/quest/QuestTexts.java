@@ -7,7 +7,6 @@ import net.dp.rpg.game.enemy.EnemyRegistry;
 import net.dp.rpg.game.item.ItemRegistry;
 
 public class QuestTexts {
-
   private final EnemyRegistry enemies;
 
   private final ItemRegistry items;
@@ -43,14 +42,12 @@ public class QuestTexts {
   public String offer(Quest quest) {
     QuestGoal first = quest.goals().get(0);
     String ask = switch (GoalType.valueOf(quest.template())) {
-      case KILL -> "W dalszych komnatach grasują " + enemies.get(first.target()).few()
-          + ". " + goal(first) + ", a dobrze ci zapłacę.";
+      case KILL -> "W dalszych komnatach grasują " + enemies.get(first.target()).few() + ". " + goal(first)
+          + ", a dobrze ci zapłacę.";
       case COLLECT -> "Zgubiłem tu coś cennego. " + goal(first) + " i przynieś mi.";
       case REACH -> "Nikt nie wie, co jest w najdalszej komnacie. Sprawdzisz to dla mnie?";
-      case CHALLENGE ->
-          "Pokaż, co potrafisz: oczyść komnatę dalej i nie daj się nawet drasnąć.";
-      case TALK ->
-          "Dalej stoi ktoś dziwny i zadaje pytania. Odpowiedz mu, może się czegoś dowiesz.";
+      case CHALLENGE -> "Pokaż, co potrafisz: oczyść komnatę dalej i nie daj się nawet drasnąć.";
+      case TALK -> "Dalej stoi ktoś dziwny i zadaje pytania. Odpowiedz mu, może się czegoś dowiesz.";
       case PUZZLE -> "Dalej jest stara zagadka, której nikt nie rozwiązał. Spróbujesz?";
     };
 

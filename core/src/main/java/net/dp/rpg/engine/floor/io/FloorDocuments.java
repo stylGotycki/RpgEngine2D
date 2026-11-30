@@ -20,7 +20,6 @@ import net.dp.rpg.engine.tile.room.RoomCell;
 import net.dp.rpg.engine.tile.room.RoomEdge;
 
 public final class FloorDocuments {
-
   public static final String GENERATOR_VERSION = "0.11.0";
 
   private FloorDocuments() {
@@ -29,23 +28,11 @@ public final class FloorDocuments {
   public static FloorDocument of(FloorLayout floor, FloorArchetype archetype) {
     String content = contentHash(archetype);
     FloorDescriptor descriptor = floor.descriptor() != null ? floor.descriptor()
-        : new FloorDescriptor(floor.archetypeId(), floor.seed(), FloorDescriptor.DIRECT,
-            FloorSettings.of(archetype));
+        : new FloorDescriptor(floor.archetypeId(), floor.seed(), FloorDescriptor.DIRECT, FloorSettings.of(archetype));
 
-    return new FloorDocument(
-        FloorDocument.FORMAT,
-        GENERATOR_VERSION,
-        content,
-        floor.archetypeId(),
-        descriptor.seed(),
-        fingerprint(content, descriptor),
-        descriptor.attempt(),
-        descriptor.settings(),
-        preview(floor),
-        rooms(floor),
-        doors(floor),
-        quests(floor),
-        FloorDocument.StateDoc.empty());
+    return new FloorDocument(FloorDocument.FORMAT, GENERATOR_VERSION, content, floor.archetypeId(), descriptor.seed(),
+        fingerprint(content, descriptor), descriptor.attempt(), descriptor.settings(), preview(floor), rooms(floor),
+        doors(floor), quests(floor), FloorDocument.StateDoc.empty());
   }
 
   public static String contentHash(FloorArchetype archetype) {
@@ -59,29 +46,23 @@ public final class FloorDocuments {
       builder.append('|').append(definition.type()).append('=').append(definition.policy());
     }
 
-    builder.append('|').append(archetype.quests().roomRatio())
-        .append('|').append(archetype.trunkRatio())
-        .append('|').append(archetype.cellsPerRoom())
-        .append('|').append(archetype.density())
-        .append('|').append(archetype.aspect())
-        .append('|').append(archetype.criticalShare())
-        .append('|').append(archetype.loops())
-        .append('|').append(archetype.walker());
+    builder.append('|').append(archetype.quests().roomRatio()).append('|').append(archetype.trunkRatio()).append('|')
+        .append(archetype.cellsPerRoom()).append('|').append(archetype.density()).append('|').append(archetype.aspect())
+        .append('|').append(archetype.criticalShare()).append('|').append(archetype.loops()).append('|')
+        .append(archetype.walker());
 
     return hex(RandomSource.hash(builder.toString()));
   }
 
   public static FloorDescriptor descriptorOf(FloorDocument document, FloorArchetype archetype) {
     if (!archetype.id().equals(document.archetype())) {
-      throw new IllegalArgumentException("Document is a '%s' floor, not '%s'"
-          .formatted(document.archetype(), archetype.id()));
+      throw new IllegalArgumentException(
+          "Document is a '%s' floor, not '%s'".formatted(document.archetype(), archetype.id()));
     }
 
-    FloorSettings settings = document.settings() != null ? document.settings()
-        : FloorSettings.of(archetype);
+    FloorSettings settings = document.settings() != null ? document.settings() : FloorSettings.of(archetype);
 
-    return new FloorDescriptor(document.archetype(), document.seed(), document.attempt(),
-        settings);
+    return new FloorDescriptor(document.archetype(), document.seed(), document.attempt(), settings);
   }
 
   private static String fingerprint(String content, FloorDescriptor descriptor) {
@@ -106,14 +87,8 @@ public final class FloorDocuments {
     List<FloorDocument.RoomDoc> docs = new ArrayList<>();
 
     for (RoomNode room : sorted) {
-      docs.add(new FloorDocument.RoomDoc(
-          Cells.write(room.anchor()),
-          Cells.write(room.cells()),
-          room.variant().id(),
-          rotationOf(room),
-          room.type().name(),
-          room.phase().name(),
-          room.questId()));
+      docs.add(new FloorDocument.RoomDoc(Cells.write(room.anchor()), Cells.write(room.cells()), room.variant().id(),
+          rotationOf(room), room.type().name(), room.phase().name(), room.questId()));
     }
 
     return docs;
@@ -131,12 +106,11 @@ public final class FloorDocuments {
     for (RoomLink link : floor.graph().links()) {
       RoomEdge edge = canonical(link.edge());
 
-      docs.add(new FloorDocument.DoorDoc(Cells.write(edge.cell()), edge.direction().name(),
-          link.doorType().name()));
+      docs.add(new FloorDocument.DoorDoc(Cells.write(edge.cell()), edge.direction().name(), link.doorType().name()));
     }
 
-    docs.sort(Comparator.comparing(FloorDocument.DoorDoc::at, comparingCells())
-        .thenComparing(FloorDocument.DoorDoc::dir));
+    docs.sort(
+        Comparator.comparing(FloorDocument.DoorDoc::at, comparingCells()).thenComparing(FloorDocument.DoorDoc::dir));
 
     return docs;
   }

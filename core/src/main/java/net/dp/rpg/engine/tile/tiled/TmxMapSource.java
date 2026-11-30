@@ -10,7 +10,6 @@ import net.dp.rpg.engine.tile.exception.InvalidTiledFormatException;
 import net.dp.rpg.engine.tile.tileset.TilesetManager;
 
 public final class TmxMapSource implements TileMapSource {
-
   private final TmxMapParser parser;
 
   public TmxMapSource(TilesetManager tilesetManager, TileTypeRegistry typeRegistry) {

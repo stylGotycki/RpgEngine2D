@@ -5,10 +5,8 @@ import java.util.List;
 import net.dp.rpg.engine.floor.FloorArchetype;
 
 public final class AdaptiveSession {
-
   public static final double DEFAULT_BLEND = 0.5;
 
-  // A game lasts this many floors; finishing the last one wins it.
   public static final int FLOORS = 4;
 
   private final FloorArchetype archetype;
@@ -51,7 +49,6 @@ public final class AdaptiveSession {
     return current;
   }
 
-  // Floors are numbered from 1, the one being played included.
   public int floor() {
     return reports.size() + 1;
   }
@@ -60,7 +57,6 @@ public final class AdaptiveSession {
     return List.copyOf(reports);
   }
 
-  // True once the floor just finished was the last one of the game.
   public boolean finished() {
     return reports.size() >= FLOORS;
   }
@@ -74,11 +70,9 @@ public final class AdaptiveSession {
     PlayerProfile before = profile;
 
     profile = profile.blend(measured, blend);
-    // The report carries the settings of the floor that follows, so it is numbered one up.
     current = policy.adapt(profile, archetype, floor() + 1);
 
-    FloorReport report = new FloorReport(floor(), seed, metrics, measured, before, profile,
-        current);
+    FloorReport report = new FloorReport(floor(), seed, metrics, measured, before, profile, current);
     reports.add(report);
     return report;
   }

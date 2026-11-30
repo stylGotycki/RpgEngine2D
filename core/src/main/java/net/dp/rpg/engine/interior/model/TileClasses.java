@@ -10,7 +10,6 @@ import net.dp.rpg.engine.tile.TileType;
 import net.dp.rpg.engine.tile.TileTypeRegistry;
 
 public final class TileClasses {
-
   public static final int VOID = 0;
 
   private static final String VOID_NAME = "VOID";
@@ -33,16 +32,15 @@ public final class TileClasses {
 
     groups.forEach((groupName, members) -> {
       if (members.isEmpty()) {
-        throw new IllegalArgumentException("Class group '%s' names no tile types".formatted(
-            groupName));
+        throw new IllegalArgumentException("Class group '%s' names no tile types".formatted(groupName));
       }
 
       for (String typeId : members) {
         String existing = groupOfTypeId.putIfAbsent(typeId, groupName);
 
         if (existing != null) {
-          throw new IllegalArgumentException("Tile type '%s' is in both class groups '%s' and '%s'"
-              .formatted(typeId, existing, groupName));
+          throw new IllegalArgumentException(
+              "Tile type '%s' is in both class groups '%s' and '%s'".formatted(typeId, existing, groupName));
         }
       }
 
@@ -116,8 +114,7 @@ public final class TileClasses {
     Integer token = classOfRuntimeId.get(runtimeId);
 
     if (token == null) {
-      throw new IllegalArgumentException("Runtime tile id %d belongs to no known class"
-          .formatted(runtimeId));
+      throw new IllegalArgumentException("Runtime tile id %d belongs to no known class".formatted(runtimeId));
     }
 
     return token;
@@ -143,8 +140,7 @@ public final class TileClasses {
       Integer existing = classOfRuntimeId.putIfAbsent(runtimeId, token);
 
       if (existing != null) {
-        throw new IllegalArgumentException(
-            "Runtime tile id %d is in more than one class".formatted(runtimeId));
+        throw new IllegalArgumentException("Runtime tile id %d is in more than one class".formatted(runtimeId));
       }
     }
   }

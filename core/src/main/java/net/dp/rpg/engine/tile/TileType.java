@@ -1,14 +1,12 @@
 package net.dp.rpg.engine.tile;
 
+import java.util.Map;
+import java.util.Set;
 import lombok.Builder;
 import net.dp.rpg.engine.tile.exception.InvalidTileDefinitionException;
 
-import java.util.Map;
-import java.util.Set;
-
-public record TileType(String id, TileRole role, TileLayerKind layer, boolean walkable,
-                       boolean blocksSight, double defaultWeight, Set<String> tags, Map<String, Object> properties) {
-
+public record TileType(String id, TileRole role, TileLayerKind layer, boolean walkable, boolean blocksSight,
+    double defaultWeight, Set<String> tags, Map<String, Object> properties) {
   public TileType {
     if (id == null || id.isBlank()) {
       throw InvalidTileDefinitionException.blankField("Tile type id");
@@ -23,8 +21,8 @@ public record TileType(String id, TileRole role, TileLayerKind layer, boolean wa
     }
 
     if (!Double.isFinite(defaultWeight) || defaultWeight <= 0.0) {
-      throw new InvalidTileDefinitionException("Tile weight must be finite and greater than zero: %s = %s"
-          .formatted(id, defaultWeight));
+      throw new InvalidTileDefinitionException(
+          "Tile weight must be finite and greater than zero: %s = %s".formatted(id, defaultWeight));
     }
 
     tags = TileValues.tags(tags);
@@ -32,24 +30,16 @@ public record TileType(String id, TileRole role, TileLayerKind layer, boolean wa
   }
 
   @Builder(toBuilder = true)
-  private static TileType of(String id, TileRole role, TileLayerKind layer, Boolean walkable,
-                             Boolean blocksSight, Double defaultWeight, Set<String> tags,
-                             Map<String, Object> properties) {
+  private static TileType of(String id, TileRole role, TileLayerKind layer, Boolean walkable, Boolean blocksSight,
+      Double defaultWeight, Set<String> tags, Map<String, Object> properties) {
     TileRole resolvedRole = role == null ? TileRole.UNSPECIFIED : role;
 
-    return new TileType(
-        id,
-        resolvedRole,
-        layer == null ? TileLayerKind.GROUND : layer,
-        walkable == null ? resolvedRole.isDefaultWalkable() : walkable,
-        blocksSight != null && blocksSight,
-        defaultWeight == null ? 1.0 : defaultWeight,
-        tags,
-        properties);
+    return new TileType(id, resolvedRole, layer == null ? TileLayerKind.GROUND : layer,
+        walkable == null ? resolvedRole.isDefaultWalkable() : walkable, blocksSight != null && blocksSight,
+        defaultWeight == null ? 1.0 : defaultWeight, tags, properties);
   }
 
   public boolean hasTag(String tag) {
     return tags.contains(tag);
   }
-
 }

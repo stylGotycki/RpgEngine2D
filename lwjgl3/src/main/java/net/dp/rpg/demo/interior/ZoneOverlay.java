@@ -8,9 +8,7 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import net.dp.rpg.engine.interior.corpus.Zone;
 import net.dp.rpg.engine.interior.corpus.ZoneMap;
 
-
 final class ZoneOverlay {
-
   private static final Color WALL = new Color(0.55f, 0.55f, 0.6f, 0.35f);
 
   private static final Color DOOR = new Color(0.95f, 0.85f, 0.2f, 0.45f);

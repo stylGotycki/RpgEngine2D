@@ -29,11 +29,10 @@ import net.dp.rpg.engine.tile.debug.GdxTileLogger;
 import net.dp.rpg.engine.tile.debug.TileLogger;
 import net.dp.rpg.engine.tile.room.RoomCell;
 import net.dp.rpg.engine.tile.room.RoomEdge;
-import net.dp.rpg.game.level.events.EnterRoomEvent;
 import net.dp.rpg.game.level.PlaceholderInterior;
+import net.dp.rpg.game.level.events.EnterRoomEvent;
 
 public class TileFloor implements GameEventListener {
-
   private static TileSystem sharedTiles;
 
   private static InteriorContext sharedContext;
@@ -66,8 +65,8 @@ public class TileFloor implements GameEventListener {
     this(archetype, settings, ContentSettings.DEFAULTS, QuestWeights.DEFAULTS, seed, scene);
   }
 
-  public TileFloor(FloorArchetype archetype, FloorSettings settings,
-      ContentSettings contentSettings, QuestWeights questWeights, long seed, Scene scene) {
+  public TileFloor(FloorArchetype archetype, FloorSettings settings, ContentSettings contentSettings,
+      QuestWeights questWeights, long seed, Scene scene) {
     this.scene = scene;
     this.tileSystem = tiles();
     this.walkability = new RoomReachability(tileSystem.types());
@@ -83,8 +82,7 @@ public class TileFloor implements GameEventListener {
     }
 
     List<Quest> planned = new QuestPlanner(questWeights).plan(layout);
-    content = new ContentGenerator(tileSystem.types(), contentSettings)
-        .generate(layout, generated::get, planned);
+    content = new ContentGenerator(tileSystem.types(), contentSettings).generate(layout, generated::get, planned);
     quests = QuestContent.reconcile(planned, layout, content);
 
     for (RoomNode node : layout.graph().rooms()) {
@@ -142,8 +140,7 @@ public class TileFloor implements GameEventListener {
         for (int dx = -radius; dx <= radius; dx++) {
           boolean onRing = Math.abs(dx) == radius || Math.abs(dy) == radius;
 
-          if (onRing && walkability.isWalkable(room.map(), x + dx, y + dy)
-              && !isDoorTile(room, x + dx, y + dy)) {
+          if (onRing && walkability.isWalkable(room.map(), x + dx, y + dy) && !isDoorTile(room, x + dx, y + dy)) {
             return new int[] {x + dx, y + dy};
           }
         }
@@ -153,8 +150,6 @@ public class TileFloor implements GameEventListener {
     return new int[] {x, y};
   }
 
-  // Bottom-left tile of the block of size x size walkable tiles nearest to (x, y), none of them a
-  // door. Falls back to the nearest single walkable tile when the room has no such block.
   public int[] walkableBlockNear(TileRoom room, int x, int y, int size) {
     int limit = Math.max(room.map().width(), room.map().height());
 
@@ -176,8 +171,7 @@ public class TileFloor implements GameEventListener {
   private boolean isWalkableBlock(TileRoom room, int x, int y, int size) {
     for (int dy = 0; dy < size; dy++) {
       for (int dx = 0; dx < size; dx++) {
-        if (!walkability.isWalkable(room.map(), x + dx, y + dy)
-            || isDoorTile(room, x + dx, y + dy)) {
+        if (!walkability.isWalkable(room.map(), x + dx, y + dy) || isDoorTile(room, x + dx, y + dy)) {
           return false;
         }
       }
@@ -199,15 +193,14 @@ public class TileFloor implements GameEventListener {
   private void logSummary(long seed) {
     long fallbacks = rooms.stream().filter(room -> room.generated().isFallback()).count();
 
-    logger.log("Floor %s seed %d: %d rooms, critical path %d, %d fallback interiors%n%s%n%s"
-        .formatted(layout.archetypeId(), seed, rooms.size(), layout.criticalLength(), fallbacks,
-            layout.summary(), "content " + content.totals() + ", quests " + quests.stream()
-                .map(quest -> quest.id() + "=" + quest.template()).toList()));
+    logger.log(
+        "Floor %s seed %d: %d rooms, critical path %d, %d fallback interiors%n%s%n%s".formatted(layout.archetypeId(),
+            seed, rooms.size(), layout.criticalLength(), fallbacks, layout.summary(), "content " + content.totals()
+                + ", quests " + quests.stream().map(quest -> quest.id() + "=" + quest.template()).toList()));
   }
 
   @Override
   public void onEvent(GameEvent event) {
-    // The event bus outlives scenes, so a floor of an earlier game may still be listening.
     if (event instanceof EnterRoomEvent roomEvent && owns(roomEvent.room)) {
       setRoomActive(roomEvent.room);
     }

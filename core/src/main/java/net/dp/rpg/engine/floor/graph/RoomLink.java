@@ -3,7 +3,6 @@ package net.dp.rpg.engine.floor.graph;
 import net.dp.rpg.engine.tile.room.RoomEdge;
 
 public record RoomLink(RoomNode from, RoomNode to, RoomEdge edge, DoorType doorType) {
-
   public RoomNode other(RoomNode node) {
     return node == from ? to : from;
   }

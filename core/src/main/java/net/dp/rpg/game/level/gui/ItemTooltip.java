@@ -8,14 +8,13 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import net.dp.rpg.engine.systems.gameEvent.GameEvent;
 import net.dp.rpg.engine.systems.gameEvent.GameEventListener;
-import net.dp.rpg.game.level.events.ItemHoverEvent;
 import net.dp.rpg.game.item.ItemDef;
 import net.dp.rpg.game.item.ItemDescriptions;
 import net.dp.rpg.game.item.PlayerStats;
+import net.dp.rpg.game.level.events.ItemHoverEvent;
 import net.dp.rpg.game.minimap.MinimapIcons;
 
 public class ItemTooltip extends Table implements GameEventListener {
-
   private final PlayerStats stats;
 
   private final Label text;
@@ -28,8 +27,7 @@ public class ItemTooltip extends Table implements GameEventListener {
     this.stats = stats;
     this.text = new Label("", skin, GameFonts.LABEL);
 
-    setBackground(new TextureRegionDrawable(atlas.findRegion(MinimapIcons.PIXEL))
-        .tint(new Color(0f, 0f, 0f, 0.7f)));
+    setBackground(new TextureRegionDrawable(atlas.findRegion(MinimapIcons.PIXEL)).tint(new Color(0f, 0f, 0f, 0.7f)));
     pad(8, 12, 8, 12);
     add(text).left();
     setVisible(false);
@@ -43,7 +41,6 @@ public class ItemTooltip extends Table implements GameEventListener {
     }
   }
 
-  // Rebuilt every frame while shown: requirements and the ATK preview follow the player's stats.
   @Override
   public void act(float delta) {
     super.act(delta);

@@ -20,22 +20,20 @@ import net.dp.rpg.engine.tile.room.RoomEdge;
 import net.dp.rpg.engine.tile.room.RoomShape;
 
 public final class FloorRestore {
-
   private FloorRestore() {
   }
 
   public static Result read(FloorDocument original) {
     if (original.format() > FloorDocument.FORMAT) {
-      throw new IllegalArgumentException("Floor format %d is newer than %d"
-          .formatted(original.format(), FloorDocument.FORMAT));
+      throw new IllegalArgumentException(
+          "Floor format %d is newer than %d".formatted(original.format(), FloorDocument.FORMAT));
     }
 
     List<String> warnings = new ArrayList<>();
     FloorDocument document = FloorDocumentMigration.toCurrent(original, warnings);
 
     if (!FloorDocuments.GENERATOR_VERSION.equals(document.generator())) {
-      warnings.add("generator %s, file says %s".formatted(FloorDocuments.GENERATOR_VERSION,
-          document.generator()));
+      warnings.add("generator %s, file says %s".formatted(FloorDocuments.GENERATOR_VERSION, document.generator()));
     }
 
     FloorGraph graph = new FloorGraph();
@@ -110,7 +108,7 @@ public final class FloorRestore {
   }
 
   private static List<QuestBundle> quests(FloorDocument document, Map<RoomCell, RoomNode> byAnchor,
-                                          List<String> warnings) {
+      List<String> warnings) {
     List<QuestBundle> bundles = new ArrayList<>();
 
     for (FloorDocument.QuestDoc doc : document.quests()) {
@@ -178,7 +176,6 @@ public final class FloorRestore {
   }
 
   public record Result(FloorGraph graph, List<QuestBundle> quests, List<String> warnings) {
-
     public Result {
       quests = List.copyOf(quests);
       warnings = List.copyOf(warnings);

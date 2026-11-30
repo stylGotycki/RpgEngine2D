@@ -1,16 +1,14 @@
 package net.dp.rpg.engine.tile;
 
-import net.dp.rpg.engine.tile.exception.InvalidTileMapException;
-import net.dp.rpg.engine.tile.exception.UnknownTileLayerException;
-
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import net.dp.rpg.engine.tile.exception.InvalidTileMapException;
+import net.dp.rpg.engine.tile.exception.UnknownTileLayerException;
 
 public record TileMapData(List<TileLayer> layers, List<TileMapObject> objects, Map<String, Object> properties) {
-
   public TileMapData {
     if (layers == null || layers.isEmpty()) {
       throw new InvalidTileMapException("Tile map must contain at least one layer");
@@ -39,15 +37,11 @@ public record TileMapData(List<TileLayer> layers, List<TileMapObject> objects, M
   }
 
   public Optional<TileLayer> findLayer(TileLayerKind kind) {
-    return layers.stream()
-        .filter(layer -> layer.kind() == kind)
-        .findFirst();
+    return layers.stream().filter(layer -> layer.kind() == kind).findFirst();
   }
 
   public List<TileMapObject> findObjects(String type) {
-    return objects.stream()
-        .filter(object -> object.isType(type))
-        .toList();
+    return objects.stream().filter(object -> object.isType(type)).toList();
   }
 
   public int topTileAt(int x, int y) {
@@ -85,9 +79,7 @@ public record TileMapData(List<TileLayer> layers, List<TileMapObject> objects, M
   }
 
   private List<String> layerNames() {
-    return layers.stream()
-        .map(TileLayer::name)
-        .toList();
+    return layers.stream().map(TileLayer::name).toList();
   }
 
   private static void validateLayers(List<TileLayer> layers) {
@@ -99,8 +91,7 @@ public record TileMapData(List<TileLayer> layers, List<TileMapObject> objects, M
 
     for (TileLayer layer : layers) {
       if (layer.width() != width || layer.height() != height) {
-        throw InvalidTileMapException.sizeMismatch(
-            layer.name(), layer.width(), layer.height(), width, height);
+        throw InvalidTileMapException.sizeMismatch(layer.name(), layer.width(), layer.height(), width, height);
       }
 
       if (!seenNames.add(layer.name())) {

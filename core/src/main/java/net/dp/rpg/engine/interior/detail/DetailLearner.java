@@ -11,14 +11,11 @@ import net.dp.rpg.engine.interior.model.TileClasses;
 import net.dp.rpg.engine.tile.TileGrid;
 import net.dp.rpg.engine.tile.TileLayer;
 
-
 public final class DetailLearner {
-
   private DetailLearner() {
   }
 
-  public static Map<Integer, DetailStatistics> learn(List<CorpusSample> samples,
-      TileClasses groundClasses) {
+  public static Map<Integer, DetailStatistics> learn(List<CorpusSample> samples, TileClasses groundClasses) {
     Map<Integer, long[]> tilesByGround = new LinkedHashMap<>();
     Map<Integer, Accumulator> byType = new LinkedHashMap<>();
 
@@ -49,19 +46,17 @@ public final class DetailLearner {
           }
 
           byType.computeIfAbsent(detailId, ignored -> new Accumulator()).record(groundClass, bucket);
-          positionsInSample.computeIfAbsent(detailId, ignored -> new ArrayList<>())
-              .add(new int[] {x, y});
+          positionsInSample.computeIfAbsent(detailId, ignored -> new ArrayList<>()).add(new int[] {x, y});
         }
       }
 
-      positionsInSample.forEach((detailId, positions) ->
-          byType.get(detailId).recordSpacing(positions));
+      positionsInSample.forEach((detailId, positions) -> byType.get(detailId).recordSpacing(positions));
     }
 
     Map<Integer, DetailStatistics> statistics = new LinkedHashMap<>();
 
-    byType.forEach((detailId, accumulator) ->
-        statistics.put(detailId, accumulator.toStatistics(detailId, tilesByGround)));
+    byType.forEach(
+        (detailId, accumulator) -> statistics.put(detailId, accumulator.toStatistics(detailId, tilesByGround)));
 
     return statistics;
   }
@@ -71,7 +66,6 @@ public final class DetailLearner {
   }
 
   private static final class Accumulator {
-
     private final Map<Integer, long[]> occurrences = new LinkedHashMap<>();
 
     private int minSpacingSoFar = Integer.MAX_VALUE;

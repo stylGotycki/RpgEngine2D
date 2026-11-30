@@ -11,7 +11,6 @@ import net.dp.rpg.engine.tile.TileLayer;
 import net.dp.rpg.engine.tile.TileMapData;
 
 public final class TileMapRenderer implements Disposable {
-
   @Setter
   private SpriteBatch batch;
 

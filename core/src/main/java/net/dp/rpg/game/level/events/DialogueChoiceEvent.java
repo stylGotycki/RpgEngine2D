@@ -3,7 +3,6 @@ package net.dp.rpg.game.level.events;
 import net.dp.rpg.engine.systems.gameEvent.GameEvent;
 
 public class DialogueChoiceEvent implements GameEvent {
-
   public String dialogueId;
 
   public String nodeId;

@@ -14,7 +14,6 @@ import net.dp.rpg.engine.wfc.AdjacencyRules;
 import net.dp.rpg.engine.wfc.WeightTable;
 
 public final class AdjacencyLearner {
-
   private final TileClasses classes;
 
   private final boolean[] doorClasses;
@@ -28,8 +27,7 @@ public final class AdjacencyLearner {
     this.doorClasses = new boolean[classes.tokenCount()];
 
     for (int token = 0; token < classes.tokenCount(); token++) {
-      doorClasses[token] =
-          !classes.isVoid(token) && classes.representativeOf(token).role() == TileRole.DOOR;
+      doorClasses[token] = !classes.isVoid(token) && classes.representativeOf(token).role() == TileRole.DOOR;
     }
   }
 
@@ -50,8 +48,7 @@ public final class AdjacencyLearner {
       double weightPerType = 1.0 / sample.roomTypes().size();
 
       for (RoomType type : sample.roomTypes()) {
-        Map<Zone, ZoneStatistics> byZone =
-            statsByTypeAndZone.computeIfAbsent(type, ignored -> freshZoneMap());
+        Map<Zone, ZoneStatistics> byZone = statsByTypeAndZone.computeIfAbsent(type, ignored -> freshZoneMap());
 
         learnZoneCounts(sample, byZone, motifWide, weightPerType);
       }
@@ -70,8 +67,7 @@ public final class AdjacencyLearner {
         for (Direction direction : Direction.values()) {
           int neighbourX = x + direction.getDeltaX();
           int neighbourY = y + direction.getDeltaY();
-          int there = grid.isInside(neighbourX, neighbourY)
-              ? classes.classOf(grid.get(neighbourX, neighbourY))
+          int there = grid.isInside(neighbourX, neighbourY) ? classes.classOf(grid.get(neighbourX, neighbourY))
               : TileClasses.VOID;
 
           if (doorClasses[here]) {
@@ -85,7 +81,7 @@ public final class AdjacencyLearner {
   }
 
   private void learnZoneCounts(CorpusSample sample, Map<Zone, ZoneStatistics> byZone,
-                               Map<Zone, ZoneStatistics> motifWide, double weight) {
+      Map<Zone, ZoneStatistics> motifWide, double weight) {
     ZoneMap zones = sample.zones();
     TileGrid grid = sample.ground().grid();
 
@@ -106,8 +102,7 @@ public final class AdjacencyLearner {
   }
 
   private Map<RoomType, Map<Zone, WeightTable>> toWeightTables(
-      Map<RoomType, Map<Zone, ZoneStatistics>> statsByTypeAndZone,
-      Map<Zone, ZoneStatistics> motifWide) {
+      Map<RoomType, Map<Zone, ZoneStatistics>> statsByTypeAndZone, Map<Zone, ZoneStatistics> motifWide) {
     Map<RoomType, Map<Zone, WeightTable>> weights = new EnumMap<>(RoomType.class);
 
     statsByTypeAndZone.forEach((type, byZone) -> {

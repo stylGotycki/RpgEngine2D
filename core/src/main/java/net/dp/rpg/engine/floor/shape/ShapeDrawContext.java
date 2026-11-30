@@ -6,9 +6,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
-
 public final class ShapeDrawContext {
-
   public static final double THROTTLE_START = 0.5;
 
   private final Set<String> lockedGroups = new LinkedHashSet<>();
@@ -85,7 +83,7 @@ public final class ShapeDrawContext {
   }
 
   private ShapePool.ShapeEntry pick(List<ShapePool.ShapeEntry> candidates, List<Double> weights, double total,
-                                    Random random) {
+      Random random) {
     double roll = random.nextDouble() * total;
 
     for (int index = 0; index < candidates.size(); index++) {

@@ -3,7 +3,6 @@ package net.dp.rpg.engine.floor;
 import java.util.Random;
 
 public final class RandomSource {
-
   private static final long GOLDEN_GAMMA = 0x9E3779B97F4A7C15L;
 
   private static final long FNV_OFFSET = 0xCBF29CE484222325L;

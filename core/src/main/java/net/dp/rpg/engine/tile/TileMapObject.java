@@ -3,8 +3,7 @@ package net.dp.rpg.engine.tile;
 import java.util.Map;
 
 public record TileMapObject(int id, String name, String type, float x, float y, float width, float height,
-                            Map<String, Object> properties) {
-
+    Map<String, Object> properties) {
   public TileMapObject {
     name = name == null ? "" : name;
     type = type == null ? "" : type;
@@ -26,5 +25,4 @@ public record TileMapObject(int id, String name, String type, float x, float y, 
   public int tileY() {
     return (int) Math.floor(y);
   }
-
 }

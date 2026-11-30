@@ -3,7 +3,6 @@ package net.dp.rpg.engine.tile.exception;
 import java.util.Collection;
 
 public class UnknownTileLayerException extends TileException {
-
   private UnknownTileLayerException(String message) {
     super(message);
   }

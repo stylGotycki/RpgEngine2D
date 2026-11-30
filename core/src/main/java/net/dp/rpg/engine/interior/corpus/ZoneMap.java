@@ -8,7 +8,6 @@ import net.dp.rpg.engine.tile.room.RoomGeometry;
 import net.dp.rpg.engine.tile.room.RoomShape;
 
 public final class ZoneMap {
-
   private final int width;
 
   private final int height;
@@ -118,16 +117,14 @@ public final class ZoneMap {
     return Zone.INTERIOR;
   }
 
-  private static boolean isConcaveCorner(RoomShape shape, RoomCell cell, int localX,
-      int localY) {
+  private static boolean isConcaveCorner(RoomShape shape, RoomCell cell, int localX, int localY) {
     for (Direction across : new Direction[] {Direction.WEST, Direction.EAST}) {
       if (!onEdge(across, localX, localY)) {
         continue;
       }
 
       for (Direction along : new Direction[] {Direction.SOUTH, Direction.NORTH}) {
-        if (onEdge(along, localX, localY)
-            && !shape.contains(cell.neighbour(across).neighbour(along))) {
+        if (onEdge(along, localX, localY) && !shape.contains(cell.neighbour(across).neighbour(along))) {
           return true;
         }
       }

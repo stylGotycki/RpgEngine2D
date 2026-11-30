@@ -45,11 +45,7 @@ import net.dp.rpg.engine.tile.render.TileMapRenderer;
 import net.dp.rpg.engine.tile.room.RoomGeometry;
 import net.dp.rpg.game.level.gui.GameFonts;
 
-// Devtool for E6: set the five axes of a player profile by hand and see what the generator makes
-// of it. Left: sliders, presets, the policy's decisions and means over many seeds next to the
-// neutral profile. Right: the floor of the current seed (TAB: the neutral floor of that seed).
 public final class AdaptationDemoApp extends ApplicationAdapter {
-
   private static final String[] PREVIEW_TILESETS = {"tiles/rooms.tsx"};
 
   private static final int PANEL_WIDTH = 500;
@@ -134,12 +130,10 @@ public final class AdaptationDemoApp extends ApplicationAdapter {
 
   private void buildPanel() {
     Label.LabelStyle labelStyle = new Label.LabelStyle(font, Color.WHITE);
-    Slider.SliderStyle sliderStyle = new Slider.SliderStyle(
-        box(new Color(0.25f, 0.25f, 0.3f, 1f), 1, 6), box(new Color(0.85f, 0.75f, 0.4f, 1f), 10,
-        18));
-    TextButton.TextButtonStyle buttonStyle = new TextButton.TextButtonStyle(
-        box(new Color(0.2f, 0.2f, 0.25f, 1f), 1, 1), box(new Color(0.4f, 0.4f, 0.5f, 1f), 1, 1),
-        null, font);
+    Slider.SliderStyle sliderStyle = new Slider.SliderStyle(box(new Color(0.25f, 0.25f, 0.3f, 1f), 1, 6),
+        box(new Color(0.85f, 0.75f, 0.4f, 1f), 10, 18));
+    TextButton.TextButtonStyle buttonStyle = new TextButton.TextButtonStyle(box(new Color(0.2f, 0.2f, 0.25f, 1f), 1, 1),
+        box(new Color(0.4f, 0.4f, 0.5f, 1f), 1, 1), null, font);
     buttonStyle.over = box(new Color(0.3f, 0.3f, 0.38f, 1f), 1, 1);
 
     Table panel = new Table();
@@ -151,20 +145,17 @@ public final class AdaptationDemoApp extends ApplicationAdapter {
     panel.add(title).colspan(3).padBottom(10).row();
 
     for (PlayStyle style : PlayStyle.values()) {
-      Slider slider = new Slider((float) PlayerProfile.MIN, (float) PlayerProfile.MAX, 0.05f,
-          false, sliderStyle);
+      Slider slider = new Slider((float) PlayerProfile.MIN, (float) PlayerProfile.MAX, 0.05f, false, sliderStyle);
       Label value = new Label("", labelStyle);
       slider.setValue((float) PlayerProfile.NEUTRAL_VALUE);
       slider.addListener(new ChangeListener() {
         @Override
         public void changed(ChangeEvent event, Actor actor) {
           if (!applyingPreset) {
-            // The preview follows the knob; the means wait until it is let go.
             refresh(!slider.isDragging());
           }
         }
       });
-      // Letting go of the knob changes no value, so it gets its own listener.
       slider.addListener(new InputListener() {
         @Override
         public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
@@ -224,8 +215,8 @@ public final class AdaptationDemoApp extends ApplicationAdapter {
 
     status = new Label("", labelStyle);
     stats.add(status).colspan(4).padTop(10).row();
-    panel.add(new Label("[#AAAAAA]R / Shift+R - seed, TAB - piętro neutralne, ESC - wyjście[]",
-        labelStyle)).colspan(3).padTop(6);
+    String keysHint = "[#AAAAAA]R / Shift+R - seed, TAB - piętro neutralne, ESC - wyjście[]";
+    panel.add(new Label(keysHint, labelStyle)).colspan(3).padTop(6);
 
     Table root = new Table();
     root.setFillParent(true);
@@ -260,8 +251,7 @@ public final class AdaptationDemoApp extends ApplicationAdapter {
   private void refresh(boolean sample) {
     PlayerProfile profile = profile();
     adaptation = policy.adapt(profile, archetype);
-    values.forEach((style, label) -> label.setText(
-        String.format(Locale.ROOT, "%+.2f", profile.get(style))));
+    values.forEach((style, label) -> label.setText(String.format(Locale.ROOT, "%+.2f", profile.get(style))));
 
     StringBuilder text = new StringBuilder("[#FFD966]Decyzje polityki[]\n");
     adaptation.reasons().forEach(reason -> text.append(reason).append('\n'));
@@ -288,11 +278,10 @@ public final class AdaptationDemoApp extends ApplicationAdapter {
       cells[0].setText(row.format(base));
       cells[1].setText(row.format(value));
       cells[2].setText(Math.abs(change) < 0.5 ? "[#777777]=[]"
-          : String.format(Locale.ROOT, "[#%s]%+.0f%%[]",
-              change > 0 ? "8CE68C" : "E07070", change));
+          : String.format(Locale.ROOT, "[#%s]%+.0f%%[]", change > 0 ? "8CE68C" : "E07070", change));
     }
-    status.setText(String.format(Locale.ROOT, "[#AAAAAA]%d pięter, seedy %d..%d[]",
-        adapted.floors(), SampleWorker.FIRST_SEED, SampleWorker.FIRST_SEED + adapted.floors() - 1));
+    status.setText(String.format(Locale.ROOT, "[#AAAAAA]%d pięter, seedy %d..%d[]", adapted.floors(),
+        SampleWorker.FIRST_SEED, SampleWorker.FIRST_SEED + adapted.floors() - 1));
   }
 
   private void paintPreview() {
@@ -306,12 +295,10 @@ public final class AdaptationDemoApp extends ApplicationAdapter {
     updateViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 
     title.setText(String.format(Locale.ROOT,
-        "[#FFD966]ADAPTACJA - %s, seed %d[]\npodgląd: %s, %d pokoi, ścieżka krytyczna %d",
-        archetype.id(), seed, showNeutral ? "[#88CCFF]neutralny[]" : "ten profil",
-        layout.graph().size(), layout.criticalLength()));
+        "[#FFD966]ADAPTACJA - %s, seed %d[]\npodgląd: %s, %d pokoi, ścieżka krytyczna %d", archetype.id(), seed,
+        showNeutral ? "[#88CCFF]neutralny[]" : "ten profil", layout.graph().size(), layout.criticalLength()));
   }
 
-  // The map takes the part of the window between the two panels.
   private void updateViewport(int width, int height) {
     viewport.update(Math.max(1, width - PANEL_WIDTH - STATS_WIDTH), height);
     viewport.setScreenX(viewport.getScreenX() + PANEL_WIDTH);
@@ -338,8 +325,7 @@ public final class AdaptationDemoApp extends ApplicationAdapter {
     }
 
     if (Gdx.input.isKeyJustPressed(Input.Keys.R)) {
-      boolean back = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT)
-          || Gdx.input.isKeyPressed(Input.Keys.SHIFT_RIGHT);
+      boolean back = Gdx.input.isKeyPressed(Input.Keys.SHIFT_LEFT) || Gdx.input.isKeyPressed(Input.Keys.SHIFT_RIGHT);
       seed += back ? -1 : 1;
       paintPreview();
     }
@@ -397,8 +383,7 @@ public final class AdaptationDemoApp extends ApplicationAdapter {
     }
 
     String format(double value) {
-      return this == CRITICAL || this == FIGHTING
-          ? String.format(Locale.ROOT, "%.0f%%", value * 100)
+      return this == CRITICAL || this == FIGHTING ? String.format(Locale.ROOT, "%.0f%%", value * 100)
           : String.format(Locale.ROOT, "%.2f", value);
     }
 

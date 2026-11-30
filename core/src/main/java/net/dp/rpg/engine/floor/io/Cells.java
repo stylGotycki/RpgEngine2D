@@ -6,7 +6,6 @@ import java.util.List;
 import net.dp.rpg.engine.tile.room.RoomCell;
 
 public final class Cells {
-
   public static final Comparator<RoomCell> ROW_ORDER =
       Comparator.comparingInt(RoomCell::y).thenComparingInt(RoomCell::x);
 

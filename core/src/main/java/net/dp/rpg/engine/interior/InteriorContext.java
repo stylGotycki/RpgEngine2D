@@ -20,18 +20,10 @@ import net.dp.rpg.engine.interior.prefab.PrefabLibrary;
 import net.dp.rpg.engine.tile.TileMapData;
 import net.dp.rpg.engine.tile.TileTypeRegistry;
 
-public record InteriorContext(
-    RoomCorpus corpus,
-    TileClasses classes,
-    InteriorModel model,
-    DoorPalette doors,
-    WalkableClasses walkable,
-    PrefabLibrary prefabs,
-    Map<Integer, DetailStatistics> details) {
-
-  public static InteriorContext load(String motif, Collection<String> assetPaths,
-      Function<String, TileMapData> loader, TileTypeRegistry types,
-      Map<String, List<String>> classGroups, Map<DoorType, String> doorClasses) {
+public record InteriorContext(RoomCorpus corpus, TileClasses classes, InteriorModel model, DoorPalette doors,
+    WalkableClasses walkable, PrefabLibrary prefabs, Map<Integer, DetailStatistics> details) {
+  public static InteriorContext load(String motif, Collection<String> assetPaths, Function<String, TileMapData> loader,
+      TileTypeRegistry types, Map<String, List<String>> classGroups, Map<DoorType, String> doorClasses) {
     RoomCorpus corpus = RoomCorpus.load(motif, assetPaths, loader, types);
     TileClasses classes = TileClasses.of(types, classGroups);
     InteriorModel model = new AdjacencyLearner(classes).learn(corpus.samples());

@@ -9,7 +9,6 @@ import net.dp.rpg.engine.tile.exception.InvalidTilesetException;
 import net.dp.rpg.engine.tile.tileset.TilesetDefinition;
 
 public final class TilesetAtlas implements Disposable {
-
   @Getter
   private final TilesetDefinition definition;
 
@@ -46,8 +45,8 @@ public final class TilesetAtlas implements Disposable {
 
   public TextureRegion region(int localId) {
     if (localId < 0 || localId >= regionsByLocalId.length) {
-      throw new InvalidTilesetException("Local tile id %d is outside tileset '%s' holding %d tiles"
-          .formatted(localId, definition.id(), regionsByLocalId.length));
+      throw new InvalidTilesetException("Local tile id %d is outside tileset '%s' holding %d tiles".formatted(localId,
+          definition.id(), regionsByLocalId.length));
     }
 
     return regionsByLocalId[localId];
@@ -72,9 +71,10 @@ public final class TilesetAtlas implements Disposable {
     int expectedHeight = definition.expectedImageHeight();
 
     if (texture.getWidth() != expectedWidth || texture.getHeight() != expectedHeight) {
-      throw new InvalidTilesetException("Tileset '%s' image is %dx%d, expected %dx%d for %d tiles of %dx%d in %d columns"
-          .formatted(definition.id(), texture.getWidth(), texture.getHeight(), expectedWidth, expectedHeight,
-              definition.tileCount(), definition.tileWidth(), definition.tileHeight(), definition.columns()));
+      throw new InvalidTilesetException(
+          "Tileset '%s' image is %dx%d, expected %dx%d for %d tiles of %dx%d in %d columns".formatted(definition.id(),
+              texture.getWidth(), texture.getHeight(), expectedWidth, expectedHeight, definition.tileCount(),
+              definition.tileWidth(), definition.tileHeight(), definition.columns()));
     }
   }
 
@@ -82,8 +82,8 @@ public final class TilesetAtlas implements Disposable {
     TextureRegion[] regions = new TextureRegion[definition.tileCount()];
 
     for (int localId = 0; localId < regions.length; localId++) {
-      regions[localId] = new TextureRegion(texture, definition.pixelXOf(localId),
-          definition.pixelYOf(localId), definition.tileWidth(), definition.tileHeight());
+      regions[localId] = new TextureRegion(texture, definition.pixelXOf(localId), definition.pixelYOf(localId),
+          definition.tileWidth(), definition.tileHeight());
     }
 
     return regions;

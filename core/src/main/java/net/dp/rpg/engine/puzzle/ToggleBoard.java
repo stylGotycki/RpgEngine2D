@@ -4,11 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-// Plates that flip between off and on whenever the player steps onto them; all on solves it.
-// The generator walks a random path from the entry and sets the start so that exactly this
-// path lights every plate, so a solution always exists.
 public final class ToggleBoard {
-
   private final int width;
 
   private final int height;
@@ -40,8 +36,7 @@ public final class ToggleBoard {
         for (int[] move : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
           int x = cell[0] + move[0];
           int y = cell[1] + move[1];
-          boolean back = path.size() > 1 && path.get(path.size() - 2)[0] == x
-              && path.get(path.size() - 2)[1] == y;
+          boolean back = path.size() > 1 && path.get(path.size() - 2)[0] == x && path.get(path.size() - 2)[1] == y;
 
           if (x >= 0 && y >= 0 && x < width && y < height && !back) {
             next.add(new int[] {x, y});
@@ -61,7 +56,6 @@ public final class ToggleBoard {
       for (boolean plate : start) {
         off += plate ? 0 : 1;
       }
-      // Too easy when almost everything is lit already.
       if (off >= width * height / 2) {
         return new ToggleBoard(width, height, start, path);
       }

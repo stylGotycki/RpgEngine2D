@@ -12,7 +12,6 @@ import net.dp.rpg.game.dialogue.DialogueController;
 import net.dp.rpg.game.minimap.MinimapIcons;
 
 public class DialogueBox extends Table {
-
   private static final float WIDTH = 720f;
 
   private static final Color SPEAKER = new Color(0.98f, 0.82f, 0.3f, 1f);
@@ -36,8 +35,8 @@ public class DialogueBox extends Table {
   public DialogueBox(DialogueController dialogues, TextureAtlas atlas, Skin skin) {
     this.dialogues = dialogues;
 
-    setBackground(new TextureRegionDrawable(atlas.findRegion(MinimapIcons.PIXEL))
-        .tint(new Color(0.05f, 0.04f, 0.04f, 0.88f)));
+    setBackground(
+        new TextureRegionDrawable(atlas.findRegion(MinimapIcons.PIXEL)).tint(new Color(0.05f, 0.04f, 0.04f, 0.88f)));
     pad(14, 18, 12, 18);
     top().left();
 
@@ -84,7 +83,6 @@ public class DialogueBox extends Table {
       choices[i].setColor(selected ? SELECTED : CHOICE);
     }
 
-    // "[[" is a literal "[" in the font's colour markup.
     hint.setText(!dialogues.isTextComplete() ? "[[E] pomiń"
         : options.isEmpty() ? "[[E] dalej" : "[[1-3] lub [[W/S] + [[E] wybierz");
   }

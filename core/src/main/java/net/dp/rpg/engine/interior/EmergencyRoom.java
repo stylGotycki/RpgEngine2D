@@ -17,7 +17,6 @@ import net.dp.rpg.engine.tile.TileMapData;
 import net.dp.rpg.engine.wfc.WeightTable;
 
 final class EmergencyRoom {
-
   private EmergencyRoom() {
   }
 
@@ -48,8 +47,7 @@ final class EmergencyRoom {
       }
     }
 
-    List<TileLayer> layers = List.of(
-        new TileLayer("Ground", TileLayerKind.GROUND, ground),
+    List<TileLayer> layers = List.of(new TileLayer("Ground", TileLayerKind.GROUND, ground),
         new TileLayer("Details", TileLayerKind.DETAILS, details));
 
     return new TileMapData(layers, canvas.objects(), canvas.mapProperties());
@@ -58,8 +56,8 @@ final class EmergencyRoom {
   private static Map<Integer, Integer> doorTokens(RoomCanvas canvas, InteriorContext context) {
     Map<Integer, Integer> tokens = new HashMap<>();
 
-    canvas.blueprint().doors().forEach((edge, doorType) -> tokens.put(
-        edge.doorTileX() + edge.doorTileY() * canvas.width(), context.doors().tokenOf(doorType)));
+    canvas.blueprint().doors().forEach((edge, doorType) -> tokens
+        .put(edge.doorTileX() + edge.doorTileY() * canvas.width(), context.doors().tokenOf(doorType)));
 
     return tokens;
   }

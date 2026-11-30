@@ -24,7 +24,6 @@ import net.dp.rpg.engine.tile.room.RoomShape;
 import net.dp.rpg.engine.tile.tiled.TiledAxis;
 
 public final class CorpusScanner {
-
   public static final String ROOM_TYPE_PROPERTY = "roomType";
 
   public static final String ROOM_SHAPE_PROPERTY = "roomShape";
@@ -52,7 +51,6 @@ public final class CorpusScanner {
   }
 
   public record ScanResult(CorpusSample sample, List<CorpusIssue> issues) {
-
     public ScanResult {
       issues = List.copyOf(issues);
     }
@@ -63,7 +61,6 @@ public final class CorpusScanner {
   }
 
   private final class Scan {
-
     private final String source;
 
     private final TileMapData map;
@@ -107,8 +104,7 @@ public final class CorpusScanner {
         return reject();
       }
 
-      CorpusSample sample =
-          new CorpusSample(source, map, shape, roomTypes, zones, prefabs, markers);
+      CorpusSample sample = new CorpusSample(source, map, shape, roomTypes, zones, prefabs, markers);
 
       return new ScanResult(sample, issues);
     }
@@ -129,10 +125,8 @@ public final class CorpusScanner {
       }
 
       if (shape.tileWidth() != map.width() || shape.tileHeight() != map.height()) {
-        issues.add(CorpusIssue.error(source,
-            "Shape %s needs a %dx%d map, but the map is %dx%d".formatted(
-                RoomShapes.encode(shape), shape.tileWidth(), shape.tileHeight(), map.width(),
-                map.height())));
+        issues.add(CorpusIssue.error(source, "Shape %s needs a %dx%d map, but the map is %dx%d"
+            .formatted(RoomShapes.encode(shape), shape.tileWidth(), shape.tileHeight(), map.width(), map.height())));
 
         return null;
       }
@@ -187,8 +181,8 @@ public final class CorpusScanner {
           int id = ground.get(x, y);
           int column = x;
           int row = y;
-          boolean wall = zones.zoneAt(x, y) == Zone.INTERIOR && id != TileGrid.EMPTY
-              && types.require(id).role() == TileRole.WALL;
+          boolean wall =
+              zones.zoneAt(x, y) == Zone.INTERIOR && id != TileGrid.EMPTY && types.require(id).role() == TileRole.WALL;
 
           if (wall && prefabs.stream().noneMatch(prefab -> prefab.contains(column, row))) {
             if (loose == 0) {
@@ -202,9 +196,9 @@ public final class CorpusScanner {
       }
 
       if (loose > 0) {
-        issues.add(CorpusIssue.warningAt(source, firstX, tiledRow(firstY), ("%d wall tile(s) "
-            + "inside the room are not part of any PREFAB and are ignored; mark the structure "
-            + "as a PREFAB region").formatted(loose)));
+        issues.add(CorpusIssue.warningAt(source, firstX, tiledRow(firstY),
+            ("%d wall tile(s) inside the room are not part of any PREFAB and are ignored; mark the structure "
+                + "as a PREFAB region").formatted(loose)));
       }
     }
 
@@ -224,24 +218,22 @@ public final class CorpusScanner {
             Zone zone = zones.isInside(x, y) ? zones.zoneAt(x, y) : Zone.VOID;
 
             if (zone == Zone.VOID) {
-              count(tally, "Layer '%s' has %%d tile(s) outside the room shape; they are ignored"
-                  .formatted(layer.name()), x, y);
+              count(tally,
+                  "Layer '%s' has %%d tile(s) outside the room shape; they are ignored".formatted(layer.name()), x, y);
             } else if (layer.kind() == TileLayerKind.DETAILS && zone != Zone.INTERIOR) {
-              count(tally, "Layer '%s' has %%d detail tile(s) on the wall band"
-                  .formatted(layer.name()), x, y);
+              count(tally, "Layer '%s' has %%d detail tile(s) on the wall band".formatted(layer.name()), x, y);
             }
 
             if (type.layer() != layer.kind()) {
-              count(tally, "Tile %s belongs to %s but %%d of them sit in layer '%s'"
-                  .formatted(type.id(), type.layer(), layer.name()), x, y);
+              count(tally, "Tile %s belongs to %s but %%d of them sit in layer '%s'".formatted(type.id(), type.layer(),
+                  layer.name()), x, y);
             }
           }
         }
       }
 
-      tally.forEach((message, entry) -> issues.add(
-          CorpusIssue.warningAt(source, entry[1], tiledRow(entry[2]),
-              message.formatted(entry[0]))));
+      tally.forEach((message, entry) -> issues
+          .add(CorpusIssue.warningAt(source, entry[1], tiledRow(entry[2]), message.formatted(entry[0]))));
     }
 
     private void checkShapeHint(RoomShape shape) {
@@ -255,14 +247,11 @@ public final class CorpusScanner {
           Shapes.ALL.stream().filter(candidate -> candidate.id().equals(id)).findFirst();
 
       if (definition.isEmpty()) {
+        issues.add(CorpusIssue.warning(source, "Unknown roomShape '%s'; known shapes are %s".formatted(id,
+            Shapes.ALL.stream().map(RoomShapeDef::id).toList())));
+      } else if (definition.get().variants().stream().noneMatch(variant -> variant.shape().equals(shape))) {
         issues.add(CorpusIssue.warning(source,
-            "Unknown roomShape '%s'; known shapes are %s".formatted(id,
-                Shapes.ALL.stream().map(RoomShapeDef::id).toList())));
-      } else if (definition.get().variants().stream()
-          .noneMatch(variant -> variant.shape().equals(shape))) {
-        issues.add(CorpusIssue.warning(source,
-            "roomShape '%s' does not match roomCells %s; roomCells wins".formatted(id,
-                RoomShapes.encode(shape))));
+            "roomShape '%s' does not match roomCells %s; roomCells wins".formatted(id, RoomShapes.encode(shape))));
       }
     }
 
@@ -281,8 +270,7 @@ public final class CorpusScanner {
         try {
           roomTypes.add(RoomType.valueOf(trimmed));
         } catch (IllegalArgumentException exception) {
-          issues.add(CorpusIssue.warning(source,
-              "Unknown room type '%s' is ignored".formatted(trimmed)));
+          issues.add(CorpusIssue.warning(source, "Unknown room type '%s' is ignored".formatted(trimmed)));
         }
       }
 
@@ -324,16 +312,13 @@ public final class CorpusScanner {
       int nearY = object.tileY();
 
       if (object.isPoint()) {
-        issues.add(CorpusIssue.errorAt(source, nearX, tiledRow(nearY),
-            "PREFAB must be a rectangle, not a point"));
+        issues.add(CorpusIssue.errorAt(source, nearX, tiledRow(nearY), "PREFAB must be a rectangle, not a point"));
 
         return null;
       }
 
-      if (!onGrid(object.x()) || !onGrid(object.y()) || !onGrid(object.width())
-          || !onGrid(object.height())) {
-        issues.add(CorpusIssue.errorAt(source, nearX, tiledRow(nearY),
-            "PREFAB is not aligned to the tile grid"));
+      if (!onGrid(object.x()) || !onGrid(object.y()) || !onGrid(object.width()) || !onGrid(object.height())) {
+        issues.add(CorpusIssue.errorAt(source, nearX, tiledRow(nearY), "PREFAB is not aligned to the tile grid"));
 
         return null;
       }
@@ -347,17 +332,15 @@ public final class CorpusScanner {
         return null;
       }
 
-      PrefabRegion region = new PrefabRegion(Math.round(object.x()), Math.round(object.y()),
-          Math.round(object.width()), Math.round(object.height()), name, object.properties(),
-          objectsWithin(object));
+      PrefabRegion region = new PrefabRegion(Math.round(object.x()), Math.round(object.y()), Math.round(object.width()),
+          Math.round(object.height()), name, object.properties(), objectsWithin(object));
 
       for (int tileY = region.y(); tileY < region.y() + region.height(); tileY++) {
         for (int tileX = region.x(); tileX < region.x() + region.width(); tileX++) {
           if (!zones.isInside(tileX, tileY) || zones.zoneAt(tileX, tileY) != Zone.INTERIOR) {
             String message = "PREFAB '%s' must lie inside the room interior, off the wall band";
 
-            issues.add(CorpusIssue.errorAt(source, tileX, tiledRow(tileY),
-                message.formatted(name)));
+            issues.add(CorpusIssue.errorAt(source, tileX, tiledRow(tileY), message.formatted(name)));
 
             return null;
           }
@@ -402,8 +385,7 @@ public final class CorpusScanner {
         }
 
         if (object.isType(ACCESS_TYPE)) {
-          issues.add(CorpusIssue.warningAt(source, x, tiledRow(y),
-              "ACCESS outside any PREFAB is ignored"));
+          issues.add(CorpusIssue.warningAt(source, x, tiledRow(y), "ACCESS outside any PREFAB is ignored"));
         } else if (!zones.isInside(x, y) || !zones.zoneAt(x, y).isInsideRoom()) {
           issues.add(CorpusIssue.warningAt(source, x, tiledRow(y),
               "Marker %s lies outside the room shape and is ignored".formatted(object.type())));

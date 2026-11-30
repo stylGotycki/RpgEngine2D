@@ -9,11 +9,7 @@ import net.dp.rpg.engine.floor.type.RoomTypeDefinition;
 import net.dp.rpg.engine.floor.type.SlotPreference;
 import net.dp.rpg.engine.floor.type.TypePolicy;
 
-// What a floor is made of: expected shops and minibosses, and the weights of the filler rooms.
-// Read from a catalog and written back into it, so the catalog keeps shapes, slots and phases.
-public record RoomMix(double shops, double minibosses, double normal, double puzzle,
-    double empty, double collectible) {
-
+public record RoomMix(double shops, double minibosses, double normal, double puzzle, double empty, double collectible) {
   public static final RoomMix DEFAULT = of(DefaultRoomTypes.catalog());
 
   public RoomMix {
@@ -49,7 +45,6 @@ public record RoomMix(double shops, double minibosses, double normal, double puz
     return new RoomMix(shops, minibosses, fillers[0], fillers[1], fillers[2], fillers[3]);
   }
 
-  // inlineShops: shops become trunk rooms, so a floor without branches still has one on the way.
   public List<RoomTypeDefinition> applyTo(List<RoomTypeDefinition> catalog, boolean inlineShops) {
     if (equals(of(catalog)) && !inlineShops) {
       return catalog;
@@ -60,8 +55,8 @@ public record RoomMix(double shops, double minibosses, double normal, double puz
     for (RoomTypeDefinition definition : catalog) {
       result.add(switch (definition.type()) {
         case SHOP -> inlineShops
-            ? new RoomTypeDefinition(RoomType.SHOP, counted(shops), definition.shapes(),
-                AbilityPhase.TRUNK, SlotPreference.ANY, false)
+            ? new RoomTypeDefinition(RoomType.SHOP, counted(shops), definition.shapes(), AbilityPhase.TRUNK,
+                SlotPreference.ANY, false)
             : with(definition, counted(shops));
         case MINIBOSS -> with(definition, counted(minibosses));
         case NORMAL -> with(definition, new TypePolicy.FillerWeight(normal));
@@ -92,8 +87,8 @@ public record RoomMix(double shops, double minibosses, double normal, double puz
   }
 
   private static RoomTypeDefinition with(RoomTypeDefinition definition, TypePolicy policy) {
-    return new RoomTypeDefinition(definition.type(), policy, definition.shapes(),
-        definition.phase(), definition.slot(), definition.relocatable());
+    return new RoomTypeDefinition(definition.type(), policy, definition.shapes(), definition.phase(), definition.slot(),
+        definition.relocatable());
   }
 
   private static double expected(TypePolicy policy) {

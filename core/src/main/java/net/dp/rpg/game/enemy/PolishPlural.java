@@ -1,11 +1,9 @@
 package net.dp.rpg.game.enemy;
 
 public final class PolishPlural {
-
   private PolishPlural() {
   }
 
-  // 1 pająk, 2-4 pająki (but 12-14 pająków), 5+ pająków.
   public static String choose(int count, String one, String few, String many) {
     int lastTwo = Math.abs(count) % 100;
     int last = lastTwo % 10;

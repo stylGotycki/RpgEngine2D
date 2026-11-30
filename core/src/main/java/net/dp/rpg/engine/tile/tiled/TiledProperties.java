@@ -1,17 +1,15 @@
 package net.dp.rpg.engine.tile.tiled;
 
 import com.badlogic.gdx.utils.XmlReader.Element;
-import net.dp.rpg.engine.tile.exception.InvalidTiledFormatException;
-
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
+import net.dp.rpg.engine.tile.exception.InvalidTiledFormatException;
 
 public final class TiledProperties {
-
   public static final String TILE_ID = "tileId";
 
   public static final String ROLE = "role";
@@ -30,8 +28,8 @@ public final class TiledProperties {
 
   private final Map<String, Object> values;
 
-  private static final Set<String> CONSUMED = Set.of(
-      TILE_ID, ROLE, GENERATION_LAYER, WALKABLE, BLOCKS_SIGHT, TAGS, WEIGHT);
+  private static final Set<String> CONSUMED =
+      Set.of(TILE_ID, ROLE, GENERATION_LAYER, WALKABLE, BLOCKS_SIGHT, TAGS, WEIGHT);
 
   private TiledProperties(Map<String, Object> values) {
     this.values = values;
@@ -128,10 +126,7 @@ public final class TiledProperties {
 
     Set<String> tags = new LinkedHashSet<>();
 
-    Arrays.stream(raw.split(","))
-        .map(String::trim)
-        .filter(tag -> !tag.isBlank())
-        .forEach(tags::add);
+    Arrays.stream(raw.split(",")).map(String::trim).filter(tag -> !tag.isBlank()).forEach(tags::add);
 
     return tags;
   }

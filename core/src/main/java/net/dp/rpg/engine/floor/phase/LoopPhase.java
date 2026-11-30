@@ -19,7 +19,6 @@ import net.dp.rpg.engine.floor.type.RoomType;
 import net.dp.rpg.engine.tile.room.RoomEdge;
 
 public final class LoopPhase {
-
   public int open(FloorGraph graph, FloorContext context) {
     LoopSettings settings = context.plan().loops();
     int wanted = settings.loopsFor(context.plan().roomCount());
@@ -34,13 +33,9 @@ public final class LoopPhase {
     Collections.shuffle(candidates, random);
     graph.computeDepths();
 
-    RoomNode boss = graph.rooms().stream()
-        .filter(room -> room.type() == RoomType.BOSS)
-        .findFirst()
-        .orElse(null);
+    RoomNode boss = graph.rooms().stream().filter(room -> room.type() == RoomType.BOSS).findFirst().orElse(null);
     int bossDepth = boss == null ? -1 : boss.depth();
-    int minBossDepth = boss == null ? -1
-        : (int) Math.ceil((bossDepth + 1) * (1.0 - settings.maxCriticalLoss())) - 1;
+    int minBossDepth = boss == null ? -1 : (int) Math.ceil((bossDepth + 1) * (1.0 - settings.maxCriticalLoss())) - 1;
     boolean bossWasDeepest = boss != null && bossDepth >= maxDepthExcept(graph, boss, null);
     int opened = 0;
 
@@ -58,8 +53,7 @@ public final class LoopPhase {
 
         int cycle = distance(graph, first, second) + 1;
 
-        if (cycle > bestCycle && keepsTheBossFar(graph, boss, first, second, minBossDepth,
-            bossWasDeepest)) {
+        if (cycle > bestCycle && keepsTheBossFar(graph, boss, first, second, minBossDepth, bossWasDeepest)) {
           best = edges;
           bestCycle = cycle;
         }
@@ -84,8 +78,8 @@ public final class LoopPhase {
     return graph.roomAt(edge.cell().neighbour(edge.direction()));
   }
 
-  private static boolean keepsTheBossFar(FloorGraph graph, RoomNode boss, RoomNode first,
-      RoomNode second, int minBossDepth, boolean bossWasDeepest) {
+  private static boolean keepsTheBossFar(FloorGraph graph, RoomNode boss, RoomNode first, RoomNode second,
+      int minBossDepth, boolean bossWasDeepest) {
     if (boss == null) {
       return true;
     }
@@ -93,8 +87,7 @@ public final class LoopPhase {
     int[] depths = depthsWith(graph, first, second);
     int newBossDepth = depths[boss.index()];
 
-    return newBossDepth >= minBossDepth
-        && (!bossWasDeepest || newBossDepth >= maxDepthExcept(graph, boss, depths));
+    return newBossDepth >= minBossDepth && (!bossWasDeepest || newBossDepth >= maxDepthExcept(graph, boss, depths));
   }
 
   private static List<List<RoomEdge>> candidates(FloorGraph graph) {

@@ -12,12 +12,10 @@ import net.dp.rpg.engine.tile.room.RoomCell;
 import net.dp.rpg.engine.tile.room.RoomEdge;
 
 final class SpineTargets {
-
   private SpineTargets() {
   }
 
-  static List<int[]> of(RoomCanvas canvas, WalkableClasses walkable,
-      List<TileMapObject> extraPoints) {
+  static List<int[]> of(RoomCanvas canvas, WalkableClasses walkable, List<TileMapObject> extraPoints) {
     List<int[]> targets = new ArrayList<>();
 
     for (RoomEdge edge : canvas.blueprint().doors().keySet()) {
@@ -42,14 +40,11 @@ final class SpineTargets {
   static int[] approachOf(RoomEdge edge) {
     Direction inwards = edge.direction().opposite();
 
-    return new int[] {edge.doorTileX() + inwards.getDeltaX(),
-        edge.doorTileY() + inwards.getDeltaY()};
+    return new int[] {edge.doorTileX() + inwards.getDeltaX(), edge.doorTileY() + inwards.getDeltaY()};
   }
 
   private static int[] hubOf(RoomCanvas canvas, WalkableClasses walkable, int[] other) {
-    RoomCell cell = canvas.blueprint().doors().keySet().stream()
-        .map(RoomEdge::cell)
-        .findFirst()
+    RoomCell cell = canvas.blueprint().doors().keySet().stream().map(RoomEdge::cell).findFirst()
         .orElse(canvas.blueprint().shape().anchorCell());
     int startX = cell.centerTileX();
     int startY = cell.centerTileY();
@@ -82,8 +77,7 @@ final class SpineTargets {
   }
 
   private static boolean canHoldHub(RoomCanvas canvas, WalkableClasses walkable, int x, int y) {
-    return canvas.zones().zoneAt(x, y) == Zone.INTERIOR
-        && !canvas.ground().isFixed(x, y)
+    return canvas.zones().zoneAt(x, y) == Zone.INTERIOR && !canvas.ground().isFixed(x, y)
         && !walkable.walkableSubsetOf(canvas.ground().startingDomain(x, y)).isEmpty();
   }
 }

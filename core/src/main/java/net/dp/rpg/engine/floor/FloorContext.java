@@ -1,15 +1,13 @@
 package net.dp.rpg.engine.floor;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Random;
 import net.dp.rpg.engine.floor.phase.WalkerSettings;
 import net.dp.rpg.engine.floor.type.Loadout;
 import net.dp.rpg.engine.floor.type.RoomTypes;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Random;
-
 public final class FloorContext {
-
   private final Map<String, Random> streams = new LinkedHashMap<>();
 
   private final FloorPlan plan;
@@ -24,8 +22,8 @@ public final class FloorContext {
 
   private final long seed;
 
-  private FloorContext(FloorPlan plan, RoomTypes types, Loadout loadout, GridBounds bounds,
-                       WalkerSettings settings, long seed) {
+  private FloorContext(FloorPlan plan, RoomTypes types, Loadout loadout, GridBounds bounds, WalkerSettings settings,
+      long seed) {
     this.plan = plan;
     this.types = types;
     this.loadout = loadout;
@@ -37,8 +35,8 @@ public final class FloorContext {
   public static FloorContext of(FloorPlan plan, GridBounds bounds, WalkerSettings settings, long seed) {
     RoomTypes types = RoomTypes.of(plan.roomTypes(), plan.defaultShapes());
 
-    return new FloorContext(plan, types, Loadout.roll(types, RandomSource.derive(seed, "loadout")),
-        bounds, settings, seed);
+    return new FloorContext(plan, types, Loadout.roll(types, RandomSource.derive(seed, "loadout")), bounds, settings,
+        seed);
   }
 
   public Random stream(String label) {

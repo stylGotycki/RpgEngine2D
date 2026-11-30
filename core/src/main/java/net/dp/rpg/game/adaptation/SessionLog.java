@@ -13,11 +13,8 @@ import net.dp.rpg.engine.adaptation.PlayStyle;
 import net.dp.rpg.engine.adaptation.PlayerProfile;
 import net.dp.rpg.engine.quest.GoalType;
 
-// One JSON line per finished floor in sessions/, the raw data for the analysis in the thesis.
 public class SessionLog {
-
-  private static final DateTimeFormatter FILE_TIME =
-      DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss");
+  private static final DateTimeFormatter FILE_TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss");
 
   private final FileHandle file;
 
@@ -38,12 +35,10 @@ public class SessionLog {
     try {
       file.writeString(line(report) + "\n", true, "UTF-8");
     } catch (RuntimeException e) {
-      // The log is for analysis; a full disk must not end the game.
       Gdx.app.error("Session", "Cannot write " + file.path(), e);
     }
   }
 
-  // A floor that ended with the player's death: its metrics, with no profile (the game is over).
   public void writeAbandoned(int floor, long seed, FloorMetrics metrics) {
     if (file == null) {
       return;
@@ -149,7 +144,6 @@ public class SessionLog {
     json.append('"').append(name).append("\":").append(text).append(',');
   }
 
-  // Drops the comma after the last field, then closes the object.
   private static void close(StringBuilder json) {
     if (json.charAt(json.length() - 1) == ',') {
       json.setLength(json.length() - 1);

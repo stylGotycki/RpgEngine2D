@@ -7,71 +7,60 @@ import net.dp.rpg.engine.EntityScript;
 import net.dp.rpg.engine.tile.room.Direction;
 import net.dp.rpg.game.TileRoom;
 
-public class DoorScript extends EntityScript
-{
-    @Getter
-    private final TileRoom room;
-    @Getter
-    private final Direction roomEdge;
-    @Getter
-    private boolean closed = true;
+public class DoorScript extends EntityScript {
+  @Getter
+  private final TileRoom room;
+  @Getter
+  private final Direction roomEdge;
+  @Getter
+  private boolean closed = true;
 
-    @Getter
-    private boolean locked;
+  @Getter
+  private boolean locked;
 
-    // Sealed by the game, not by the floor's graph: nothing opens it (no key, no debug K) until
-    // the game unseals it. The boss room seals behind the player.
-    @Getter
-    private boolean sealed;
-    private final Fixture fixture;
+  @Getter
+  private boolean sealed;
+  private final Fixture fixture;
 
-    @Getter
-    private final Vector2 center;
+  @Getter
+  private final Vector2 center;
 
-    public DoorScript(TileRoom room, Direction roomEdge, Fixture fixture, boolean locked, Vector2 center)
-    {
-        this.room = room;
-        this.center = new Vector2(center);
-        this.roomEdge = roomEdge;
-        this.fixture = fixture;
-        this.locked = locked;
+  public DoorScript(TileRoom room, Direction roomEdge, Fixture fixture, boolean locked, Vector2 center) {
+    this.room = room;
+    this.center = new Vector2(center);
+    this.roomEdge = roomEdge;
+    this.fixture = fixture;
+    this.locked = locked;
+  }
+
+  @Override
+  public void update(float delta) {
+  }
+
+  public boolean open() {
+    if (locked || sealed) {
+      return false;
     }
+    closed = false;
+    fixture.setSensor(true);
+    return true;
+  }
 
-    @Override
-    public void update(float delta)
-    {
+  public void unlock() {
+    locked = false;
+  }
 
-    }
+  public void seal() {
+    sealed = true;
+    close();
+  }
 
-    public boolean open()
-    {
-        if(locked || sealed)
-            return false;
-        closed = false;
-        fixture.setSensor(true);
-        return true;
-    }
+  public void unseal() {
+    sealed = false;
+  }
 
-    public void unlock()
-    {
-        locked = false;
-    }
-
-    // Closes the door for good until unseal(); a sealed door is always closed.
-    public void seal()
-    {
-        sealed = true;
-        close();
-    }
-
-    public void unseal()
-    {
-        sealed = false;
-    }
-
-    public void close()
-    {
-        closed = true;
-        fixture.setSensor(false);
-    }
+  public void close() {
+    closed = true;
+    fixture.setSensor(false);
+  }
 }

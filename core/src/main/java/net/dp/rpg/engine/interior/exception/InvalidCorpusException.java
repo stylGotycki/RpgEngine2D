@@ -4,7 +4,6 @@ import java.util.List;
 import net.dp.rpg.engine.interior.corpus.CorpusIssue;
 
 public final class InvalidCorpusException extends InteriorException {
-
   private static final int LISTED_ISSUES = 20;
 
   private final String motif;
@@ -27,16 +26,13 @@ public final class InvalidCorpusException extends InteriorException {
 
   private static String describe(String motif, List<CorpusIssue> issues) {
     List<CorpusIssue> errors = issues.stream().filter(CorpusIssue::isError).toList();
-    StringBuilder message = new StringBuilder("Room corpus '%s' has %d error(s):"
-        .formatted(motif, errors.size()));
+    StringBuilder message = new StringBuilder("Room corpus '%s' has %d error(s):".formatted(motif, errors.size()));
 
-    errors.stream()
-        .limit(LISTED_ISSUES)
+    errors.stream().limit(LISTED_ISSUES)
         .forEach(issue -> message.append(System.lineSeparator()).append("  ").append(issue));
 
     if (errors.size() > LISTED_ISSUES) {
-      message.append(System.lineSeparator())
-          .append("  ... and %d more".formatted(errors.size() - LISTED_ISSUES));
+      message.append(System.lineSeparator()).append("  ... and %d more".formatted(errors.size() - LISTED_ISSUES));
     }
 
     return message.toString();

@@ -5,7 +5,6 @@ import java.util.Collection;
 import java.util.List;
 
 public final class ShapePool {
-
   private final String id;
 
   private final List<ShapeEntry> entries;
@@ -28,10 +27,7 @@ public final class ShapePool {
   }
 
   public double holeRoomChanceOf(RoomShapeDef shape) {
-    return entries.stream()
-        .filter(entry -> entry.shape() == shape)
-        .mapToDouble(ShapeEntry::holeRoomChance)
-        .findFirst()
+    return entries.stream().filter(entry -> entry.shape() == shape).mapToDouble(ShapeEntry::holeRoomChance).findFirst()
         .orElse(0.0);
   }
 
@@ -40,15 +36,12 @@ public final class ShapePool {
   }
 
   public ShapeEntry smallest() {
-    return entries.stream()
-        .min((first, second) -> Integer.compare(first.shape().size(), second.shape().size()))
+    return entries.stream().min((first, second) -> Integer.compare(first.shape().size(), second.shape().size()))
         .orElseThrow();
   }
 
   public ShapePool restrictedTo(Collection<String> allowedShapeIds) {
-    List<ShapeEntry> kept = entries.stream()
-        .filter(entry -> allowedShapeIds.contains(entry.shape().id()))
-        .toList();
+    List<ShapeEntry> kept = entries.stream().filter(entry -> allowedShapeIds.contains(entry.shape().id())).toList();
 
     if (kept.isEmpty()) {
       throw new IllegalArgumentException("Pool %s has no shape left after restriction".formatted(id));
@@ -63,7 +56,6 @@ public final class ShapePool {
   }
 
   public record ShapeEntry(RoomShapeDef shape, double weight, double holeRoomChance) {
-
     public ShapeEntry {
       if (!Double.isFinite(weight) || weight <= 0.0) {
         throw new IllegalArgumentException("Shape weight must be greater than zero: " + shape.id());
@@ -76,7 +68,6 @@ public final class ShapePool {
   }
 
   public static final class Builder {
-
     private final String id;
 
     private final List<ShapeEntry> entries = new ArrayList<>();

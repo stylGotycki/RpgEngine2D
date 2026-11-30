@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
-
 import net.dp.rpg.engine.floor.FloorContext;
 import net.dp.rpg.engine.floor.FloorPlan;
 import net.dp.rpg.engine.floor.GridBounds;
@@ -22,7 +21,6 @@ import net.dp.rpg.engine.tile.room.RoomCell;
 import net.dp.rpg.engine.tile.room.RoomEdge;
 
 public final class WalkerLayout {
-
   private static final int SHAPE_RETRIES = 6;
 
   public WalkResult grow(FloorContext context) {
@@ -97,7 +95,7 @@ public final class WalkerLayout {
   }
 
   private Outcome attemptStep(FloorGraph graph, Walker walker, FloorContext context, ShapeDrawContext shapes,
-                              Random layoutRandom, Random shapeRandom, Random typeRandom) {
+      Random layoutRandom, Random shapeRandom, Random typeRandom) {
     Direction excluded = null;
 
     for (int attempt = 0; attempt < 2; attempt++) {
@@ -120,7 +118,7 @@ public final class WalkerLayout {
   }
 
   private Outcome step(FloorGraph graph, Walker walker, Direction direction, FloorContext context,
-                       ShapeDrawContext shapes, Random shapeRandom, Random typeRandom) {
+      ShapeDrawContext shapes, Random shapeRandom, Random typeRandom) {
     RoomCell from = walker.cell();
     RoomCell target = from.neighbour(direction);
     RoomNode currentRoom = graph.roomAt(from);
@@ -159,7 +157,7 @@ public final class WalkerLayout {
   }
 
   private RoomCell fittingOrigin(FloorGraph graph, ShapeVariant variant, RoomCell target, GridBounds bounds,
-                                 Random shapeRandom) {
+      Random shapeRandom) {
     List<RoomCell> anchors = new ArrayList<>(variant.shape().cells());
 
     Collections.shuffle(anchors, shapeRandom);
@@ -184,18 +182,17 @@ public final class WalkerLayout {
   }
 
   private ShapeVariant drawShape(FloorGraph graph, FloorContext context, ShapePool pool, ShapeDrawContext shapes,
-                                 Random shapeRandom) {
+      Random shapeRandom) {
     FloorPlan plan = context.plan();
     int cellsLeft = plan.trunkCellBudget() - graph.budgetedCells();
     int roomsLeft = Math.max(1, plan.trunkRooms() - graph.size());
-    double factor = ShapeDrawContext.budgetFactor(plan.trunkCellBudget(), plan.trunkRooms(),
-        graph.budgetedCells(), graph.size());
+    double factor =
+        ShapeDrawContext.budgetFactor(plan.trunkCellBudget(), plan.trunkRooms(), graph.budgetedCells(), graph.size());
 
     return shapes.draw(pool, roomsLeft, cellsLeft, factor, shapeRandom);
   }
 
   private enum Outcome {
-
     CREATED,
     MOVED,
     NO_FIT,
@@ -203,16 +200,13 @@ public final class WalkerLayout {
   }
 
   public enum StopReason {
-
     BUDGET_REACHED,
     BARREN,
     STEP_CAP,
     BLOCKED
   }
 
-  public record WalkResult(FloorGraph graph, int rooms, int steps, List<RoomCell> path,
-                           StopReason reason) {
-
+  public record WalkResult(FloorGraph graph, int rooms, int steps, List<RoomCell> path, StopReason reason) {
     public WalkResult {
       path = List.copyOf(path);
     }

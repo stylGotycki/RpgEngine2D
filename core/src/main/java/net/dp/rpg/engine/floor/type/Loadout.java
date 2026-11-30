@@ -8,7 +8,6 @@ import java.util.Map;
 import java.util.Random;
 
 public final class Loadout {
-
   private final Map<AbilityPhase, List<Charge>> charges = new EnumMap<>(AbilityPhase.class);
 
   private final List<RoomTypeDefinition> fillers;
@@ -61,8 +60,7 @@ public final class Loadout {
   public RoomType next(AbilityPhase phase, int opportunitiesLeft, RoomType fallback, Random random) {
     List<Charge> pending = new ArrayList<>();
 
-    charges.get(phase).stream()
-        .filter(charge -> charge.remaining() > 0 && !structural(charge.definition().slot()))
+    charges.get(phase).stream().filter(charge -> charge.remaining() > 0 && !structural(charge.definition().slot()))
         .forEach(pending::add);
     pending.sort(Comparator.comparingInt(Charge::remaining).reversed());
 
@@ -109,15 +107,13 @@ public final class Loadout {
   public List<RoomType> unspentMandatory() {
     List<RoomType> unspent = new ArrayList<>();
 
-    charges.values().forEach(list -> list.stream()
-        .filter(charge -> charge.mandatory() && charge.remaining() > 0)
+    charges.values().forEach(list -> list.stream().filter(charge -> charge.mandatory() && charge.remaining() > 0)
         .forEach(charge -> unspent.add(charge.type())));
 
     return unspent;
   }
 
   public static final class Charge {
-
     private final RoomTypeDefinition definition;
 
     private final boolean mandatory;

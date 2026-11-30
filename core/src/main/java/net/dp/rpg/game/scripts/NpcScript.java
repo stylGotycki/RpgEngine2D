@@ -11,7 +11,6 @@ import net.dp.rpg.game.dialogue.DialogueController;
 import net.dp.rpg.game.level.events.NpcActionEvent;
 
 public class NpcScript extends EntityScript {
-
   public static final String ACCEPT = "quest-accept";
 
   public static final String DECLINE = "quest-decline";
@@ -100,8 +99,6 @@ public class NpcScript extends EntityScript {
     return talkDone;
   }
 
-  // The tracker only completes quests that were taken, so OFFERING here just means the accept
-  // reached the tracker before this NPC (it does not in the game, it can in tests).
   public void complete() {
     if (state == State.ACCEPTED || state == State.OFFERING) {
       state = State.COMPLETED;
@@ -109,7 +106,6 @@ public class NpcScript extends EntityScript {
     }
   }
 
-  // Declining changes nothing, so the next talk tells the story and asks again.
   public void talk(DialogueController dialogues, DialogueLibrary library) {
     String id = switch (role) {
       case TALK -> locked != null ? "talk.locked" : talkDone ? "talk.done" : dialogueId;
@@ -126,7 +122,6 @@ public class NpcScript extends EntityScript {
     dialogues.open(dialogue, variables, this::onAction);
   }
 
-  // The NPC changes first, then tells everyone: a listener may react by completing the quest.
   private void onAction(String action) {
     if (TALK_CORRECT.equals(action)) {
       talkDone = true;
@@ -144,11 +139,9 @@ public class NpcScript extends EntityScript {
     });
   }
 
-  // "!" while the player has something to do here: take the quest or collect the reward.
   private void refreshMarker() {
     if (marker != null) {
-      boolean shown = role == Role.QUEST_GIVER
-          ? state == State.OFFERING || state == State.COMPLETED
+      boolean shown = role == Role.QUEST_GIVER ? state == State.OFFERING || state == State.COMPLETED
           : questId != null && locked == null && !talkDone;
       marker.setAlpha(shown ? 1f : 0f);
     }

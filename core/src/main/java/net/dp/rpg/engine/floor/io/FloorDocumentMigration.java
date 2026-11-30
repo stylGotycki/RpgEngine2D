@@ -8,7 +8,6 @@ import java.util.Map;
 import net.dp.rpg.engine.tile.room.RoomCell;
 
 final class FloorDocumentMigration {
-
   private FloorDocumentMigration() {
   }
 
@@ -18,14 +17,13 @@ final class FloorDocumentMigration {
     }
 
     if (document.format() == 1) {
-      warnings.add("format 1 (rows counted downwards) converted to format %d"
-          .formatted(FloorDocument.FORMAT));
+      warnings.add("format 1 (rows counted downwards) converted to format %d".formatted(FloorDocument.FORMAT));
 
       return fromFormat1(document);
     }
 
-    throw new IllegalArgumentException("Floor format %d is not supported, expected 1 to %d"
-        .formatted(document.format(), FloorDocument.FORMAT));
+    throw new IllegalArgumentException(
+        "Floor format %d is not supported, expected 1 to %d".formatted(document.format(), FloorDocument.FORMAT));
   }
 
   private static FloorDocument fromFormat1(FloorDocument document) {
@@ -41,8 +39,8 @@ final class FloorDocumentMigration {
       String anchor = Cells.write(cells.stream().min(Cells.ROW_ORDER).orElseThrow());
 
       anchors.put(room.at(), anchor);
-      rooms.add(new FloorDocument.RoomDoc(anchor, Cells.write(cells), room.shape(), room.rot(),
-          room.type(), room.phase(), room.quest()));
+      rooms.add(new FloorDocument.RoomDoc(anchor, Cells.write(cells), room.shape(), room.rot(), room.type(),
+          room.phase(), room.quest()));
     }
 
     rooms.sort(Comparator.comparing(FloorDocument.RoomDoc::at, Mirror::compareCells));
@@ -50,8 +48,7 @@ final class FloorDocumentMigration {
     List<FloorDocument.DoorDoc> doors = new ArrayList<>();
 
     for (FloorDocument.DoorDoc door : document.doors()) {
-      doors.add(new FloorDocument.DoorDoc(Cells.write(mirror.apply(Cells.read(door.at()))),
-          door.dir(), door.type()));
+      doors.add(new FloorDocument.DoorDoc(Cells.write(mirror.apply(Cells.read(door.at()))), door.dir(), door.type()));
     }
 
     doors.sort(Comparator.comparing(FloorDocument.DoorDoc::at, Mirror::compareCells)
@@ -63,15 +60,12 @@ final class FloorDocumentMigration {
       quests.add(new FloorDocument.QuestDoc(quest.id(), renamed(quest.rooms(), anchors)));
     }
 
-    FloorDocument.StateDoc state = document.state() == null
-        ? FloorDocument.StateDoc.empty()
+    FloorDocument.StateDoc state = document.state() == null ? FloorDocument.StateDoc.empty()
         : new FloorDocument.StateDoc(renamed(document.state().visited(), anchors),
-            renamed(document.state().cleared(), anchors),
-            renamed(document.state().opened(), anchors));
+            renamed(document.state().cleared(), anchors), renamed(document.state().opened(), anchors));
 
-    return new FloorDocument(FloorDocument.FORMAT, document.generator(), document.content(),
-        document.archetype(), document.seed(), document.descriptor(), document.attempt(),
-        document.settings(), document.preview(), rooms,
+    return new FloorDocument(FloorDocument.FORMAT, document.generator(), document.content(), document.archetype(),
+        document.seed(), document.descriptor(), document.attempt(), document.settings(), document.preview(), rooms,
         doors, quests, state);
   }
 
@@ -80,7 +74,6 @@ final class FloorDocumentMigration {
   }
 
   private record Mirror(int minX, int maxY) {
-
     static Mirror of(FloorDocument document) {
       int minX = Integer.MAX_VALUE;
       int maxY = Integer.MIN_VALUE;

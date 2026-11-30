@@ -11,23 +11,9 @@ import net.dp.rpg.engine.floor.phase.WalkerLayout;
 import net.dp.rpg.engine.floor.type.RoomType;
 import net.dp.rpg.engine.tile.room.RoomCell;
 
-public record FloorLayout(
-    String archetypeId,
-    long seed,
-    FloorGraph graph,
-    RoomNode boss,
-    List<RoomNode> criticalPath,
-    int trunkRooms,
-    int appendixRooms,
-    int holeRooms,
-    int extraDoors,
-    int relocated,
-    List<RoomType> unspentAbilities,
-    List<RoomCell> walkerPath,
-    List<QuestBundle> quests,
-    WalkerLayout.StopReason walkStop,
-    FloorDescriptor descriptor) {
-
+public record FloorLayout(String archetypeId, long seed, FloorGraph graph, RoomNode boss, List<RoomNode> criticalPath,
+    int trunkRooms, int appendixRooms, int holeRooms, int extraDoors, int relocated, List<RoomType> unspentAbilities,
+    List<RoomCell> walkerPath, List<QuestBundle> quests, WalkerLayout.StopReason walkStop, FloorDescriptor descriptor) {
   public FloorLayout {
     criticalPath = List.copyOf(criticalPath);
     unspentAbilities = List.copyOf(unspentAbilities);
@@ -60,10 +46,8 @@ public record FloorLayout(
   }
 
   public List<RoomBlueprint> blueprints() {
-    return graph.rooms().stream()
-        .map(this::blueprintOf)
-        .sorted(Comparator.comparing(RoomBlueprint::anchor, RoomBlueprint.CELL_ORDER))
-        .toList();
+    return graph.rooms().stream().map(this::blueprintOf)
+        .sorted(Comparator.comparing(RoomBlueprint::anchor, RoomBlueprint.CELL_ORDER)).toList();
   }
 
   public int questRooms() {
@@ -113,10 +97,9 @@ public record FloorLayout(
       movedQuests.add(new QuestBundle(bundle.id(), sameRooms(moved, bundle.rooms())));
     }
 
-    return new FloorLayout(archetypeId, seed, moved,
-        boss == null ? null : moved.rooms().get(boss.index()),
-        sameRooms(moved, criticalPath), trunkRooms, appendixRooms, holeRooms, extraDoors,
-        relocated, unspentAbilities, movedPath, movedQuests, walkStop, descriptor);
+    return new FloorLayout(archetypeId, seed, moved, boss == null ? null : moved.rooms().get(boss.index()),
+        sameRooms(moved, criticalPath), trunkRooms, appendixRooms, holeRooms, extraDoors, relocated, unspentAbilities,
+        movedPath, movedQuests, walkStop, descriptor);
   }
 
   private static List<RoomNode> sameRooms(FloorGraph graph, List<RoomNode> rooms) {
@@ -124,14 +107,14 @@ public record FloorLayout(
   }
 
   public FloorLayout withDescriptor(FloorDescriptor value) {
-    return new FloorLayout(archetypeId, seed, graph, boss, criticalPath, trunkRooms, appendixRooms,
-        holeRooms, extraDoors, relocated, unspentAbilities, walkerPath, quests, walkStop, value);
+    return new FloorLayout(archetypeId, seed, graph, boss, criticalPath, trunkRooms, appendixRooms, holeRooms,
+        extraDoors, relocated, unspentAbilities, walkerPath, quests, walkStop, value);
   }
 
   public String summary() {
     return ("rooms=%d cells=%d doors=%d deadEnds=%d critical=%d holes=%d extraDoors=%d quests=%d/%d types=%s%s")
-        .formatted(graph.size(), graph.usedCells(), graph.links().size(), graph.deadEnds().size(),
-            criticalPath.size(), holeRooms, extraDoors, quests.size(), questRooms(), typeCounts(),
+        .formatted(graph.size(), graph.usedCells(), graph.links().size(), graph.deadEnds().size(), criticalPath.size(),
+            holeRooms, extraDoors, quests.size(), questRooms(), typeCounts(),
             unspentAbilities.isEmpty() ? "" : " UNSPENT=" + unspentAbilities);
   }
 }

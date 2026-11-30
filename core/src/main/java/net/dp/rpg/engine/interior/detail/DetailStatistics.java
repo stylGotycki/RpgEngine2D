@@ -4,12 +4,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-
-public record DetailStatistics(
-    int runtimeId,
-    Map<Integer, double[]> chanceByGround,
-    int minSpacing) {
-
+public record DetailStatistics(int runtimeId, Map<Integer, double[]> chanceByGround, int minSpacing) {
   public static final int DISTANCE_BUCKETS = 4;
 
   public DetailStatistics {
@@ -17,8 +12,8 @@ public record DetailStatistics(
 
     chanceByGround.forEach((groundClass, chances) -> {
       if (chances.length != DISTANCE_BUCKETS) {
-        throw new IllegalArgumentException("Expected %d distance buckets, got %d"
-            .formatted(DISTANCE_BUCKETS, chances.length));
+        throw new IllegalArgumentException(
+            "Expected %d distance buckets, got %d".formatted(DISTANCE_BUCKETS, chances.length));
       }
 
       copy.put(groundClass, chances.clone());

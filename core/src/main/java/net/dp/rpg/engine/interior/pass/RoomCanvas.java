@@ -24,9 +24,7 @@ import net.dp.rpg.engine.wfc.WeightTable;
 import net.dp.rpg.engine.wfc.WfcGrid;
 import net.dp.rpg.engine.wfc.WfcState;
 
-
 public final class RoomCanvas {
-
   private final RoomBlueprint blueprint;
 
   private final InteriorModel model;
@@ -54,8 +52,7 @@ public final class RoomCanvas {
 
   public static RoomCanvas of(RoomBlueprint blueprint, InteriorModel model, DoorPalette doors) {
     ZoneMap zones = ZoneMap.of(blueprint.shape(), blueprint::hasDoor);
-    WfcGrid ground = new WfcGrid(zones.width(), zones.height(), model.rules(),
-        weightTables(blueprint, model));
+    WfcGrid ground = new WfcGrid(zones.width(), zones.height(), model.rules(), weightTables(blueprint, model));
     TokenSet floorClasses = interiorClasses(model.classes());
 
     for (int y = 0; y < zones.height(); y++) {
@@ -186,9 +183,8 @@ public final class RoomCanvas {
         int token = groundState.tokenAt(x, y);
 
         if (token < 0) {
-          throw new IllegalStateException(
-              "Tile %d,%d of room %s is not collapsed; the WFC attempt did not solve"
-                  .formatted(x, y, blueprint.anchor()));
+          throw new IllegalStateException("Tile %d,%d of room %s is not collapsed; the WFC attempt did not solve"
+              .formatted(x, y, blueprint.anchor()));
         }
 
         groundGrid.set(x, y, classes.skinOf(token, skinRandom));
@@ -201,8 +197,7 @@ public final class RoomCanvas {
       }
     }
 
-    List<TileLayer> layers = List.of(
-        new TileLayer("Ground", TileLayerKind.GROUND, groundGrid),
+    List<TileLayer> layers = List.of(new TileLayer("Ground", TileLayerKind.GROUND, groundGrid),
         new TileLayer("Details", TileLayerKind.DETAILS, detailsGrid));
 
     return new TileMapData(layers, renumbered(objects), mapProperties());
@@ -212,8 +207,8 @@ public final class RoomCanvas {
     List<TileMapObject> numbered = new ArrayList<>(source.size());
 
     for (TileMapObject object : source) {
-      numbered.add(new TileMapObject(numbered.size() + 1, object.name(), object.type(), object.x(),
-          object.y(), object.width(), object.height(), object.properties()));
+      numbered.add(new TileMapObject(numbered.size() + 1, object.name(), object.type(), object.x(), object.y(),
+          object.width(), object.height(), object.properties()));
     }
 
     return numbered;
@@ -231,8 +226,8 @@ public final class RoomCanvas {
   }
 
   private static void fixDoors(RoomBlueprint blueprint, DoorPalette doors, WfcGrid ground) {
-    blueprint.doors().forEach((edge, doorType) ->
-        ground.fix(edge.doorTileX(), edge.doorTileY(), doors.tokenOf(doorType)));
+    blueprint.doors()
+        .forEach((edge, doorType) -> ground.fix(edge.doorTileX(), edge.doorTileY(), doors.tokenOf(doorType)));
   }
 
   private static List<WeightTable> weightTables(RoomBlueprint blueprint, InteriorModel model) {
@@ -245,8 +240,7 @@ public final class RoomCanvas {
   }
 
   private static WeightTable weightsFor(RoomType type, Zone zone, InteriorModel model) {
-    return model.hasWeights(type, zone) ? model.weightsOf(type, zone)
-        : model.weightsOf(RoomType.NORMAL, zone);
+    return model.hasWeights(type, zone) ? model.weightsOf(type, zone) : model.weightsOf(RoomType.NORMAL, zone);
   }
 
   private static int zoneTableIndex(Zone zone) {

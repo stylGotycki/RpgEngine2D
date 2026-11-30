@@ -11,9 +11,7 @@ import net.dp.rpg.engine.tile.TileMapObject;
 import net.dp.rpg.engine.tile.room.Direction;
 import net.dp.rpg.engine.wfc.TokenSet;
 
-
 public final class WalkableSpinePass {
-
   public static final double DEFAULT_WANDER_WEIGHT = 3.0;
 
   private final WalkableClasses walkable;
@@ -82,8 +80,8 @@ public final class WalkableSpinePass {
     java.util.Arrays.fill(bestCost, Double.POSITIVE_INFINITY);
     java.util.Arrays.fill(cameFrom, -1);
 
-    PriorityQueue<long[]> open = new PriorityQueue<>((a, b) -> Double.compare(
-        Double.longBitsToDouble(a[1]), Double.longBitsToDouble(b[1])));
+    PriorityQueue<long[]> open =
+        new PriorityQueue<>((a, b) -> Double.compare(Double.longBitsToDouble(a[1]), Double.longBitsToDouble(b[1])));
     double[] noise = noiseFor(width, height, random);
     int start = from[0] + from[1] * width;
     int goal = to[0] + to[1] * width;
@@ -147,8 +145,7 @@ public final class WalkableSpinePass {
       return false;
     }
 
-    return !canvas.ground().isFixed(x, y)
-        && !walkable.walkableSubsetOf(canvas.ground().startingDomain(x, y)).isEmpty();
+    return !canvas.ground().isFixed(x, y) && !walkable.walkableSubsetOf(canvas.ground().startingDomain(x, y)).isEmpty();
   }
 
   private boolean restrict(RoomCanvas canvas, List<int[]> path) {
@@ -192,8 +189,7 @@ public final class WalkableSpinePass {
       int neighbourX = x + direction.getDeltaX();
       int neighbourY = y + direction.getDeltaY();
 
-      boolean outside = !canvas.zones().isInside(neighbourX, neighbourY)
-          || canvas.isVoid(neighbourX, neighbourY);
+      boolean outside = !canvas.zones().isInside(neighbourX, neighbourY) || canvas.isVoid(neighbourX, neighbourY);
 
       if (outside) {
         continue;
@@ -203,8 +199,7 @@ public final class WalkableSpinePass {
       boolean anyCompatible = false;
 
       for (int token : narrowed.toArray()) {
-        if (!canvas.model().rules().neighbours(token, direction).intersection(neighbourDomain)
-            .isEmpty()) {
+        if (!canvas.model().rules().neighbours(token, direction).intersection(neighbourDomain).isEmpty()) {
           anyCompatible = true;
           break;
         }

@@ -12,9 +12,7 @@ import net.dp.rpg.engine.interior.InteriorGenerator;
 import net.dp.rpg.engine.interior.prefab.DefaultInteriorTypes;
 import net.dp.rpg.engine.tile.TileSystem;
 
-
 public final class PlaceholderInterior {
-
   public static final String MOTIF = "placeholder";
 
   public static final String TILESET = "tiles/interior-placeholder.tsx";
@@ -41,8 +39,6 @@ public final class PlaceholderInterior {
     FileHandle list = Gdx.files.internal(ASSET_LIST);
 
     if (!list.exists()) {
-      // Started without Gradle (e.g. the launcher's main from the IDE): walk the folder instead,
-      // which works while the working directory is assets/, but not from a jar.
       List<String> paths = new ArrayList<>();
       collect(Gdx.files.internal(CORPUS_ROOT), paths);
 
@@ -54,11 +50,8 @@ public final class PlaceholderInterior {
       return paths;
     }
 
-    return Arrays.stream(list.readString("UTF-8").split("\\R"))
-        .map(String::trim)
-        .filter(path -> !path.isEmpty())
-        .map(path -> path.replace('\\', '/'))
-        .toList();
+    return Arrays.stream(list.readString("UTF-8").split("\\R")).map(String::trim).filter(path -> !path.isEmpty())
+        .map(path -> path.replace('\\', '/')).toList();
   }
 
   private static void collect(FileHandle folder, List<String> paths) {

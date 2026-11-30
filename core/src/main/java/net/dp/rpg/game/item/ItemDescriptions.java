@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class ItemDescriptions {
-
   private static final String RED = "[#E85A4F]";
 
   private static final String GREEN = "[#7FD36B]";
@@ -36,8 +35,7 @@ public final class ItemDescriptions {
         lines.add(GREEN + "Szybkość ataku " + Math.round(item.attackSpeed() * 100) + "%" + END);
       }
       if (item.category() == ItemCategory.WEAPON || item.category() == ItemCategory.RING
-          || item.bonus(Stat.STRENGTH) != 0 || item.bonus(Stat.AGILITY) != 0
-          || item.bonus(Stat.WISDOM) != 0) {
+          || item.bonus(Stat.STRENGTH) != 0 || item.bonus(Stat.AGILITY) != 0 || item.bonus(Stat.WISDOM) != 0) {
         int now = stats.damage();
         int then = stats.damageWith(item);
         String colour = then > now ? GREEN : then < now ? RED : GREY;
@@ -49,7 +47,6 @@ public final class ItemDescriptions {
       }
     }
 
-    // "[[" is a literal "[" in libGDX colour markup.
     lines.add(shop ? "[[E] Wybierz (zostaje 1 z 3)" : "[[E] Podnieś");
 
     return lines;
@@ -90,8 +87,7 @@ public final class ItemDescriptions {
       int value = item.bonus(stat);
 
       if (value != 0) {
-        text.append(text.isEmpty() ? "" : "  ").append(stat.shortName())
-            .append(value > 0 ? " +" : " ").append(value);
+        text.append(text.isEmpty() ? "" : "  ").append(stat.shortName()).append(value > 0 ? " +" : " ").append(value);
       }
     }
 
@@ -106,8 +102,7 @@ public final class ItemDescriptions {
 
       if (required != null) {
         boolean met = stats.base(stat) >= required;
-        text.append(' ').append(met ? GREY : RED).append(stat.shortName()).append(' ')
-            .append(required).append(END);
+        text.append(' ').append(met ? GREY : RED).append(stat.shortName()).append(' ').append(required).append(END);
       }
     }
 

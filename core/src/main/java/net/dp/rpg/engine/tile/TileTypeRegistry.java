@@ -1,8 +1,5 @@
 package net.dp.rpg.engine.tile;
 
-import net.dp.rpg.engine.tile.exception.TileTypeConflictException;
-import net.dp.rpg.engine.tile.exception.UnknownTileTypeException;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -10,9 +7,10 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import net.dp.rpg.engine.tile.exception.TileTypeConflictException;
+import net.dp.rpg.engine.tile.exception.UnknownTileTypeException;
 
 public final class TileTypeRegistry {
-
   public static final int UNKNOWN_RUNTIME_ID = -1;
 
   private final List<TileType> types = new ArrayList<>();
@@ -34,8 +32,7 @@ public final class TileTypeRegistry {
           throw new TileTypeConflictException(type.id(), existingType, type);
         }
 
-        throw TileTypeConflictException.ofProperties(
-            type.id(), existingType.properties(), type.properties());
+        throw TileTypeConflictException.ofProperties(type.id(), existingType.properties(), type.properties());
       }
 
       return existingRuntimeId;
@@ -94,21 +91,15 @@ public final class TileTypeRegistry {
   }
 
   public List<TileType> findByRole(TileRole role) {
-    return types.stream()
-        .filter(type -> type.role() == role)
-        .toList();
+    return types.stream().filter(type -> type.role() == role).toList();
   }
 
   public List<TileType> findByLayer(TileLayerKind layer) {
-    return types.stream()
-        .filter(type -> type.layer() == layer)
-        .toList();
+    return types.stream().filter(type -> type.layer() == layer).toList();
   }
 
   public List<TileType> findByTag(String tag) {
-    return types.stream()
-        .filter(type -> type.hasTag(tag))
-        .toList();
+    return types.stream().filter(type -> type.hasTag(tag)).toList();
   }
 
   public List<TileType> all() {

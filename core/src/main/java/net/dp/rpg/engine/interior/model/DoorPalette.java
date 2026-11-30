@@ -6,7 +6,6 @@ import java.util.Map;
 import net.dp.rpg.engine.floor.graph.DoorType;
 
 public record DoorPalette(Map<DoorType, Integer> tokenByType) {
-
   public DoorPalette {
     tokenByType = Collections.unmodifiableMap(new EnumMap<>(tokenByType));
   }
@@ -14,8 +13,7 @@ public record DoorPalette(Map<DoorType, Integer> tokenByType) {
   public static DoorPalette of(TileClasses classes, Map<DoorType, String> classNameByDoorType) {
     Map<DoorType, Integer> tokens = new EnumMap<>(DoorType.class);
 
-    classNameByDoorType.forEach((doorType, className) -> tokens.put(doorType,
-        classes.tokenOf(className)));
+    classNameByDoorType.forEach((doorType, className) -> tokens.put(doorType, classes.tokenOf(className)));
 
     return new DoorPalette(tokens);
   }

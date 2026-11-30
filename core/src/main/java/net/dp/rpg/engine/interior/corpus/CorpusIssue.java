@@ -1,7 +1,6 @@
 package net.dp.rpg.engine.interior.corpus;
 
 public record CorpusIssue(Severity severity, String source, int x, int y, String message) {
-
   public enum Severity {
     ERROR,
     WARNING

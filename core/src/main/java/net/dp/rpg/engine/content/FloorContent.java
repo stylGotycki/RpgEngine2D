@@ -6,7 +6,6 @@ import java.util.Map;
 import net.dp.rpg.engine.floor.graph.RoomNode;
 
 public final class FloorContent {
-
   private final Map<RoomNode, RoomContent> rooms;
 
   FloorContent(Map<RoomNode, RoomContent> rooms) {

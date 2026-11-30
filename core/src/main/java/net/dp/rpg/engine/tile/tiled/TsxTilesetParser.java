@@ -1,6 +1,8 @@
 package net.dp.rpg.engine.tile.tiled;
 
 import com.badlogic.gdx.utils.XmlReader.Element;
+import java.util.ArrayList;
+import java.util.List;
 import net.dp.rpg.engine.tile.TileLayerKind;
 import net.dp.rpg.engine.tile.TileRole;
 import net.dp.rpg.engine.tile.TileType;
@@ -9,11 +11,7 @@ import net.dp.rpg.engine.tile.tileset.LoadedTileset;
 import net.dp.rpg.engine.tile.tileset.TilesetBinding;
 import net.dp.rpg.engine.tile.tileset.TilesetDefinition;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public final class TsxTilesetParser {
-
   private static final String ROOT_ELEMENT = "tileset";
 
   public LoadedTileset parse(Element root, String sourcePath) {
@@ -39,8 +37,7 @@ public final class TsxTilesetParser {
       throw InvalidTiledFormatException.missingElement("image", sourcePath);
     }
 
-    String imagePath = TiledPaths.resolveSibling(
-        sourcePath, requireAttribute(image, "source", sourcePath));
+    String imagePath = TiledPaths.resolveSibling(sourcePath, requireAttribute(image, "source", sourcePath));
 
     TilesetBinding.Builder binding = TilesetBinding.builder();
     List<TileType> types = new ArrayList<>();
@@ -53,15 +50,13 @@ public final class TsxTilesetParser {
       throw new InvalidTiledFormatException("Tileset '%s' defines no usable tiles in %s".formatted(id, sourcePath));
     }
 
-    TilesetDefinition definition = new TilesetDefinition(id, sourcePath, imagePath, tileWidth,
-        tileHeight, columns, tileCount, spacing, margin, binding.build(),
-        TiledProperties.read(root).asMap());
+    TilesetDefinition definition = new TilesetDefinition(id, sourcePath, imagePath, tileWidth, tileHeight, columns,
+        tileCount, spacing, margin, binding.build(), TiledProperties.read(root).asMap());
 
     return new LoadedTileset(definition, types);
   }
 
-  private void readTile(Element tile, String sourcePath, TilesetBinding.Builder binding,
-                        List<TileType> types) {
+  private void readTile(Element tile, String sourcePath, TilesetBinding.Builder binding, List<TileType> types) {
     int localId = tile.getIntAttribute("id");
     TiledProperties properties = TiledProperties.read(tile);
 
@@ -74,16 +69,12 @@ public final class TsxTilesetParser {
 
     binding.bind(typeId, localId);
 
-    TileType type = TileType.builder()
-        .id(typeId)
-        .role(TileRole.from(properties.getString(TiledProperties.ROLE)))
+    TileType type = TileType.builder().id(typeId).role(TileRole.from(properties.getString(TiledProperties.ROLE)))
         .layer(TileLayerKind.from(properties.getString(TiledProperties.GENERATION_LAYER)))
         .walkable(properties.getBoolean(TiledProperties.WALKABLE))
         .blocksSight(properties.getBoolean(TiledProperties.BLOCKS_SIGHT))
-        .defaultWeight(properties.getDouble(TiledProperties.WEIGHT))
-        .tags(properties.getTags(TiledProperties.TAGS))
-        .properties(properties.extras())
-        .build();
+        .defaultWeight(properties.getDouble(TiledProperties.WEIGHT)).tags(properties.getTags(TiledProperties.TAGS))
+        .properties(properties.extras()).build();
 
     types.add(type);
   }
@@ -92,8 +83,8 @@ public final class TsxTilesetParser {
     String value = element.getAttribute(name, null);
 
     if (value == null || value.isBlank()) {
-      throw new InvalidTiledFormatException("<%s> has no '%s' attribute in %s"
-          .formatted(element.getName(), name, sourcePath));
+      throw new InvalidTiledFormatException(
+          "<%s> has no '%s' attribute in %s".formatted(element.getName(), name, sourcePath));
     }
 
     return value;

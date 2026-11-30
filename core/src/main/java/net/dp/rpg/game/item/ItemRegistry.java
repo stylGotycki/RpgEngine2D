@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.Map;
 
 public final class ItemRegistry {
-
   public static final String PATH = "items/items.json";
 
   private final Map<String, ItemDef> items = new LinkedHashMap<>();
@@ -34,17 +33,10 @@ public final class ItemRegistry {
     String weapon = entry.getString("weapon", null);
     String potion = entry.getString("potion", null);
 
-    return new ItemDef(
-        entry.getString("id"),
-        entry.getString("name", entry.getString("id")),
-        ItemCategory.valueOf(entry.getString("category")),
-        weapon == null ? null : WeaponClass.valueOf(weapon),
-        stats(entry.get("bonus")),
-        stats(entry.get("requires")),
-        entry.getDouble("attackSpeed", 1.0),
-        potion == null ? null : PotionEffect.valueOf(potion),
-        entry.getBoolean("big", false),
-        entry.getInt("tier", 1));
+    return new ItemDef(entry.getString("id"), entry.getString("name", entry.getString("id")),
+        ItemCategory.valueOf(entry.getString("category")), weapon == null ? null : WeaponClass.valueOf(weapon),
+        stats(entry.get("bonus")), stats(entry.get("requires")), entry.getDouble("attackSpeed", 1.0),
+        potion == null ? null : PotionEffect.valueOf(potion), entry.getBoolean("big", false), entry.getInt("tier", 1));
   }
 
   private static Map<Stat, Integer> stats(JsonValue value) {

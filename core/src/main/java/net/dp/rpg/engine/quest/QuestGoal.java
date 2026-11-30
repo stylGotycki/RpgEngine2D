@@ -4,7 +4,6 @@ import java.util.List;
 
 public record QuestGoal(String id, GoalType type, String target, int count, List<Integer> rooms,
     List<String> requires) {
-
   public QuestGoal {
     if (count < 1) {
       throw new IllegalArgumentException("A goal needs a count of at least 1: " + id);

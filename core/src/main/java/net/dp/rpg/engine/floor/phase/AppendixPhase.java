@@ -5,8 +5,9 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
-
-import net.dp.rpg.engine.floor.*;
+import net.dp.rpg.engine.floor.FloorContext;
+import net.dp.rpg.engine.floor.FloorPlan;
+import net.dp.rpg.engine.floor.GridBounds;
 import net.dp.rpg.engine.floor.graph.DoorType;
 import net.dp.rpg.engine.floor.graph.FloorGraph;
 import net.dp.rpg.engine.floor.graph.RoomNode;
@@ -23,7 +24,6 @@ import net.dp.rpg.engine.tile.room.RoomCell;
 import net.dp.rpg.engine.tile.room.RoomEdge;
 
 public final class AppendixPhase {
-
   private static final int SHAPE_RETRIES = 6;
 
   private static final double DEPTH_WEIGHT = 1.0;
@@ -39,17 +39,14 @@ public final class AppendixPhase {
     int attached = 0;
     RoomNode boss = attachBoss(graph, context, shapes, shapeRandom);
     double chaining = context.plan().branches().chaining();
-    // Drawn only when chaining is on, so floors without it keep their streams.
     Random chainRandom = chaining > 0 ? context.stream("chain") : null;
     RoomNode last = null;
 
     for (int index = 0; index < wanted - 1; index++) {
       int opportunities = Math.max(1, wanted - 1 - index);
       RoomType type = context.loadout().next(AbilityPhase.APPENDIX, opportunities, typeRandom);
-      RoomNode preferred = chainRandom != null && last != null
-          && chainRandom.nextDouble() < chaining ? last : null;
-      RoomNode room = attachOne(graph, context, type, shapes, anchorRandom, shapeRandom,
-          preferred);
+      RoomNode preferred = chainRandom != null && last != null && chainRandom.nextDouble() < chaining ? last : null;
+      RoomNode room = attachOne(graph, context, type, shapes, anchorRandom, shapeRandom, preferred);
 
       if (room != null) {
         attached++;
@@ -62,8 +59,8 @@ public final class AppendixPhase {
     return new Result(attached, boss);
   }
 
-  private int spendRemaining(FloorGraph graph, FloorContext context, ShapeDrawContext shapes,
-                             Random anchorRandom, Random shapeRandom) {
+  private int spendRemaining(FloorGraph graph, FloorContext context, ShapeDrawContext shapes, Random anchorRandom,
+      Random shapeRandom) {
     int attached = 0;
 
     for (Loadout.Charge charge : context.loadout().charges(AbilityPhase.APPENDIX)) {
@@ -82,14 +79,12 @@ public final class AppendixPhase {
   }
 
   private RoomNode attachOne(FloorGraph graph, FloorContext context, RoomType type, ShapeDrawContext shapes,
-                             Random anchorRandom, Random shapeRandom) {
+      Random anchorRandom, Random shapeRandom) {
     return attachOne(graph, context, type, shapes, anchorRandom, shapeRandom, null);
   }
 
-  // A preferred anchor (the end of the branch being grown) is tried first; it must stay
-  // shallower than the boss, so the boss remains the end of the floor.
   private RoomNode attachOne(FloorGraph graph, FloorContext context, RoomType type, ShapeDrawContext shapes,
-                             Random anchorRandom, Random shapeRandom, RoomNode preferred) {
+      Random anchorRandom, Random shapeRandom, RoomNode preferred) {
     ShapePool pool = context.types().poolFor(type);
 
     if (preferred != null && canExtend(graph, preferred, context)) {
@@ -123,8 +118,7 @@ public final class AppendixPhase {
     return null;
   }
 
-  private RoomNode attachBoss(FloorGraph graph, FloorContext context, ShapeDrawContext shapes,
-                              Random shapeRandom) {
+  private RoomNode attachBoss(FloorGraph graph, FloorContext context, ShapeDrawContext shapes, Random shapeRandom) {
     if (!context.loadout().hasCharge(AbilityPhase.APPENDIX, RoomType.BOSS)) {
       return null;
     }
@@ -154,11 +148,8 @@ public final class AppendixPhase {
   private boolean canExtend(FloorGraph graph, RoomNode room, FloorContext context) {
     graph.computeDepths();
 
-    int bossDepth = graph.rooms().stream()
-        .filter(other -> other.type() == RoomType.BOSS)
-        .mapToInt(RoomNode::depth)
-        .findFirst()
-        .orElse(Integer.MAX_VALUE);
+    int bossDepth = graph.rooms().stream().filter(other -> other.type() == RoomType.BOSS).mapToInt(RoomNode::depth)
+        .findFirst().orElse(Integer.MAX_VALUE);
 
     return room.depth() + 1 < bossDepth && !freeNeighbourCells(graph, room, context.bounds()).isEmpty();
   }
@@ -169,17 +160,13 @@ public final class AppendixPhase {
     List<RoomNode> candidates = new ArrayList<>();
     List<Double> weights = new ArrayList<>();
     double total = 0.0;
-    int bossDepth = graph.rooms().stream()
-        .filter(room -> room.type() == RoomType.BOSS)
-        .mapToInt(RoomNode::depth)
-        .findFirst()
-        .orElse(Integer.MAX_VALUE);
+    int bossDepth = graph.rooms().stream().filter(room -> room.type() == RoomType.BOSS).mapToInt(RoomNode::depth)
+        .findFirst().orElse(Integer.MAX_VALUE);
 
     for (RoomNode room : graph.rooms()) {
       boolean tooDeep = room.depth() >= bossDepth;
 
-      if (room.type() == RoomType.BOSS || tooDeep
-          || freeNeighbourCells(graph, room, bounds).isEmpty()) {
+      if (room.type() == RoomType.BOSS || tooDeep || freeNeighbourCells(graph, room, bounds).isEmpty()) {
         continue;
       }
 
@@ -208,7 +195,7 @@ public final class AppendixPhase {
   }
 
   private RoomNode attach(FloorGraph graph, RoomNode anchor, ShapePool pool, FloorContext context,
-                          ShapeDrawContext shapes, Random shapeRandom) {
+      ShapeDrawContext shapes, Random shapeRandom) {
     List<RoomEdge> openings = freeNeighbourCells(graph, anchor, context.bounds());
 
     Collections.shuffle(openings, shapeRandom);
@@ -239,7 +226,7 @@ public final class AppendixPhase {
   }
 
   private RoomCell fittingOrigin(FloorGraph graph, ShapeVariant variant, RoomCell target, RoomNode anchor,
-                                 GridBounds bounds, Random shapeRandom) {
+      GridBounds bounds, Random shapeRandom) {
     List<RoomCell> anchors = new ArrayList<>(variant.shape().cells());
 
     Collections.shuffle(anchors, shapeRandom);
@@ -282,12 +269,12 @@ public final class AppendixPhase {
   }
 
   private ShapeVariant draw(FloorGraph graph, FloorContext context, ShapePool pool, ShapeDrawContext shapes,
-                            Random shapeRandom) {
+      Random shapeRandom) {
     FloorPlan plan = context.plan();
     int cellsLeft = plan.cellBudget() - graph.budgetedCells();
     int roomsLeft = Math.max(1, plan.roomCount() - graph.size());
-    double factor = ShapeDrawContext.budgetFactor(plan.cellBudget(), plan.roomCount(),
-        graph.budgetedCells(), graph.size());
+    double factor =
+        ShapeDrawContext.budgetFactor(plan.cellBudget(), plan.roomCount(), graph.budgetedCells(), graph.size());
 
     return shapes.draw(pool, roomsLeft, cellsLeft, factor, shapeRandom);
   }

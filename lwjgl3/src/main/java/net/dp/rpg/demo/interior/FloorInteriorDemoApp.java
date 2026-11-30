@@ -31,7 +31,6 @@ import net.dp.rpg.engine.tile.exception.TileException;
 import net.dp.rpg.engine.tile.render.TileMapRenderer;
 
 public final class FloorInteriorDemoApp extends ApplicationAdapter {
-
   private enum LayerView {
     BOTH,
     GROUND,
@@ -122,13 +121,13 @@ public final class FloorInteriorDemoApp extends ApplicationAdapter {
     double millis = (System.nanoTime() - started) / 1e6;
 
     logger.log("floor %s seed %d: %s".formatted(archetype.id(), seed, layout.summary()));
-    logger.log("assembled %d rooms in %.0f ms: %d retried, %d fallback".formatted(
-        floor.rooms().size(), millis, floor.retriedCount(), floor.fallbackCount()));
+    logger.log("assembled %d rooms in %.0f ms: %d retried, %d fallback".formatted(floor.rooms().size(), millis,
+        floor.retriedCount(), floor.fallbackCount()));
 
     for (GeneratedRoom room : floor.rooms()) {
       if (room.isFallback()) {
-        logger.log("  FALLBACK %s at %s: %s".formatted(room.blueprint().type(),
-            room.blueprint().anchor(), room.note()));
+        logger
+            .log("  FALLBACK %s at %s: %s".formatted(room.blueprint().type(), room.blueprint().anchor(), room.note()));
       }
     }
 
@@ -180,8 +179,7 @@ public final class FloorInteriorDemoApp extends ApplicationAdapter {
     GeneratedRoom room = floor.room(selected);
 
     if (showZones) {
-      zoneOverlay.render(room.canvas().zones(), camera, floor.tileOffsetX(node),
-          floor.tileOffsetY(node));
+      zoneOverlay.render(room.canvas().zones(), camera, floor.tileOffsetX(node), floor.tileOffsetY(node));
     }
 
     if (showRoute) {
@@ -280,13 +278,13 @@ public final class FloorInteriorDemoApp extends ApplicationAdapter {
     if (Gdx.input.isKeyJustPressed(Input.Keys.E)) {
       GeneratedRoom room = floor.room(selected);
 
-      export(room.map(), "export/interior/room-%d-%s-%d.tmx".formatted(selected,
-          room.blueprint().type(), room.blueprint().seed()));
+      export(room.map(),
+          "export/interior/room-%d-%s-%d.tmx".formatted(selected, room.blueprint().type(), room.blueprint().seed()));
     }
 
     if (Gdx.input.isKeyJustPressed(Input.Keys.X)) {
-      export(floor.map(), "export/interior/floor-%s-%d.tmx".formatted(
-          floor.layout().archetypeId(), floor.layout().seed()));
+      export(floor.map(),
+          "export/interior/floor-%s-%d.tmx".formatted(floor.layout().archetypeId(), floor.layout().seed()));
     }
 
     if (Gdx.input.isKeyJustPressed(Input.Keys.F1)) {
@@ -310,25 +308,17 @@ public final class FloorInteriorDemoApp extends ApplicationAdapter {
     }
   }
 
-  /**
-   * Regenerates only the selected room, from the floor's own blueprint for it with a seed derived
-   * from how many times it has been rerolled, so the sequence of rerolls is reproducible. The
-   * layout and every other room are untouched; the new interior is stitched into the same map.
-   */
   private void rerollSelected() {
     RoomNode node = selectedNode();
     int count = rerolls.merge(node.index(), 1, Integer::sum);
     RoomBlueprint original = floor.layout().blueprintOf(node);
-    RoomBlueprint blueprint = original.withSeed(
-        RandomSource.deriveSeed(original.seed(), "interior.reroll#" + count));
+    RoomBlueprint blueprint = original.withSeed(RandomSource.deriveSeed(original.seed(), "interior.reroll#" + count));
     GeneratedRoom room = generator.generate(blueprint);
 
     floor = floor.withRoom(node.index(), room);
 
-    logger.log(room.isFallback()
-        ? "reroll #%d of room %d: FALLBACK (%s)".formatted(count, node.index(), room.note())
-        : "reroll #%d of room %d: %s".formatted(count, node.index(),
-            describe(node, room)));
+    logger.log(room.isFallback() ? "reroll #%d of room %d: FALLBACK (%s)".formatted(count, node.index(), room.note())
+        : "reroll #%d of room %d: %s".formatted(count, node.index(), describe(node, room)));
 
     refreshView(false);
   }
@@ -344,14 +334,12 @@ public final class FloorInteriorDemoApp extends ApplicationAdapter {
 
   private static String describe(RoomNode node, GeneratedRoom room) {
     return "room %d %s %s doors=%d seed=%d %s%s".formatted(node.index(), room.blueprint().type(),
-        room.blueprint().variant().id(), room.blueprint().doors().size(),
-        room.blueprint().seed(), room.status(),
+        room.blueprint().variant().id(), room.blueprint().doors().size(), room.blueprint().seed(), room.status(),
         room.note().isEmpty() ? "" : " (" + room.note() + ")");
   }
 
   private void handleZoom() {
-    boolean zoomIn = Gdx.input.isKeyJustPressed(Input.Keys.EQUALS)
-        || Gdx.input.isKeyJustPressed(Input.Keys.PLUS);
+    boolean zoomIn = Gdx.input.isKeyJustPressed(Input.Keys.EQUALS) || Gdx.input.isKeyJustPressed(Input.Keys.PLUS);
 
     if (zoomIn) {
       camera.zoom = Math.max(MIN_ZOOM, camera.zoom / ZOOM_STEP);
@@ -385,14 +373,11 @@ public final class FloorInteriorDemoApp extends ApplicationAdapter {
   private void updateTitle() {
     GeneratedRoom room = floor.room(selected);
 
-    Gdx.graphics.setTitle(
-        "Floor %s seed %d - %d rooms (%d retried, %d fallback) - selected #%d %s %s %s".formatted(
-            floor.layout().archetypeId(), seed, floor.rooms().size(), floor.retriedCount(),
-            floor.fallbackCount(), selected, room.blueprint().type(),
-            room.blueprint().variant().id(), room.status())
-            + " - layers %s zones %s route %s markers %s".formatted(layerView,
-            showZones ? "ON" : "off", showRoute ? "ON" : "off", showMarkers ? "ON" : "off")
-            + " - [N] floor [C] archetype [click] room [R] reroll [L] layers"
-            + " [Z/V/M] overlays [E/X] export");
+    Gdx.graphics.setTitle("Floor %s seed %d - %d rooms (%d retried, %d fallback) - selected #%d %s %s %s".formatted(
+        floor.layout().archetypeId(), seed, floor.rooms().size(), floor.retriedCount(), floor.fallbackCount(), selected,
+        room.blueprint().type(), room.blueprint().variant().id(), room.status())
+        + " - layers %s zones %s route %s markers %s".formatted(layerView, showZones ? "ON" : "off",
+            showRoute ? "ON" : "off", showMarkers ? "ON" : "off")
+        + " - [N] floor [C] archetype [click] room [R] reroll [L] layers [Z/V/M] overlays [E/X] export");
   }
 }

@@ -4,7 +4,6 @@ import java.util.Arrays;
 import java.util.Locale;
 
 public enum PrefabAnchor {
-
   WALL,
 
   CELL_CENTER,
@@ -19,8 +18,8 @@ public enum PrefabAnchor {
     try {
       return valueOf(declared.trim().toUpperCase(Locale.ROOT));
     } catch (IllegalArgumentException exception) {
-      throw new IllegalArgumentException("Unknown prefab anchor '%s'; expected one of %s"
-          .formatted(declared, Arrays.toString(values())));
+      throw new IllegalArgumentException(
+          "Unknown prefab anchor '%s'; expected one of %s".formatted(declared, Arrays.toString(values())));
     }
   }
 }

@@ -9,7 +9,6 @@ import net.dp.rpg.engine.tile.room.RoomCell;
 import net.dp.rpg.engine.tile.room.RoomShape;
 
 public final class RoomShapeDef {
-
   public static final String NO_GROUP = "";
 
   private final String id;
@@ -95,8 +94,7 @@ public final class RoomShapeDef {
   private static String canonicalKey(RoomShape shape) {
     List<String> parts = new ArrayList<>();
 
-    shape.cells().stream()
-        .sorted(Comparator.comparingInt(RoomCell::y).thenComparingInt(RoomCell::x))
+    shape.cells().stream().sorted(Comparator.comparingInt(RoomCell::y).thenComparingInt(RoomCell::x))
         .forEach(cell -> parts.add(cell.x() + ":" + cell.y()));
 
     return String.join(",", parts);

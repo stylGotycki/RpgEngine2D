@@ -27,7 +27,6 @@ import net.dp.rpg.game.level.events.InteractEvent;
 import net.dp.rpg.game.level.events.PuzzleSolvedEvent;
 
 public class PuzzleScript extends EntityScript implements GameEventListener {
-
   private static final Color IDLE = new Color(0.55f, 0.55f, 0.58f, 1f);
 
   private static final Color POWER = new Color(0.45f, 0.9f, 1f, 1f);
@@ -88,7 +87,6 @@ public class PuzzleScript extends EntityScript implements GameEventListener {
 
   private boolean solved;
 
-  // Built before the player entity exists; the level hands it over with setPlayer.
   public PuzzleScript(PuzzleSpec spec, TileRoom room, TileFloor floor, TextureAtlas atlas,
       Consumer<PuzzleScript> onSolved) {
     this.spec = spec;
@@ -133,8 +131,8 @@ public class PuzzleScript extends EntityScript implements GameEventListener {
 
     for (int y = 0; y < circuit.height(); y++) {
       for (int x = 0; x < circuit.width(); x++) {
-        String region = circuit.piece(x, y) == CircuitBoard.Piece.STRAIGHT
-            ? "puzzle/pipe_straight" : "puzzle/pipe_corner";
+        String region =
+            circuit.piece(x, y) == CircuitBoard.Piece.STRAIGHT ? "puzzle/pipe_straight" : "puzzle/pipe_corner";
         cells[y * circuit.width() + x] = sprite(region, spec.circuitCell(x, y));
       }
     }
@@ -144,8 +142,7 @@ public class PuzzleScript extends EntityScript implements GameEventListener {
   }
 
   private void buildToggle(Random board) {
-    toggle = ToggleBoard.generate(PuzzleSpec.TOGGLE_BOARD_WIDTH, PuzzleSpec.TOGGLE_BOARD_HEIGHT,
-        board);
+    toggle = ToggleBoard.generate(PuzzleSpec.TOGGLE_BOARD_WIDTH, PuzzleSpec.TOGGLE_BOARD_HEIGHT, board);
     cells = new Sprite[toggle.width() * toggle.height()];
 
     for (int y = 0; y < toggle.height(); y++) {
@@ -196,13 +193,12 @@ public class PuzzleScript extends EntityScript implements GameEventListener {
     }
     if (!logged) {
       logged = true;
-      Vector2 at = getScene().getComponentStorage(TransformComponent.class).getByEntity(player)
-          .position;
+      Vector2 at = getScene().getComponentStorage(TransformComponent.class).getByEntity(player).position;
       Sprite first = sprites.get(0);
-      Gdx.app.log("Puzzle", "%s in room %d: %d sprites, first at (%.1f, %.1f) size %.1f, "
-          .formatted(spec.kind(), room.id(), sprites.size(), first.getX(), first.getY(),
-              first.getWidth()) + "colour " + first.getColor() + ", player at (%.1f, %.1f)"
-          .formatted(at.x, at.y));
+      Gdx.app.log("Puzzle",
+          "%s in room %d: %d sprites, first at (%.1f, %.1f) size %.1f, ".formatted(spec.kind(), room.id(),
+              sprites.size(), first.getX(), first.getY(), first.getWidth()) + "colour " + first.getColor()
+              + ", player at (%.1f, %.1f)".formatted(at.x, at.y));
     }
 
     if (flashTime > 0) {
@@ -215,8 +211,7 @@ public class PuzzleScript extends EntityScript implements GameEventListener {
       }
     }
 
-    Vector2 position = getScene().getComponentStorage(TransformComponent.class)
-        .getByEntity(player).position;
+    Vector2 position = getScene().getComponentStorage(TransformComponent.class).getByEntity(player).position;
     int x = (int) Math.floor(position.x - room.origin().x() * RoomGeometry.CELL_WIDTH);
     int y = (int) Math.floor(position.y - room.origin().y() * RoomGeometry.CELL_HEIGHT);
 
@@ -298,8 +293,7 @@ public class PuzzleScript extends EntityScript implements GameEventListener {
 
   @Override
   public void onEvent(GameEvent event) {
-    if (event instanceof InteractEvent interact && circuit != null && !solved
-        && floor.getActiveRoom() == room) {
+    if (event instanceof InteractEvent interact && circuit != null && !solved && floor.getActiveRoom() == room) {
       int x = (int) Math.floor(interact.x - room.origin().x() * RoomGeometry.CELL_WIDTH);
       int y = (int) Math.floor(interact.y - room.origin().y() * RoomGeometry.CELL_HEIGHT);
 
@@ -343,8 +337,7 @@ public class PuzzleScript extends EntityScript implements GameEventListener {
         for (int y = 0; y < toggle.height(); y++) {
           for (int x = 0; x < toggle.width(); x++) {
             Sprite cell = cells[y * toggle.width() + x];
-            cell.setRegion(atlas.findRegion(
-                toggle.isOn(x, y) ? "puzzle/plate_on" : "puzzle/plate_off"));
+            cell.setRegion(atlas.findRegion(toggle.isOn(x, y) ? "puzzle/plate_on" : "puzzle/plate_off"));
             cell.setColor(solved ? GOOD : Color.WHITE);
           }
         }
@@ -382,18 +375,15 @@ public class PuzzleScript extends EntityScript implements GameEventListener {
       }
     }
     for (int i = 0; i < cells.length; i++) {
-      Color colour = solved ? GOOD : i == lit ? LIT
-          : flashTime > 0 && flashColour != null ? flashColour : IDLE;
+      Color colour = solved ? GOOD : i == lit ? LIT : flashTime > 0 && flashColour != null ? flashColour : IDLE;
       cells[i].setColor(colour);
     }
   }
 
   private String hint() {
     return switch (spec.kind()) {
-      case CIRCUIT ->
-          "Stań na elemencie i naciśnij E, aby go obrócić. Połącz kryształy mocą.";
-      case TOGGLE ->
-          "Każdy krok przełącza płytkę. Zapal wszystkie. Czerwona płytka resetuje.";
+      case CIRCUIT -> "Stań na elemencie i naciśnij E, aby go obrócić. Połącz kryształy mocą.";
+      case TOGGLE -> "Każdy krok przełącza płytkę. Zapal wszystkie. Czerwona płytka resetuje.";
       case SEQUENCE -> "Stań na złotej płytce, zapamiętaj kolejność i powtórz ją.";
     };
   }

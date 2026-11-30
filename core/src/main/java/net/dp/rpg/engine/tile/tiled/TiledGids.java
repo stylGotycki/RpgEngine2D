@@ -1,15 +1,13 @@
 package net.dp.rpg.engine.tile.tiled;
 
-import net.dp.rpg.engine.tile.exception.InvalidTiledFormatException;
-
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.util.Base64;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.Inflater;
+import net.dp.rpg.engine.tile.exception.InvalidTiledFormatException;
 
 public final class TiledGids {
-
   private static final long FLAG_MASK = 0x1FFFFFFFL;
 
   private TiledGids() {
@@ -63,16 +61,14 @@ public final class TiledGids {
     byte[] bytes = decompress(raw, compression);
 
     if (bytes.length != expectedCount * 4) {
-      throw new InvalidTiledFormatException("Layer payload is %d bytes, expected %d"
-          .formatted(bytes.length, expectedCount * 4));
+      throw new InvalidTiledFormatException(
+          "Layer payload is %d bytes, expected %d".formatted(bytes.length, expectedCount * 4));
     }
 
     int[] gids = new int[expectedCount];
 
     for (int i = 0; i < expectedCount; i++) {
-      long value = (bytes[i * 4] & 0xFFL)
-          | (bytes[i * 4 + 1] & 0xFFL) << 8
-          | (bytes[i * 4 + 2] & 0xFFL) << 16
+      long value = (bytes[i * 4] & 0xFFL) | (bytes[i * 4 + 1] & 0xFFL) << 8 | (bytes[i * 4 + 2] & 0xFFL) << 16
           | (bytes[i * 4 + 3] & 0xFFL) << 24;
 
       gids[i] = stripFlags(value);

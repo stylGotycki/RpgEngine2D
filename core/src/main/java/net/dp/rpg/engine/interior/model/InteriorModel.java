@@ -8,15 +8,13 @@ import net.dp.rpg.engine.wfc.AdjacencyRules;
 import net.dp.rpg.engine.wfc.WeightTable;
 
 public final class InteriorModel {
-
   private final TileClasses classes;
 
   private final AdjacencyRules rules;
 
   private final Map<RoomType, Map<Zone, WeightTable>> weightsByTypeAndZone;
 
-  InteriorModel(TileClasses classes, AdjacencyRules rules,
-                Map<RoomType, Map<Zone, WeightTable>> weightsByTypeAndZone) {
+  InteriorModel(TileClasses classes, AdjacencyRules rules, Map<RoomType, Map<Zone, WeightTable>> weightsByTypeAndZone) {
     this.classes = classes;
     this.rules = rules;
     this.weightsByTypeAndZone = copy(weightsByTypeAndZone);
@@ -38,8 +36,9 @@ public final class InteriorModel {
     WeightTable table = weightsByTypeAndZone.get(type).get(zone);
 
     if (table == null) {
-      throw new IllegalArgumentException("No learned weights for room type %s in zone %s; the corpus has no sample of this zone"
-              .formatted(type, zone));
+      throw new IllegalArgumentException(
+          "No learned weights for room type %s in zone %s; the corpus has no sample of this zone".formatted(type,
+              zone));
     }
 
     return table;
@@ -51,8 +50,7 @@ public final class InteriorModel {
     return byZone != null && byZone.containsKey(zone);
   }
 
-  private static Map<RoomType, Map<Zone, WeightTable>> copy(
-      Map<RoomType, Map<Zone, WeightTable>> source) {
+  private static Map<RoomType, Map<Zone, WeightTable>> copy(Map<RoomType, Map<Zone, WeightTable>> source) {
     Map<RoomType, Map<Zone, WeightTable>> copy = new EnumMap<>(RoomType.class);
 
     source.forEach((type, byZone) -> copy.put(type, new EnumMap<>(byZone)));

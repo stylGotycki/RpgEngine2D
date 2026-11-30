@@ -3,7 +3,6 @@ package net.dp.rpg.engine.wfc;
 import net.dp.rpg.engine.tile.room.Direction;
 
 public final class AdjacencyRules {
-
   private static final int DIRECTIONS = Direction.values().length;
 
   private final int tokenCount;
@@ -30,8 +29,7 @@ public final class AdjacencyRules {
     TokenSet.requireToken(tokenCount, token);
     TokenSet.requireToken(tokenCount, neighbour);
 
-    return (compatible[offset(token, direction.ordinal()) + (neighbour >>> 6)]
-        & 1L << neighbour) != 0;
+    return (compatible[offset(token, direction.ordinal()) + (neighbour >>> 6)] & 1L << neighbour) != 0;
   }
 
   public TokenSet neighbours(int token, Direction direction) {
@@ -67,7 +65,6 @@ public final class AdjacencyRules {
   }
 
   public static final class Builder {
-
     private final int tokenCount;
 
     private final int words;

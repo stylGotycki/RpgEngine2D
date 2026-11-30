@@ -1,13 +1,11 @@
 package net.dp.rpg.engine.tile;
 
+import java.util.Arrays;
+import java.util.function.IntFunction;
 import lombok.Getter;
 import net.dp.rpg.engine.tile.exception.TileGridBoundsException;
 
-import java.util.Arrays;
-import java.util.function.IntFunction;
-
 public final class TileGrid {
-
   public static final int EMPTY = -1;
 
   @Getter
@@ -45,10 +43,7 @@ public final class TileGrid {
   }
 
   public boolean isInside(int x, int y) {
-    return x >= 0
-        && x < width
-        && y >= 0
-        && y < height;
+    return x >= 0 && x < width && y >= 0 && y < height;
   }
 
   public boolean isEmpty(int x, int y) {

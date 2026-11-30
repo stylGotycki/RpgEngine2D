@@ -3,7 +3,6 @@ package net.dp.rpg.engine.wfc;
 import java.util.Arrays;
 
 public final class WeightTable {
-
   private final double[] weights;
 
   private final double[] weightLogWeights;
@@ -21,7 +20,8 @@ public final class WeightTable {
       double weight = weights[token];
 
       if (!Double.isFinite(weight) || weight < 0.0) {
-        throw new IllegalArgumentException("Weight of token %d must be finite and non-negative: %s".formatted(token, weight));
+        throw new IllegalArgumentException(
+            "Weight of token %d must be finite and non-negative: %s".formatted(token, weight));
       }
 
       if (weight > 0.0) {

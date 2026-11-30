@@ -4,7 +4,6 @@ import java.util.Random;
 import java.util.function.IntFunction;
 
 public final class WfcSolver {
-
   static final double TIE_NOISE = 1e-6;
 
   private final int maxAttempts;
@@ -49,7 +48,6 @@ public final class WfcSolver {
 
     return new WfcResult(WfcResult.Status.CONTRADICTION, maxAttempts, observations, last);
   }
-
 
   public int run(WfcState state, Random random) {
     double[] noise = new double[state.cellCount()];

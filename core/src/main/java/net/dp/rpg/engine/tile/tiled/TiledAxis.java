@@ -1,7 +1,6 @@
 package net.dp.rpg.engine.tile.tiled;
 
 public final class TiledAxis {
-
   private TiledAxis() {
   }
 

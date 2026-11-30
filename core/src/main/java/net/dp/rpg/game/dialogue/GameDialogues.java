@@ -5,9 +5,8 @@ import java.util.List;
 import net.dp.rpg.engine.dialogue.DialogueLibrary;
 
 public final class GameDialogues {
-
-  public static final List<String> FILES = List.of(
-      "dialogues/narrator.json", "dialogues/quest-givers.json", "dialogues/npcs.json");
+  public static final List<String> FILES =
+      List.of("dialogues/narrator.json", "dialogues/quest-givers.json", "dialogues/npcs.json");
 
   private static DialogueLibrary library;
 

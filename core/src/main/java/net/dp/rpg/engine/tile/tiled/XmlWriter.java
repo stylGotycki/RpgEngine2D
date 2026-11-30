@@ -4,7 +4,6 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 
 final class XmlWriter {
-
   private static final String INDENT = " ";
 
   private static final String NEW_LINE = System.lineSeparator();
@@ -86,8 +85,7 @@ final class XmlWriter {
     if (startTagPending) {
       out.append("/>").append(NEW_LINE);
       startTagPending = false;
-    }
-    else {
+    } else {
       indent();
       out.append("</").append(name).append('>').append(NEW_LINE);
     }
@@ -113,8 +111,7 @@ final class XmlWriter {
 
   private void requirePendingTag(String attribute) {
     if (!startTagPending) {
-      throw new IllegalStateException(
-          "Attribute '%s' written after the element body started".formatted(attribute));
+      throw new IllegalStateException("Attribute '%s' written after the element body started".formatted(attribute));
     }
   }
 
@@ -131,9 +128,6 @@ final class XmlWriter {
   }
 
   private static String escape(String value) {
-    return value.replace("&", "&amp;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
-        .replace("\"", "&quot;");
+    return value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
   }
 }

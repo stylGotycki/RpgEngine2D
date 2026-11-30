@@ -1,15 +1,13 @@
 package net.dp.rpg.engine.floor.type;
 
-import net.dp.rpg.engine.floor.shape.ShapePool;
-import net.dp.rpg.engine.floor.shape.ShapePools;
-
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import net.dp.rpg.engine.floor.shape.ShapePool;
+import net.dp.rpg.engine.floor.shape.ShapePools;
 
 public final class RoomTypes {
-
   private final Map<RoomType, RoomTypeDefinition> byType = new EnumMap<>(RoomType.class);
 
   private final ShapePool defaultShapes;

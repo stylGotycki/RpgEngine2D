@@ -3,7 +3,6 @@ package net.dp.rpg.engine.wfc;
 import java.util.Arrays;
 
 public final class TokenSet {
-
   private final int tokenCount;
 
   private final long[] words;
@@ -140,9 +139,7 @@ public final class TokenSet {
 
   @Override
   public boolean equals(Object other) {
-    return other instanceof TokenSet set
-        && set.tokenCount == tokenCount
-        && Arrays.equals(set.words, words);
+    return other instanceof TokenSet set && set.tokenCount == tokenCount && Arrays.equals(set.words, words);
   }
 
   @Override
@@ -179,8 +176,8 @@ public final class TokenSet {
 
   private void requireSameCount(TokenSet other) {
     if (other.tokenCount != tokenCount) {
-      throw new IllegalArgumentException("Token sets of different sizes: %d and %d"
-          .formatted(tokenCount, other.tokenCount));
+      throw new IllegalArgumentException(
+          "Token sets of different sizes: %d and %d".formatted(tokenCount, other.tokenCount));
     }
   }
 
@@ -194,8 +191,7 @@ public final class TokenSet {
 
   static void requireToken(int tokenCount, int token) {
     if (token < 0 || token >= tokenCount) {
-      throw new IllegalArgumentException("Token %d is outside 0..%d"
-          .formatted(token, tokenCount - 1));
+      throw new IllegalArgumentException("Token %d is outside 0..%d".formatted(token, tokenCount - 1));
     }
   }
 }

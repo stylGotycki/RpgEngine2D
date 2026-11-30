@@ -7,17 +7,15 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
 import lombok.Setter;
-import net.dp.rpg.engine.floor.type.RoomType;
 import net.dp.rpg.engine.floor.shape.ShapeVariant;
+import net.dp.rpg.engine.floor.type.RoomType;
 import net.dp.rpg.engine.tile.room.Direction;
 import net.dp.rpg.engine.tile.room.RoomCell;
 import net.dp.rpg.engine.tile.room.RoomEdge;
 import net.dp.rpg.engine.tile.room.RoomShape;
 
 public final class RoomNode {
-
   private final int index;
 
   private final ShapeVariant variant;
@@ -169,8 +167,7 @@ public final class RoomNode {
 
   @Override
   public String toString() {
-    return "room[%d] %s %s at %d,%d".formatted(index, type, variant.id(), anchor().x(),
-        anchor().y());
+    return "room[%d] %s %s at %d,%d".formatted(index, type, variant.id(), anchor().x(), anchor().y());
   }
 
   private static Set<RoomCell> toFloorCells(RoomShape shape, RoomCell origin) {

@@ -11,15 +11,12 @@ import net.dp.rpg.engine.interior.pass.RoomCanvas;
 import net.dp.rpg.engine.tile.TileGrid;
 import net.dp.rpg.engine.wfc.WfcState;
 
-
 public final class LearnedDetailPass {
-
   private final Map<Integer, DetailStatistics> statistics;
 
   private final IntPredicate blocksWalking;
 
-  public LearnedDetailPass(Map<Integer, DetailStatistics> statistics,
-      IntPredicate blocksWalking) {
+  public LearnedDetailPass(Map<Integer, DetailStatistics> statistics, IntPredicate blocksWalking) {
     if (statistics == null || blocksWalking == null) {
       throw new IllegalArgumentException("Statistics and walkability test must not be null");
     }
@@ -36,8 +33,8 @@ public final class LearnedDetailPass {
     }
   }
 
-  private void scatterOne(RoomCanvas canvas, WfcState groundState, int[][] wallDistance,
-      DetailStatistics detail, Random random) {
+  private void scatterOne(RoomCanvas canvas, WfcState groundState, int[][] wallDistance, DetailStatistics detail,
+      Random random) {
     List<int[]> candidates = candidatesFor(canvas, detail);
     List<int[]> placed = new ArrayList<>();
 
@@ -66,8 +63,7 @@ public final class LearnedDetailPass {
 
     for (int y = 0; y < canvas.height(); y++) {
       for (int x = 0; x < canvas.width(); x++) {
-        boolean free = canvas.zones().zoneAt(x, y) == Zone.INTERIOR
-            && !canvas.ground().isFixed(x, y)
+        boolean free = canvas.zones().zoneAt(x, y) == Zone.INTERIOR && !canvas.ground().isFixed(x, y)
             && canvas.detailAt(x, y) == TileGrid.EMPTY;
 
         if (free && !(blocking && canvas.isReserved(x, y))) {

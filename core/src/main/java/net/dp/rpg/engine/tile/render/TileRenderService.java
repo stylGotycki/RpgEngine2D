@@ -1,17 +1,15 @@
 package net.dp.rpg.engine.tile.render;
 
 import com.badlogic.gdx.utils.Disposable;
+import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import net.dp.rpg.engine.tile.TileMapData;
 import net.dp.rpg.engine.tile.TileTypeRegistry;
 import net.dp.rpg.engine.tile.tileset.TilesetDefinition;
 import net.dp.rpg.engine.tile.tileset.TilesetManager;
 
-import java.util.Collection;
-import java.util.LinkedHashMap;
-import java.util.Map;
-
 public final class TileRenderService implements Disposable {
-
   private final TilesetManager tilesetManager;
 
   private final TileTypeRegistry typeRegistry;
@@ -20,8 +18,7 @@ public final class TileRenderService implements Disposable {
 
   private final long variantSeed;
 
-  public TileRenderService(TilesetManager tilesetManager, TileTypeRegistry typeRegistry,
-                           long variantSeed) {
+  public TileRenderService(TilesetManager tilesetManager, TileTypeRegistry typeRegistry, long variantSeed) {
     if (tilesetManager == null) {
       throw new IllegalArgumentException("Tileset manager must not be null");
     }
@@ -40,8 +37,7 @@ public final class TileRenderService implements Disposable {
   }
 
   private TilesetAtlas atlas(String tilesetId) {
-    return atlasesByTilesetId.computeIfAbsent(tilesetId,
-        id -> TilesetAtlas.load(tilesetManager.require(id)));
+    return atlasesByTilesetId.computeIfAbsent(tilesetId, id -> TilesetAtlas.load(tilesetManager.require(id)));
   }
 
   public TilesetDefinition swap(String tilesetId, TileMapData map, TileMapRenderer renderer) {

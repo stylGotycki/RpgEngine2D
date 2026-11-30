@@ -1,7 +1,6 @@
 package net.dp.rpg.engine.tile.exception;
 
 public class InvalidTileDefinitionException extends TileException {
-
   public InvalidTileDefinitionException(String message) {
     super(message);
   }

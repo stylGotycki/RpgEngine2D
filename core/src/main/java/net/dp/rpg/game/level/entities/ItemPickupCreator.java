@@ -14,7 +14,6 @@ import net.dp.rpg.game.item.ItemDef;
 import net.dp.rpg.game.scripts.ItemPickupScript;
 
 public class ItemPickupCreator implements Disposable {
-
   private static final float SIZE = 0.7f;
 
   private final Scene scene;

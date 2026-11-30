@@ -11,110 +11,92 @@ import net.dp.rpg.engine.EngineServices;
 import net.dp.rpg.engine.Scene;
 import net.dp.rpg.game.level.LevelBuilder;
 
-public class ButtonTable extends Table implements ButtonStateListener
-{
-    @Getter
-    private final Array<ParticleButton> buttons = new Array<>();
-    private int active = -1;
+public class ButtonTable extends Table implements ButtonStateListener {
+  @Getter
+  private final Array<ParticleButton> buttons = new Array<>();
+  private int active = -1;
 
-    private final Skin skin;
-    private final ParticleEffect particle;
+  private final Skin skin;
+  private final ParticleEffect particle;
 
-    public ButtonTable(EngineServices engine, Skin skin, ParticleEffect particle)
-    {
-        this.skin = skin;
-        this.particle = particle;
+  public ButtonTable(EngineServices engine, Skin skin, ParticleEffect particle) {
+    this.skin = skin;
+    this.particle = particle;
 
-        addButton("Play", new ChangeListener()
-        {
-            @Override
-            public void changed(ChangeEvent event, Actor actor)
-            {
-                Scene scene = engine.createScene();
-                LevelBuilder.fromSystemProperty().build(engine, scene);
-                engine.switchScene(scene);
-            }
-        });
+    addButton("Play", new ChangeListener() {
+      @Override
+      public void changed(ChangeEvent event, Actor actor) {
+        Scene scene = engine.createScene();
+        LevelBuilder.fromSystemProperty().build(engine, scene);
+        engine.switchScene(scene);
+      }
+    });
 
-        addButton("Exit", new ChangeListener()
-        {
-            @Override
-            public void changed(ChangeEvent event, Actor actor)
-            {
-                engine.exit();
-            }
-        });
+    addButton("Exit", new ChangeListener() {
+      @Override
+      public void changed(ChangeEvent event, Actor actor) {
+        engine.exit();
+      }
+    });
+  }
+
+  public void setNextActive() {
+    if (active < 0) {
+      active = 0;
+      enter(active);
+    } else {
+      exit(active);
+      active = (active + 1) % buttons.size;
+      enter(active);
+    }
+  }
+
+  public void setPreviousActive() {
+    if (active < 0) {
+      active = 0;
+      enter(active);
+    } else {
+      exit(active);
+      active = (active == 0 ? buttons.size - 1 : active - 1);
+      enter(active);
+    }
+  }
+
+  public void clickActive() {
+    if (active >= 0) {
+      buttons.get(active).getButton().fire(new ChangeListener.ChangeEvent());
+    }
+  }
+
+  @Override
+  public void enter(int buttonId) {
+    resetActive();
+    buttons.get(buttonId).enter();
+    active = buttonId;
+  }
+
+  @Override
+  public void exit(int buttonId) {
+    buttons.get(buttonId).exit();
+  }
+
+  private void resetActive() {
+    if (active >= 0) {
+      buttons.get(active).exit();
+    }
+    active = -1;
+  }
+
+  private void addButton(String name, ChangeListener changeListener) {
+    if (buttons.size > 0) {
+      this.row();
     }
 
-    public void setNextActive()
-    {
-        if(active < 0)
-        {
-            active = 0;
-            enter(active);
-        }
-        else
-        {
-            exit(active);
-            active = ( active+1 ) % buttons.size;
-            enter(active);
-        }
-    }
+    ParticleButton button = new ParticleButton(name, new ParticleEffect(particle), skin);
+    button.setListener(this, buttons.size);
+    button.addListener(changeListener);
+    buttons.add(button);
 
-    public void setPreviousActive()
-    {
-        if(active < 0)
-        {
-            active = 0;
-            enter(active);
-        }
-        else
-        {
-            exit(active);
-            active = (active == 0 ? buttons.size-1 : active-1);
-            enter(active);
-        }
-    }
-
-    public void clickActive()
-    {
-        if(active >= 0)
-        {
-            buttons.get(active).getButton().fire(new ChangeListener.ChangeEvent());
-        }
-    }
-
-    @Override
-    public void enter(int buttonId)
-    {
-        resetActive();
-        buttons.get(buttonId).enter();
-        active = buttonId;
-    }
-
-    @Override
-    public void exit(int buttonId)
-    {
-        buttons.get(buttonId).exit();
-    }
-
-    private void resetActive()
-    {
-        if(active >= 0)
-            buttons.get(active).exit();
-        active = -1;
-    }
-
-    private void addButton(String name, ChangeListener changeListener)
-    {
-        if(buttons.size > 0)
-            this.row();
-
-        ParticleButton button = new ParticleButton(name, new ParticleEffect(particle), skin);
-        button.setListener(this, buttons.size);
-        button.addListener(changeListener);
-        buttons.add(button);
-
-        this.add(button).width(200).pad(10);
-    }
+    this.add(button).width(200).pad(10);
+  }
 }

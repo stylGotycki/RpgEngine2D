@@ -12,7 +12,6 @@ import net.dp.rpg.game.level.events.DialogueChoiceEvent;
 import net.dp.rpg.game.level.events.DialogueEndedEvent;
 
 public class DialogueController {
-
   private static final float CHARACTERS_PER_SECOND = 45f;
 
   private DialogueRunner runner;
@@ -64,7 +63,6 @@ public class DialogueController {
     }
   }
 
-  // E or space: finish the line first, then go on (or take the highlighted choice).
   public void confirm() {
     if (!isOpen()) {
       return;

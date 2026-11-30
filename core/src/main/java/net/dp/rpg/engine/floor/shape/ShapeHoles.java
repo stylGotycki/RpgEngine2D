@@ -11,7 +11,6 @@ import net.dp.rpg.engine.tile.room.RoomCell;
 import net.dp.rpg.engine.tile.room.RoomShape;
 
 public final class ShapeHoles {
-
   private ShapeHoles() {
   }
 
@@ -56,8 +55,7 @@ public final class ShapeHoles {
   }
 
   private static boolean inExpandedBox(RoomShape shape, RoomCell cell) {
-    return cell.x() >= -1 && cell.x() <= shape.cellsAcross()
-        && cell.y() >= -1 && cell.y() <= shape.cellsHigh();
+    return cell.x() >= -1 && cell.x() <= shape.cellsAcross() && cell.y() >= -1 && cell.y() <= shape.cellsHigh();
   }
 
   private static List<List<RoomCell>> groupRegions(List<RoomCell> cells) {

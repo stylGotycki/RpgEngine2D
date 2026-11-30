@@ -1,5 +1,4 @@
 package net.dp.rpg.engine.animation;
 
-public interface AnimationId
-{
+public interface AnimationId {
 }

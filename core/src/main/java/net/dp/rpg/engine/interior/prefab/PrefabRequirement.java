@@ -1,7 +1,6 @@
 package net.dp.rpg.engine.interior.prefab;
 
 public record PrefabRequirement(String group, int count, boolean mandatory, double chance) {
-
   public PrefabRequirement {
     if (group == null || group.isBlank()) {
       throw new IllegalArgumentException("Prefab group must not be blank");

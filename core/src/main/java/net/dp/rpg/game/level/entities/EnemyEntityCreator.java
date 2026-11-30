@@ -11,9 +11,8 @@ import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Disposable;
 import java.util.HashMap;
 import java.util.Map;
-
-import net.dp.rpg.engine.animation.AnimationSet;
 import net.dp.rpg.engine.Scene;
+import net.dp.rpg.engine.animation.AnimationSet;
 import net.dp.rpg.engine.components.AnimationComponent;
 import net.dp.rpg.engine.components.FractionComponent;
 import net.dp.rpg.engine.components.HealthComponent;
@@ -32,8 +31,6 @@ import net.dp.rpg.game.scripts.SkeletonScript;
 import net.dp.rpg.game.scripts.SpiderScript;
 
 public class EnemyEntityCreator implements Disposable {
-
-  // As SpiderEntityCreator on dev: one hit on touch, then once per second while touching.
   private static final float KNOCKBACK = 10;
 
   private static final float DAMAGE_DELAY = 1;
@@ -58,8 +55,7 @@ public class EnemyEntityCreator implements Disposable {
 
   private final Map<String, Animation<TextureRegion>> animations = new HashMap<>();
 
-  public EnemyEntityCreator(Scene scene, TextureAtlas atlas, int player,
-      DialogueController dialogues) {
+  public EnemyEntityCreator(Scene scene, TextureAtlas atlas, int player, DialogueController dialogues) {
     this.dialogues = dialogues;
     this.scene = scene;
     this.atlas = atlas;
@@ -73,7 +69,6 @@ public class EnemyEntityCreator implements Disposable {
     fixtureDef.restitution = 0f;
     fixtureDef.friction = 0f;
     fixtureDef.density = 1f;
-    // ENEMY_ATTACK: the body itself hurts the player through CombatSystem.
     fixtureDef.filter.categoryBits = (short) (FixtureCategory.ENEMY | FixtureCategory.ENEMY_ATTACK);
     fixtureDef.isSensor = false;
     fixtureDef.shape = circle;
@@ -105,18 +100,17 @@ public class EnemyEntityCreator implements Disposable {
     scene.addComponent(entityId, new HealthComponent(enemy.health(), enemy.health()));
     scene.addComponent(entityId, new SpriteComponent(sprite, false));
     scene.addComponent(entityId, new AnimationComponent(animationSet));
-    scene.addComponent(entityId,
-        new PeriodicAttackComponent(enemy.damage(), KNOCKBACK, DAMAGE_DELAY));
+    scene.addComponent(entityId, new PeriodicAttackComponent(enemy.damage(), KNOCKBACK, DAMAGE_DELAY));
     scene.addComponent(entityId, new FractionComponent(Fraction.ENEMY));
-    EnemyScript enemyScript = switch (enemy.id())
-    {
-        case "spider" -> new SpiderScript(player, enemy, floor, home, dialogues);
-        case "skeleton" -> new SkeletonScript(player, enemy, floor, home, dialogues);
-        case "boss" -> new BoneKingScript(player, enemy, floor, home, dialogues, new EnemyEntityCreator(scene, atlas, player, dialogues));
-        case "miniboss" -> new SpiderScript(player, enemy, floor, home, dialogues);
-        default -> new EnemyScript(player, enemy, floor, home, dialogues);
+    EnemyScript enemyScript = switch (enemy.id()) {
+      case "spider" -> new SpiderScript(player, enemy, floor, home, dialogues);
+      case "skeleton" -> new SkeletonScript(player, enemy, floor, home, dialogues);
+      case "boss" -> new BoneKingScript(player, enemy, floor, home, dialogues,
+          new EnemyEntityCreator(scene, atlas, player, dialogues));
+      case "miniboss" -> new SpiderScript(player, enemy, floor, home, dialogues);
+      default -> new EnemyScript(player, enemy, floor, home, dialogues);
     };
-      scene.addComponent(entityId, new ScriptComponent(enemyScript));
+    scene.addComponent(entityId, new ScriptComponent(enemyScript));
 
     return entityId;
   }

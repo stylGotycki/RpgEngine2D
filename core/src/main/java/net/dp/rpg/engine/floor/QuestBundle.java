@@ -5,7 +5,6 @@ import java.util.List;
 import net.dp.rpg.engine.floor.graph.RoomNode;
 
 public record QuestBundle(String id, List<RoomNode> rooms) {
-
   public QuestBundle {
     if (rooms.isEmpty()) {
       throw new IllegalArgumentException("A quest bundle needs at least one room: " + id);

@@ -7,9 +7,7 @@ import net.dp.rpg.engine.floor.graph.RoomLink;
 import net.dp.rpg.engine.floor.graph.RoomNode;
 import net.dp.rpg.engine.tile.room.RoomCell;
 
-
 public record FloorReveal(Set<Integer> rooms, RoomCell walker, boolean complete) {
-
   public FloorReveal {
     rooms = Set.copyOf(rooms);
   }

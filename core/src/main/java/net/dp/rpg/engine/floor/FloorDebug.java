@@ -1,7 +1,6 @@
 package net.dp.rpg.engine.floor;
 
 import java.util.Arrays;
-
 import net.dp.rpg.engine.floor.graph.DoorType;
 import net.dp.rpg.engine.floor.graph.FloorGraph;
 import net.dp.rpg.engine.floor.graph.RoomLink;
@@ -10,7 +9,6 @@ import net.dp.rpg.engine.tile.room.Direction;
 import net.dp.rpg.engine.tile.room.RoomCell;
 
 public final class FloorDebug {
-
   private static final String TRUNK_SYMBOLS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
   private static final String APPENDIX_SYMBOLS = "abcdefghijklmnopqrstuvwxyz";
@@ -50,9 +48,8 @@ public final class FloorDebug {
 
     RoomNode deepest = graph.deepest();
 
-    return "rooms=%d cells=%d doors=%d deadEnds=%d maxDepth=%d".formatted(
-        graph.size(), graph.usedCells(), graph.links().size(), graph.deadEnds().size(),
-        deepest == null ? 0 : deepest.depth());
+    return "rooms=%d cells=%d doors=%d deadEnds=%d maxDepth=%d".formatted(graph.size(), graph.usedCells(),
+        graph.links().size(), graph.deadEnds().size(), deepest == null ? 0 : deepest.depth());
   }
 
   private static void paintGaps(char[][] canvas, FloorGraph graph, RoomNode room, RoomCell cell) {
@@ -60,8 +57,8 @@ public final class FloorDebug {
     paintGap(canvas, graph, room, cell, Direction.NORTH, '|', '"');
   }
 
-  private static void paintGap(char[][] canvas, FloorGraph graph, RoomNode room, RoomCell cell,
-                               Direction direction, char doorSymbol, char lockedSymbol) {
+  private static void paintGap(char[][] canvas, FloorGraph graph, RoomNode room, RoomCell cell, Direction direction,
+      char doorSymbol, char lockedSymbol) {
     RoomCell neighbour = cell.neighbour(direction);
     RoomNode other = graph.roomAt(neighbour);
 

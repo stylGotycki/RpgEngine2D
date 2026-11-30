@@ -3,7 +3,6 @@ package net.dp.rpg.engine.tile.exception;
 import java.util.Collection;
 
 public class UnknownTileTypeException extends TileException {
-
   private UnknownTileTypeException(String message) {
     super(message);
   }
@@ -17,7 +16,7 @@ public class UnknownTileTypeException extends TileException {
   }
 
   public static UnknownTileTypeException byRuntimeId(int runtimeId, int registrySize) {
-    return new UnknownTileTypeException("Unknown tile runtime id %d, registry holds %d types"
-        .formatted(runtimeId, registrySize));
+    return new UnknownTileTypeException(
+        "Unknown tile runtime id %d, registry holds %d types".formatted(runtimeId, registrySize));
   }
 }

@@ -2,10 +2,8 @@ package net.dp.rpg.engine.interior.pass;
 
 import java.util.Random;
 import net.dp.rpg.engine.interior.corpus.Zone;
-import net.dp.rpg.engine.tile.TileGrid;
 
 public final class DetailPass {
-
   private final int detailRuntimeId;
 
   private final double chance;

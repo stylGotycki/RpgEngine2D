@@ -7,17 +7,13 @@ import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import java.util.ArrayList;
 import java.util.List;
 
-// textures.atlas and textures.png must come from the same packing: an atlas that knows a region
-// over an older png draws that region as empty, with no error anywhere.
 public final class AtlasCheck {
-
   private AtlasCheck() {
   }
 
   public static List<String> emptyRegions(String atlasPath, String prefix) {
     FileHandle atlasFile = Gdx.files.internal(atlasPath);
-    TextureAtlas.TextureAtlasData data = new TextureAtlas.TextureAtlasData(atlasFile,
-        atlasFile.parent(), false);
+    TextureAtlas.TextureAtlasData data = new TextureAtlas.TextureAtlasData(atlasFile, atlasFile.parent(), false);
     List<String> empty = new ArrayList<>();
 
     for (TextureAtlas.TextureAtlasData.Page page : data.getPages()) {

@@ -6,7 +6,6 @@ import net.dp.rpg.engine.interior.corpus.Zone;
 import net.dp.rpg.engine.interior.corpus.ZoneMap;
 
 final class WallDistance {
-
   private static final int[] DX = {-1, 0, 1, -1, 1, -1, 0, 1};
 
   private static final int[] DY = {-1, -1, -1, 0, 0, 1, 1, 1};

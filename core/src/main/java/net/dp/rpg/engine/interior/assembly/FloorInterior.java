@@ -17,7 +17,6 @@ import net.dp.rpg.engine.tile.room.RoomCell;
 import net.dp.rpg.engine.tile.room.RoomGeometry;
 
 public final class FloorInterior {
-
   private final FloorLayout layout;
 
   private final List<GeneratedRoom> rooms;
@@ -32,8 +31,8 @@ public final class FloorInterior {
 
   private final TileMapData map;
 
-  private FloorInterior(FloorLayout layout, List<GeneratedRoom> rooms, int minCellX, int minCellY,
-      int cellsAcross, int cellsHigh) {
+  private FloorInterior(FloorLayout layout, List<GeneratedRoom> rooms, int minCellX, int minCellY, int cellsAcross,
+      int cellsHigh) {
     this.layout = layout;
     this.rooms = List.copyOf(rooms);
     this.minCellX = minCellX;
@@ -50,8 +49,7 @@ public final class FloorInterior {
     for (RoomNode node : nodes) {
       if (node.index() != rooms.size()) {
         throw new IllegalStateException(
-            "Room index %d is not its position %d in the graph".formatted(node.index(),
-                rooms.size()));
+            "Room index %d is not its position %d in the graph".formatted(node.index(), rooms.size()));
       }
 
       rooms.add(generator.generate(layout.blueprintOf(node)));
@@ -115,8 +113,7 @@ public final class FloorInterior {
       return null;
     }
 
-    RoomCell cell = new RoomCell(minCellX + RoomGeometry.cellXOf(tileX),
-        minCellY + RoomGeometry.cellYOf(tileY));
+    RoomCell cell = new RoomCell(minCellX + RoomGeometry.cellXOf(tileX), minCellY + RoomGeometry.cellYOf(tileY));
 
     return layout.graph().roomAt(cell);
   }
@@ -156,14 +153,12 @@ public final class FloorInterior {
       details.blit(room.map().requireLayer(TileLayerKind.DETAILS).grid(), offsetX, offsetY, true);
 
       for (TileMapObject object : room.map().objects()) {
-        objects.add(new TileMapObject(objects.size() + 1, object.name(), object.type(),
-            object.x() + offsetX, object.y() + offsetY, object.width(), object.height(),
-            object.properties()));
+        objects.add(new TileMapObject(objects.size() + 1, object.name(), object.type(), object.x() + offsetX,
+            object.y() + offsetY, object.width(), object.height(), object.properties()));
       }
     }
 
-    List<TileLayer> layers = List.of(
-        new TileLayer("Ground", TileLayerKind.GROUND, ground),
+    List<TileLayer> layers = List.of(new TileLayer("Ground", TileLayerKind.GROUND, ground),
         new TileLayer("Details", TileLayerKind.DETAILS, details));
     Map<String, Object> properties = new LinkedHashMap<>();
 
@@ -173,15 +168,12 @@ public final class FloorInterior {
     return new TileMapData(layers, objects, properties);
   }
 
-  private static void requireNoOverlap(TileGrid floor, TileGrid room, int offsetX, int offsetY,
-      GeneratedRoom owner) {
+  private static void requireNoOverlap(TileGrid floor, TileGrid room, int offsetX, int offsetY, GeneratedRoom owner) {
     for (int y = 0; y < room.getHeight(); y++) {
       for (int x = 0; x < room.getWidth(); x++) {
-        if (room.get(x, y) != TileGrid.EMPTY && floor.get(offsetX + x, offsetY + y)
-            != TileGrid.EMPTY) {
-          throw new IllegalStateException(
-              "Room at %s overwrites an already filled tile at floor tile %d,%d".formatted(
-                  owner.blueprint().anchor(), offsetX + x, offsetY + y));
+        if (room.get(x, y) != TileGrid.EMPTY && floor.get(offsetX + x, offsetY + y) != TileGrid.EMPTY) {
+          throw new IllegalStateException("Room at %s overwrites an already filled tile at floor tile %d,%d"
+              .formatted(owner.blueprint().anchor(), offsetX + x, offsetY + y));
         }
       }
     }

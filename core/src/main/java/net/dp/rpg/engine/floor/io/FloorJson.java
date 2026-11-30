@@ -5,15 +5,14 @@ import com.badlogic.gdx.utils.JsonValue;
 import com.badlogic.gdx.utils.JsonWriter;
 import java.util.ArrayList;
 import java.util.List;
-import net.dp.rpg.engine.floor.FloorDescriptor;
 import net.dp.rpg.engine.floor.BranchSettings;
+import net.dp.rpg.engine.floor.FloorDescriptor;
 import net.dp.rpg.engine.floor.FloorSettings;
+import net.dp.rpg.engine.floor.LoopSettings;
 import net.dp.rpg.engine.floor.QuestSettings;
 import net.dp.rpg.engine.floor.RoomMix;
-import net.dp.rpg.engine.floor.LoopSettings;
 
 public final class FloorJson {
-
   private static final int SINGLE_LINE_COLUMNS = 160;
 
   private FloorJson() {
@@ -103,21 +102,16 @@ public final class FloorJson {
     List<FloorDocument.RoomDoc> rooms = new ArrayList<>();
 
     for (JsonValue node = child(root, "rooms"); node != null; node = node.next) {
-      rooms.add(new FloorDocument.RoomDoc(
-          node.getString("at"),
-          strings(node.get("cells")),
-          node.getString("shape", "1x1"),
-          node.getInt("rot", 0),
-          node.getString("type", "NORMAL"),
-          node.getString("phase", "TRUNK"),
-          node.getString("quest", null)));
+      rooms.add(new FloorDocument.RoomDoc(node.getString("at"), strings(node.get("cells")),
+          node.getString("shape", "1x1"), node.getInt("rot", 0), node.getString("type", "NORMAL"),
+          node.getString("phase", "TRUNK"), node.getString("quest", null)));
     }
 
     List<FloorDocument.DoorDoc> doors = new ArrayList<>();
 
     for (JsonValue node = child(root, "doors"); node != null; node = node.next) {
-      doors.add(new FloorDocument.DoorDoc(node.getString("at"), node.getString("dir"),
-          node.getString("type", "NORMAL")));
+      doors.add(
+          new FloorDocument.DoorDoc(node.getString("at"), node.getString("dir"), node.getString("type", "NORMAL")));
     }
 
     List<FloorDocument.QuestDoc> quests = new ArrayList<>();
@@ -126,20 +120,10 @@ public final class FloorJson {
       quests.add(new FloorDocument.QuestDoc(node.getString("id"), strings(node.get("rooms"))));
     }
 
-    return new FloorDocument(
-        root.getInt("format", FloorDocument.FORMAT),
-        root.getString("generator", "unknown"),
-        root.getString("content", ""),
-        root.getString("archetype", "default"),
-        root.getLong("seed", 0L),
-        root.getString("descriptor", ""),
-        root.getInt("attempt", FloorDescriptor.DIRECT),
-        settings(root.get("settings")),
-        strings(root.get("preview")),
-        rooms,
-        doors,
-        quests,
-        state(root.get("state")));
+    return new FloorDocument(root.getInt("format", FloorDocument.FORMAT), root.getString("generator", "unknown"),
+        root.getString("content", ""), root.getString("archetype", "default"), root.getLong("seed", 0L),
+        root.getString("descriptor", ""), root.getInt("attempt", FloorDescriptor.DIRECT),
+        settings(root.get("settings")), strings(root.get("preview")), rooms, doors, quests, state(root.get("state")));
   }
 
   private static JsonValue settings(FloorSettings settings) {
@@ -158,8 +142,7 @@ public final class FloorJson {
     node.addChild("linearity", new JsonValue(settings.linearity()));
     JsonValue branches = object();
     branches.addChild("chaining", new JsonValue(settings.branches().chaining()));
-    branches.addChild("deadEndMinibosses",
-        new JsonValue(settings.branches().deadEndMinibosses()));
+    branches.addChild("deadEndMinibosses", new JsonValue(settings.branches().deadEndMinibosses()));
     node.addChild("branches", branches);
     JsonValue rooms = object();
     rooms.addChild("shops", new JsonValue(settings.rooms().shops()));
@@ -169,7 +152,6 @@ public final class FloorJson {
     rooms.addChild("empty", new JsonValue(settings.rooms().empty()));
     rooms.addChild("collectible", new JsonValue(settings.rooms().collectible()));
     node.addChild("rooms", rooms);
-    // Last, as before 0.11.0.
     node.addChild("questRoomRatio", new JsonValue(settings.questRoomRatio()));
 
     return node;
@@ -181,22 +163,19 @@ public final class FloorJson {
     }
 
     JsonValue loops = node.get("loops");
-    // Documents from before 0.11.0 have no adaptive fields: they get the defaults of that time.
     JsonValue branches = node.get("branches");
     JsonValue rooms = node.get("rooms");
     RoomMix mix = rooms == null ? RoomMix.DEFAULT
-        : new RoomMix(rooms.getDouble("shops"), rooms.getDouble("minibosses"),
-            rooms.getDouble("normal"), rooms.getDouble("puzzle"), rooms.getDouble("empty"),
-            rooms.getDouble("collectible"));
+        : new RoomMix(rooms.getDouble("shops"), rooms.getDouble("minibosses"), rooms.getDouble("normal"),
+            rooms.getDouble("puzzle"), rooms.getDouble("empty"), rooms.getDouble("collectible"));
 
-    return new FloorSettings(node.getInt("minRooms"), node.getInt("maxRooms"),
-        node.getDouble("trunkRatio"), node.getDouble("criticalShare"),
-        new LoopSettings(loops.getDouble("perRoom"), loops.getInt("minCycleRooms"),
-            loops.getDouble("maxCriticalLoss")), node.getDouble("questRoomRatio"),
-        node.getInt("questBundleMax", QuestSettings.defaults().maxBundleSize()),
-        node.getDouble("linearity", 0),
-        branches == null ? BranchSettings.NONE : new BranchSettings(
-            branches.getDouble("chaining"), branches.getDouble("deadEndMinibosses")), mix);
+    return new FloorSettings(node.getInt("minRooms"), node.getInt("maxRooms"), node.getDouble("trunkRatio"),
+        node.getDouble("criticalShare"),
+        new LoopSettings(loops.getDouble("perRoom"), loops.getInt("minCycleRooms"), loops.getDouble("maxCriticalLoss")),
+        node.getDouble("questRoomRatio"), node.getInt("questBundleMax", QuestSettings.defaults().maxBundleSize()),
+        node.getDouble("linearity", 0), branches == null ? BranchSettings.NONE
+            : new BranchSettings(branches.getDouble("chaining"), branches.getDouble("deadEndMinibosses")),
+        mix);
   }
 
   private static FloorDocument.StateDoc state(JsonValue node) {

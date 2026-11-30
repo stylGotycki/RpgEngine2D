@@ -9,43 +9,37 @@ import net.dp.rpg.engine.Engine;
 import net.dp.rpg.game.SkillType;
 import net.dp.rpg.game.level.events.SkillPointUsedEvent;
 
-public class SkillField extends ImageButton
-{
-    int skillLevel;
-    SkillType skillType;
-    SkillField parent;
+public class SkillField extends ImageButton {
+  int skillLevel;
+  SkillType skillType;
+  SkillField parent;
 
-    public SkillField(Skin skin, SkillType skillType, int skillLevel, SkillField parent)
-    {
-        super(skin, "skill-" + skillType.getColorString());
+  public SkillField(Skin skin, SkillType skillType, int skillLevel, SkillField parent) {
+    super(skin, "skill-" + skillType.getColorString());
 
-        this.skillType = skillType;
-        this.skillLevel = skillLevel;
-        this.parent = parent;
+    this.skillType = skillType;
+    this.skillLevel = skillLevel;
+    this.parent = parent;
 
-        getImageCell().expand().fill();
+    getImageCell().expand().fill();
 
-        addListener(new ChangeListener()
-        {
-            @Override
-            public void changed(ChangeEvent event, Actor actor)
-            {
-                actor.setTouchable(Touchable.disabled);
-                Engine.eventBus.publish(SkillPointUsedEvent.class, e ->
-                {
-                    e.level = skillLevel;
-                    e.skillType = skillType;
-                });
-            }
+    addListener(new ChangeListener() {
+      @Override
+      public void changed(ChangeEvent event, Actor actor) {
+        actor.setTouchable(Touchable.disabled);
+        Engine.eventBus.publish(SkillPointUsedEvent.class, e -> {
+          e.level = skillLevel;
+          e.skillType = skillType;
         });
-    }
+      }
+    });
+  }
 
-    public void updateState(int availablePoints)
-    {
-        // A chosen field stays chosen: clicking it again would uncheck it without refunding.
-        if(!isChecked() && (parent == null || parent.isChecked()) && availablePoints > 0)
-            this.setTouchable(Touchable.enabled);
-        else
-            this.setTouchable(Touchable.disabled);
+  public void updateState(int availablePoints) {
+    if (!isChecked() && (parent == null || parent.isChecked()) && availablePoints > 0) {
+      this.setTouchable(Touchable.enabled);
+    } else {
+      this.setTouchable(Touchable.disabled);
     }
+  }
 }

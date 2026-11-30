@@ -16,10 +16,7 @@ import net.dp.rpg.engine.interior.InteriorGenerator;
 import net.dp.rpg.engine.tile.TileSystem;
 import net.dp.rpg.game.level.PlaceholderInterior;
 
-// Generates whole floors (with WFC interiors) off the render thread. The interior data is
-// loaded on the GL thread and then only touched here; a newer request cancels the one running.
 final class SampleWorker {
-
   static final int FLOORS = 16;
 
   static final long FIRST_SEED = 40_000_000L;
@@ -46,9 +43,7 @@ final class SampleWorker {
     this.interiors = PlaceholderInterior.generator(context, tiles);
   }
 
-  // Neutral may be null when its means are already known; the callback runs on the GL thread.
-  void sample(Adaptation adaptation, Adaptation neutral,
-      BiConsumer<FloorStatistics, FloorStatistics> done) {
+  void sample(Adaptation adaptation, Adaptation neutral, BiConsumer<FloorStatistics, FloorStatistics> done) {
     int request = latest.incrementAndGet();
 
     executor.execute(() -> {
@@ -65,7 +60,6 @@ final class SampleWorker {
     });
   }
 
-  // Null when a newer request came in meanwhile.
   private FloorStatistics run(Adaptation adaptation, int request) {
     List<FloorSample> samples = new ArrayList<>();
 
@@ -73,8 +67,7 @@ final class SampleWorker {
       if (latest.get() != request) {
         return null;
       }
-      samples.add(FloorSample.generate(archetype, adaptation, FIRST_SEED + i, interiors,
-          tiles.types()));
+      samples.add(FloorSample.generate(archetype, adaptation, FIRST_SEED + i, interiors, tiles.types()));
     }
 
     return FloorStatistics.of(samples);

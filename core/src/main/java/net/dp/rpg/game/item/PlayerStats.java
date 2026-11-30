@@ -8,7 +8,6 @@ import java.util.Optional;
 import java.util.Random;
 
 public final class PlayerStats {
-
   public static final int POTION_SLOTS = 3;
 
   public static final float SMALL_DURATION = 20f;
@@ -36,7 +35,6 @@ public final class PlayerStats {
   private ItemDef ring;
 
   public static final class ActiveEffect {
-
     private final PotionEffect effect;
 
     private final boolean big;
@@ -142,8 +140,6 @@ public final class PlayerStats {
     return (float) (raw * (1 - reduction));
   }
 
-  // Requirements count the points the player spent, not bonuses: a ring must not unlock a weapon
-  // and plate armour must not take one away.
   public Optional<String> missingRequirement(ItemDef item) {
     for (Map.Entry<Stat, Integer> requirement : item.requires().entrySet()) {
       if (base(requirement.getKey()) < requirement.getValue()) {
@@ -234,8 +230,6 @@ public final class PlayerStats {
     return potions[slot];
   }
 
-  // Healing is returned for the caller to apply to the health component; other effects start,
-  // and drinking one already running restarts its timer with the longer of the two durations.
   public float usePotion(int slot) {
     ItemDef potion = potions[slot];
 

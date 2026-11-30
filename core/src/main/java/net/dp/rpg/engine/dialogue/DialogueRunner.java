@@ -8,7 +8,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public final class DialogueRunner {
-
   private static final Pattern VARIABLE = Pattern.compile("\\{(\\w+)\\}");
 
   private final Dialogue dialogue;
@@ -19,8 +18,7 @@ public final class DialogueRunner {
 
   private DialogueNode current;
 
-  public DialogueRunner(Dialogue dialogue, Map<String, String> variables,
-      Consumer<String> actions) {
+  public DialogueRunner(Dialogue dialogue, Map<String, String> variables, Consumer<String> actions) {
     this.dialogue = dialogue;
     this.variables = new HashMap<>(variables);
     this.actions = actions;
@@ -48,8 +46,7 @@ public final class DialogueRunner {
   }
 
   public List<String> choices() {
-    return current == null ? List.of()
-        : current.choices().stream().map(choice -> fill(choice.text())).toList();
+    return current == null ? List.of() : current.choices().stream().map(choice -> fill(choice.text())).toList();
   }
 
   public void advance() {

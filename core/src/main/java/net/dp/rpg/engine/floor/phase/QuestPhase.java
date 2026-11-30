@@ -16,7 +16,6 @@ import net.dp.rpg.engine.floor.graph.RoomLink;
 import net.dp.rpg.engine.floor.graph.RoomNode;
 
 public final class QuestPhase {
-
   private static final int SEED_ATTEMPTS = 12;
 
   public List<QuestBundle> assign(FloorGraph graph, FloorContext context) {

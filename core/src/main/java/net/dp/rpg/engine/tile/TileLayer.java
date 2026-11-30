@@ -3,7 +3,6 @@ package net.dp.rpg.engine.tile;
 import net.dp.rpg.engine.tile.exception.InvalidTileMapException;
 
 public record TileLayer(String name, TileLayerKind kind, TileGrid grid) {
-
   public TileLayer {
     if (name == null || name.isBlank()) {
       throw new InvalidTileMapException("Layer name must not be blank");

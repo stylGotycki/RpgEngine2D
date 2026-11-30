@@ -1,11 +1,9 @@
 package net.dp.rpg.engine.tile;
 
+import java.util.Locale;
 import net.dp.rpg.engine.tile.exception.InvalidTileDefinitionException;
 
-import java.util.Locale;
-
 public enum TileRole {
-
   FLOOR(true),
   DOOR(true),
   HAZARD(true),

@@ -5,18 +5,9 @@ import net.dp.rpg.engine.interior.pass.RoomCanvas;
 import net.dp.rpg.engine.tile.TileMapData;
 import net.dp.rpg.engine.wfc.WfcState;
 
-
-public record GeneratedRoom(
-    RoomBlueprint blueprint,
-    RoomCanvas canvas,
-    WfcState ground,
-    TileMapData map,
-    Status status,
-    int roomAttempts,
-    String note) {
-
+public record GeneratedRoom(RoomBlueprint blueprint, RoomCanvas canvas, WfcState ground, TileMapData map, Status status,
+    int roomAttempts, String note) {
   public enum Status {
-
     GENERATED,
     FALLBACK
   }

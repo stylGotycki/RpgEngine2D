@@ -18,10 +18,7 @@ import net.dp.rpg.engine.quest.GoalType;
 import net.dp.rpg.game.level.gui.GameFonts;
 import net.dp.rpg.game.minimap.MinimapIcons;
 
-// F3: the profile this floor was generated from, what the generator made of it, and the profile
-// the floor played so far points to. Text with font markup, refreshed a few times a second.
 public class AdaptationOverlay extends Table {
-
   private static final float REFRESH_SECONDS = 0.25f;
 
   private static final int BAR = 10;
@@ -41,13 +38,11 @@ public class AdaptationOverlay extends Table {
     this.title = new Label("", skin, GameFonts.LABEL);
     this.text = new Label("", skin, GameFonts.LABEL);
 
-    setBackground(new TextureRegionDrawable(atlas.findRegion(MinimapIcons.PIXEL))
-        .tint(new Color(0f, 0f, 0f, 0.7f)));
+    setBackground(new TextureRegionDrawable(atlas.findRegion(MinimapIcons.PIXEL)).tint(new Color(0f, 0f, 0f, 0.7f)));
     pad(10);
     defaults().left();
     add(title).row();
 
-    // The font is proportional, so the axes are a table rather than padded text.
     Table profile = new Table();
     profile.defaults().left().padRight(10);
     for (PlayStyle style : PlayStyle.values()) {
@@ -98,7 +93,6 @@ public class AdaptationOverlay extends Table {
         + "[#AAAAAA]profil, z którego powstało piętro; [#88CCFF]niebieski[] = gra na nim[]";
   }
 
-  // Axis, bar, the value this floor was generated from, the value the floor so far points to.
   static String[] cells(PlayStyle style, PlayerProfile current, PlayerProfile live) {
     double value = current.get(style);
     return new String[] {style.label(), bar(value), String.format(Locale.ROOT, "%.2f", value),
@@ -110,11 +104,11 @@ public class AdaptationOverlay extends Table {
     StringBuilder out = new StringBuilder();
 
     out.append("[#FFD966]Generator[]\n");
-    out.append(String.format(Locale.ROOT, "pokoje %d-%d, pętle/pokój %.2f, ścieżka %.2f\n",
-        current.floor().minRooms(), current.floor().maxRooms(),
+    String roomsLine = "pokoje %d-%d, pętle/pokój %.2f, ścieżka %.2f\n";
+    out.append(String.format(Locale.ROOT, roomsLine, current.floor().minRooms(), current.floor().maxRooms(),
         current.floor().loops().loopsPerRoom(), current.floor().criticalShare()));
-    out.append(String.format(Locale.ROOT, "trudność x%.2f, mikstury %.0f%%\n",
-        current.content().difficulty(), current.content().potionChance() * 100));
+    out.append(String.format(Locale.ROOT, "trudność x%.2f, mikstury %.0f%%\n", current.content().difficulty(),
+        current.content().potionChance() * 100));
     out.append("questy:");
     for (GoalType type : GoalType.values()) {
       double weight = current.quests().of(type);
@@ -127,17 +121,14 @@ public class AdaptationOverlay extends Table {
 
     if (metrics != null) {
       out.append("\n[#FFD966]To piętro[]\n");
-      out.append(String.format(Locale.ROOT,
-          "pokoje %d/%d, wrogowie %d/%d, przedmioty %d/%d\n", metrics.roomsVisited(),
-          metrics.roomsTotal(), metrics.enemiesKilled(), metrics.enemiesTotal(),
-          metrics.itemsPicked(), metrics.itemsTotal()));
-      out.append(String.format(Locale.ROOT,
-          "zagadki %d/%d, rozmowy %d dobrze / %d źle\n", metrics.puzzlesSolved(),
+      out.append(String.format(Locale.ROOT, "pokoje %d/%d, wrogowie %d/%d, przedmioty %d/%d\n", metrics.roomsVisited(),
+          metrics.roomsTotal(), metrics.enemiesKilled(), metrics.enemiesTotal(), metrics.itemsPicked(),
+          metrics.itemsTotal()));
+      out.append(String.format(Locale.ROOT, "zagadki %d/%d, rozmowy %d dobrze / %d źle\n", metrics.puzzlesSolved(),
           metrics.puzzlesTotal(), metrics.talkCorrect(), metrics.talkWrong()));
-      out.append(String.format(Locale.ROOT,
-          "obrażenia %.0f, mikstury %d, questy %d/%d przyjęte, %d ukończone\n",
-          metrics.damageTaken(), metrics.potionsUsed(), metrics.accepted(),
-          metrics.questsOffered(), metrics.questsCompleted()));
+      out.append(String.format(Locale.ROOT, "obrażenia %.0f, mikstury %d, questy %d/%d przyjęte, %d ukończone\n",
+          metrics.damageTaken(), metrics.potionsUsed(), metrics.accepted(), metrics.questsOffered(),
+          metrics.questsCompleted()));
     }
 
     out.append("\n[#AAAAAA]F5 - następne piętro z adaptacją, F3 - ukryj[]");

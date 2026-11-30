@@ -1,7 +1,5 @@
 package net.dp.rpg.engine.tile.tileset;
 
-import net.dp.rpg.engine.tile.exception.InvalidTilesetException;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -9,9 +7,9 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import net.dp.rpg.engine.tile.exception.InvalidTilesetException;
 
 public record TilesetBinding(Map<String, List<Integer>> localIdsByTypeId) {
-
   public TilesetBinding {
     if (localIdsByTypeId == null || localIdsByTypeId.isEmpty()) {
       throw new InvalidTilesetException("Tileset binding must not be empty");
@@ -106,14 +104,12 @@ public record TilesetBinding(Map<String, List<Integer>> localIdsByTypeId) {
   public Map<Integer, String> typeIdByLocalId() {
     Map<Integer, String> result = new LinkedHashMap<>();
 
-    localIdsByTypeId.forEach((typeId, localIds) ->
-        localIds.forEach(localId -> result.put(localId, typeId)));
+    localIdsByTypeId.forEach((typeId, localIds) -> localIds.forEach(localId -> result.put(localId, typeId)));
 
     return Collections.unmodifiableMap(result);
   }
 
   public static final class Builder {
-
     private final Map<String, List<Integer>> localIdsByTypeId = new LinkedHashMap<>();
 
     private final Set<Integer> usedLocalIds = new LinkedHashSet<>();

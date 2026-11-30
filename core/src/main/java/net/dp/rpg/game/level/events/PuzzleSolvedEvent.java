@@ -5,7 +5,6 @@ import net.dp.rpg.engine.systems.gameEvent.GameEvent;
 import net.dp.rpg.game.TileRoom;
 
 public class PuzzleSolvedEvent implements GameEvent {
-
   public PuzzleKind kind;
 
   public String questId;

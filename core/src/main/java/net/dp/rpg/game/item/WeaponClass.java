@@ -5,7 +5,6 @@ public enum WeaponClass {
   SWORD(20, 1.0, Stat.STRENGTH),
   STAFF(20, 1.0, Stat.WISDOM),
   KNIVES(16, 1.35, Stat.AGILITY),
-  // Scales with whichever of strength, agility and wisdom is highest.
   UNIQUE(22, 1.0, null);
 
   private final int baseDamage;

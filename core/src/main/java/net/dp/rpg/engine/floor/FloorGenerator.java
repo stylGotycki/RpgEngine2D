@@ -3,7 +3,6 @@ package net.dp.rpg.engine.floor;
 import java.util.List;
 
 public final class FloorGenerator {
-
   public static final int MAX_ATTEMPTS = 40;
 
   private final FloorBuilder builder = new FloorBuilder();
@@ -26,28 +25,28 @@ public final class FloorGenerator {
       }
     }
 
-    throw new IllegalStateException("Floor %s failed %d attempts from seed %d, last: %s".formatted(archetype.id(), MAX_ATTEMPTS, seed, lastViolations));
+    throw new IllegalStateException("Floor %s failed %d attempts from seed %d, last: %s".formatted(archetype.id(),
+        MAX_ATTEMPTS, seed, lastViolations));
   }
 
   public FloorLayout buildOnce(FloorArchetype archetype, long seed) {
-    return build(archetype, seed).withDescriptor(new FloorDescriptor(archetype.id(), seed,
-        FloorDescriptor.DIRECT, FloorSettings.of(archetype)));
+    return build(archetype, seed)
+        .withDescriptor(new FloorDescriptor(archetype.id(), seed, FloorDescriptor.DIRECT, FloorSettings.of(archetype)));
   }
 
   public FloorLayout replay(FloorArchetype archetype, FloorDescriptor descriptor) {
     if (!archetype.id().equals(descriptor.archetypeId())) {
-      throw new IllegalArgumentException("Descriptor is for archetype '%s', not '%s'".formatted(descriptor.archetypeId(), archetype.id()));
+      throw new IllegalArgumentException(
+          "Descriptor is for archetype '%s', not '%s'".formatted(descriptor.archetypeId(), archetype.id()));
     }
 
-    return build(archetype.with(descriptor.settings()), descriptor.effectiveSeed())
-        .withDescriptor(descriptor);
+    return build(archetype.with(descriptor.settings()), descriptor.effectiveSeed()).withDescriptor(descriptor);
   }
 
   private FloorLayout build(FloorArchetype archetype, long seed) {
     int roomCount = archetype.rollRoomCount(RandomSource.derive(seed, "size"));
 
-    return builder.build(archetype.planFor(roomCount), archetype.boundsFor(roomCount),
-        archetype.walker(), seed);
+    return builder.build(archetype.planFor(roomCount), archetype.boundsFor(roomCount), archetype.walker(), seed);
   }
 
   public FloorLayout generateForDepth(int depth, long runSeed) {

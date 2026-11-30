@@ -12,7 +12,6 @@ import net.dp.rpg.engine.tile.room.RoomEdge;
 import net.dp.rpg.engine.tile.room.RoomShape;
 
 public record TileRoom(int id, RoomNode node, GeneratedRoom generated, RoomContent content) {
-
   public RoomShape shape() {
     return generated.blueprint().shape();
   }
@@ -42,8 +41,7 @@ public record TileRoom(int id, RoomNode node, GeneratedRoom generated, RoomConte
   }
 
   public boolean containsCell(RoomCell floorCell) {
-    return shape().contains(new RoomCell(floorCell.x() - origin().x(), floorCell.y()
-        - origin().y()));
+    return shape().contains(new RoomCell(floorCell.x() - origin().x(), floorCell.y() - origin().y()));
   }
 
   public RoomCell toFloorCell(RoomCell localCell) {

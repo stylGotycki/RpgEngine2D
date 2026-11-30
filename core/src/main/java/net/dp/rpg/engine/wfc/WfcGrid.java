@@ -4,7 +4,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public final class WfcGrid {
-
   private static final int NOT_FIXED = -1;
 
   private final int width;
@@ -36,7 +35,8 @@ public final class WfcGrid {
 
     for (WeightTable table : tables) {
       if (table.tokenCount() != rules.tokenCount()) {
-        throw new IllegalArgumentException("Weight table covers %d tokens, rules cover %d".formatted(table.tokenCount(), rules.tokenCount()));
+        throw new IllegalArgumentException(
+            "Weight table covers %d tokens, rules cover %d".formatted(table.tokenCount(), rules.tokenCount()));
       }
     }
 

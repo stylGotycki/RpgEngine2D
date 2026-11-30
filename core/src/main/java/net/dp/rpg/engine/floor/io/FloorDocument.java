@@ -1,24 +1,11 @@
 package net.dp.rpg.engine.floor.io;
 
 import java.util.List;
-import net.dp.rpg.engine.floor.FloorDescriptor;
 import net.dp.rpg.engine.floor.FloorSettings;
 
-public record FloorDocument(
-    int format,
-    String generator,
-    String content,
-    String archetype,
-    long seed,
-    String descriptor,
-    int attempt,
-    FloorSettings settings,
-    List<String> preview,
-    List<RoomDoc> rooms,
-    List<DoorDoc> doors,
-    List<QuestDoc> quests,
-    StateDoc state) {
-
+public record FloorDocument(int format, String generator, String content, String archetype, long seed,
+    String descriptor, int attempt, FloorSettings settings, List<String> preview, List<RoomDoc> rooms,
+    List<DoorDoc> doors, List<QuestDoc> quests, StateDoc state) {
   public static final int FORMAT = 2;
 
   public FloorDocument {
@@ -28,15 +15,7 @@ public record FloorDocument(
     quests = List.copyOf(quests);
   }
 
-  public record RoomDoc(
-      String at,
-      List<String> cells,
-      String shape,
-      int rot,
-      String type,
-      String phase,
-      String quest) {
-
+  public record RoomDoc(String at, List<String> cells, String shape, int rot, String type, String phase, String quest) {
     public RoomDoc {
       cells = List.copyOf(cells);
     }
@@ -46,14 +25,12 @@ public record FloorDocument(
   }
 
   public record QuestDoc(String id, List<String> rooms) {
-
     public QuestDoc {
       rooms = List.copyOf(rooms);
     }
   }
 
   public record StateDoc(List<String> visited, List<String> cleared, List<String> opened) {
-
     public StateDoc {
       visited = List.copyOf(visited);
       cleared = List.copyOf(cleared);

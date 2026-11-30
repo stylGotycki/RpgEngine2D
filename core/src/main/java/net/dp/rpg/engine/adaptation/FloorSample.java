@@ -22,12 +22,8 @@ import net.dp.rpg.engine.quest.QuestContent;
 import net.dp.rpg.engine.quest.QuestPlanner;
 import net.dp.rpg.engine.tile.TileTypeRegistry;
 
-// What one generated floor holds, counted the way a player meets it. The same pipeline as the
-// game (floor, interiors, quests, content), so the devtool and experiments measure the real thing.
-public record FloorSample(int rooms, int criticalLength, int deadEnds, int loops, int enemies,
-    int fightingRooms, int minibosses, int shops, int puzzles, int potions, int healing,
-    Map<GoalType, Integer> quests) {
-
+public record FloorSample(int rooms, int criticalLength, int deadEnds, int loops, int enemies, int fightingRooms,
+    int minibosses, int shops, int puzzles, int potions, int healing, Map<GoalType, Integer> quests) {
   public FloorSample {
     Map<GoalType, Integer> copy = new EnumMap<>(GoalType.class);
     copy.putAll(quests);
@@ -48,8 +44,7 @@ public record FloorSample(int rooms, int criticalLength, int deadEnds, int loops
     }
 
     List<Quest> planned = new QuestPlanner(adaptation.quests()).plan(layout);
-    FloorContent content = new ContentGenerator(types, adaptation.content())
-        .generate(layout, generated::get, planned);
+    FloorContent content = new ContentGenerator(types, adaptation.content()).generate(layout, generated::get, planned);
 
     return of(layout, content, QuestContent.reconcile(planned, layout, content));
   }
@@ -76,8 +71,7 @@ public record FloorSample(int rooms, int criticalLength, int deadEnds, int loops
     int size = layout.graph().size();
     return new FloorSample(size, layout.criticalLength(), layout.graph().deadEnds().size(),
         layout.graph().links().size() - (size - 1), content.total(ContentKind.ENEMY), fighting,
-        count(layout, RoomType.MINIBOSS), count(layout, RoomType.SHOP), puzzles, potions + healing,
-        healing, kinds);
+        count(layout, RoomType.MINIBOSS), count(layout, RoomType.SHOP), puzzles, potions + healing, healing, kinds);
   }
 
   private static int count(FloorLayout layout, RoomType type) {

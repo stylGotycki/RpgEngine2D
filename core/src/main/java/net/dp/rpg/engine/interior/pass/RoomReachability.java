@@ -13,7 +13,6 @@ import net.dp.rpg.engine.tile.TileTypeRegistry;
 import net.dp.rpg.engine.tile.room.Direction;
 
 public final class RoomReachability {
-
   private final TileTypeRegistry types;
 
   public RoomReachability(TileTypeRegistry types) {
@@ -33,8 +32,7 @@ public final class RoomReachability {
 
     for (int[] tile : connectors) {
       if (!isWalkable(map, tile[0], tile[1])) {
-        return Optional.of("tile %d,%d the spine joined is not walkable".formatted(tile[0],
-            tile[1]));
+        return Optional.of("tile %d,%d the spine joined is not walkable".formatted(tile[0], tile[1]));
       }
     }
 
@@ -92,9 +90,8 @@ public final class RoomReachability {
       return false;
     }
 
-    int detail = map.findLayer(TileLayerKind.DETAILS)
-        .map(layer -> layer.grid().getOrEmpty(x, y))
-        .orElse(TileGrid.EMPTY);
+    int detail =
+        map.findLayer(TileLayerKind.DETAILS).map(layer -> layer.grid().getOrEmpty(x, y)).orElse(TileGrid.EMPTY);
 
     return detail == TileGrid.EMPTY || types.require(detail).walkable();
   }

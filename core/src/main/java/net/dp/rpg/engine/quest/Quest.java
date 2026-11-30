@@ -2,9 +2,7 @@ package net.dp.rpg.engine.quest;
 
 import java.util.List;
 
-public record Quest(String id, String template, int giverRoom, List<QuestGoal> goals,
-    String rewardTag, double depth) {
-
+public record Quest(String id, String template, int giverRoom, List<QuestGoal> goals, String rewardTag, double depth) {
   public Quest {
     goals = List.copyOf(goals);
   }

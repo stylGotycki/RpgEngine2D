@@ -1,7 +1,6 @@
 package net.dp.rpg.engine.tile.exception;
 
 public class InvalidTilesetException extends TileException {
-
   public InvalidTilesetException(String message) {
     super(message);
   }
@@ -15,7 +14,7 @@ public class InvalidTilesetException extends TileException {
   }
 
   public static InvalidTilesetException localIdOutOfRange(String tilesetId, String tileTypeId, int localId,
-                                                          int tileCount) {
+      int tileCount) {
     return new InvalidTilesetException("Tileset '%s' binds type '%s' to local id %d, but holds only %d tiles"
         .formatted(tilesetId, tileTypeId, localId, tileCount));
   }

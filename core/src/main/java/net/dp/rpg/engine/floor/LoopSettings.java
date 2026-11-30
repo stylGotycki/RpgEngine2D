@@ -1,7 +1,6 @@
 package net.dp.rpg.engine.floor;
 
 public record LoopSettings(double loopsPerRoom, int minCycleRooms, double maxCriticalLoss) {
-
   public LoopSettings {
     if (!Double.isFinite(loopsPerRoom) || loopsPerRoom < 0.0) {
       throw new IllegalArgumentException("loopsPerRoom must be zero or more, got " + loopsPerRoom);

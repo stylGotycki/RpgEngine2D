@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Random;
 
 public record QuestSettings(double roomRatio, List<Double> bundleWeights) {
-
   public QuestSettings {
     if (roomRatio < 0.0 || roomRatio > 1.0) {
       throw new IllegalArgumentException("roomRatio must be within 0..1, got " + roomRatio);
@@ -25,14 +24,12 @@ public record QuestSettings(double roomRatio, List<Double> bundleWeights) {
     return new QuestSettings(ratio, bundleWeights);
   }
 
-  // Quests of at most `size` rooms: a bundle of one room is one simple goal.
   public QuestSettings withMaxBundle(int size) {
     if (size < 1) {
       throw new IllegalArgumentException("A bundle needs at least one room, got " + size);
     }
 
-    return size >= bundleWeights.size() ? this
-        : new QuestSettings(roomRatio, bundleWeights.subList(0, size));
+    return size >= bundleWeights.size() ? this : new QuestSettings(roomRatio, bundleWeights.subList(0, size));
   }
 
   public int maxBundleSize() {

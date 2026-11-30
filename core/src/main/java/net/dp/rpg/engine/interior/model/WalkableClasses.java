@@ -6,7 +6,6 @@ import net.dp.rpg.engine.tile.TileTypeRegistry;
 import net.dp.rpg.engine.wfc.TokenSet;
 
 public final class WalkableClasses {
-
   private final TokenSet walkable;
 
   private WalkableClasses(TokenSet walkable) {

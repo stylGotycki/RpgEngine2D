@@ -23,7 +23,6 @@ import net.dp.rpg.engine.tile.room.RoomEdge;
 import net.dp.rpg.engine.tile.room.RoomGeometry;
 
 public final class DemoFloorPainter {
-
   private static final String WALL = "wall.stone";
 
   private static final String WALL_WORN = "wall.mossy";
@@ -70,11 +69,9 @@ public final class DemoFloorPainter {
     }
 
     return new TileMapData(
-        List.of(
-            new TileLayer("Ground", TileLayerKind.GROUND, ground),
+        List.of(new TileLayer("Ground", TileLayerKind.GROUND, ground),
             new TileLayer("Details", TileLayerKind.DETAILS, details)),
-        markers(floor, reveal),
-        properties(floor, reveal));
+        markers(floor, reveal), properties(floor, reveal));
   }
 
   private void paintRoom(TileGrid ground, TileGrid details, RoomNode room, FloorReveal reveal) {
@@ -83,8 +80,8 @@ public final class DemoFloorPainter {
     int wornId = registry.requireRuntimeId(WALL_WORN);
 
     for (RoomCell cell : room.cells()) {
-      ground.fillRect(cell.tileOriginX(), cell.tileOriginY(),
-          RoomGeometry.CELL_WIDTH, RoomGeometry.CELL_HEIGHT, floorId);
+      ground.fillRect(cell.tileOriginX(), cell.tileOriginY(), RoomGeometry.CELL_WIDTH, RoomGeometry.CELL_HEIGHT,
+          floorId);
 
       if (room.questId() != null) {
         paintQuestCorners(details, cell);

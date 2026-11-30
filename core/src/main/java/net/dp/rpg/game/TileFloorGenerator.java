@@ -1,27 +1,21 @@
 package net.dp.rpg.game;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+import java.util.Set;
 import net.dp.rpg.engine.tile.room.RoomCell;
 import net.dp.rpg.engine.tile.room.RoomEdge;
 import net.dp.rpg.engine.tile.room.RoomShape;
 
-import java.util.*;
-
-public final class TileFloorGenerator
-{
-
-  private static final List<RoomShape> SHAPES = List.of(
-      RoomShape.single(),
-      RoomShape.single(),
-      RoomShape.single(),
-      RoomShape.parse("##"),
-      RoomShape.parse("#", "#"),
-      RoomShape.parse("#.", "##"),
-      RoomShape.parse("##", "##"),
-      RoomShape.parse("###", ".#."),
-      RoomShape.parse("###", "..#"),
-      RoomShape.parse("#.#", "###", "#.#"),
-      RoomShape.parse("###", "#.#", "###")
-  );
+public final class TileFloorGenerator {
+  private static final List<RoomShape> SHAPES = List.of(RoomShape.single(), RoomShape.single(), RoomShape.single(),
+      RoomShape.parse("##"), RoomShape.parse("#", "#"), RoomShape.parse("#.", "##"), RoomShape.parse("##", "##"),
+      RoomShape.parse("###", ".#."), RoomShape.parse("###", "..#"), RoomShape.parse("#.#", "###", "#.#"),
+      RoomShape.parse("###", "#.#", "###"));
 
   private final int gridWidth;
 
@@ -38,8 +32,7 @@ public final class TileFloorGenerator
     Map<RoomCell, RoomDraft> occupiedBy = new LinkedHashMap<>();
     List<RoomDraft> rooms = new ArrayList<>();
 
-    RoomDraft first = new RoomDraft(0, RoomShape.single(),
-        new RoomCell(gridWidth / 2, gridHeight / 2));
+    RoomDraft first = new RoomDraft(0, RoomShape.single(), new RoomCell(gridWidth / 2, gridHeight / 2));
 
     place(first, occupiedBy, rooms);
 
@@ -114,7 +107,6 @@ public final class TileFloorGenerator
   }
 
   public static final class RoomDraft {
-
     final int id;
 
     final RoomShape shape;

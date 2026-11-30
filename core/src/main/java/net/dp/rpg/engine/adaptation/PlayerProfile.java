@@ -3,10 +3,7 @@ package net.dp.rpg.engine.adaptation;
 import java.util.EnumMap;
 import java.util.Map;
 
-// Each axis in -1..1: -1 avoids it, 1 seeks it, 0 means "no evidence either way" and is where
-// every player starts.
 public record PlayerProfile(Map<PlayStyle, Double> values) {
-
   public static final double NEUTRAL_VALUE = 0;
 
   public static final double MIN = -1;
@@ -44,7 +41,6 @@ public record PlayerProfile(Map<PlayStyle, Double> values) {
     return new PlayerProfile(changed);
   }
 
-  // Exponential smoothing: one floor moves the profile by `weight` towards what it showed.
   public PlayerProfile blend(PlayerProfile measured, double weight) {
     Map<PlayStyle, Double> blended = new EnumMap<>(PlayStyle.class);
 

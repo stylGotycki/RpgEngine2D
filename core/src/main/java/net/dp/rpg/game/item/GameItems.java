@@ -3,7 +3,6 @@ package net.dp.rpg.game.item;
 import com.badlogic.gdx.Gdx;
 
 public final class GameItems {
-
   private static ItemRegistry registry;
 
   private static LootTable loot;

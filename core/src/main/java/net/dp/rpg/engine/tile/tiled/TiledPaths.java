@@ -4,7 +4,6 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 
 public final class TiledPaths {
-
   private TiledPaths() {
   }
 
@@ -60,8 +59,7 @@ public final class TiledPaths {
 
     int common = 0;
 
-    while (common < fromSegments.length
-        && common < targetSegments.length - 1
+    while (common < fromSegments.length && common < targetSegments.length - 1
         && fromSegments[common].equals(targetSegments[common])) {
       common++;
     }

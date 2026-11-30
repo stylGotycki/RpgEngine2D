@@ -10,7 +10,6 @@ import java.util.Map;
 import java.util.Set;
 
 public record Dialogue(String id, String start, Map<String, DialogueNode> nodes) {
-
   public Dialogue {
     nodes = new LinkedHashMap<>(nodes);
   }
@@ -50,8 +49,7 @@ public record Dialogue(String id, String start, Map<String, DialogueNode> nodes)
       }
       for (DialogueChoice choice : node.choices()) {
         if (choice.next() != null && !nodes.containsKey(choice.next())) {
-          problems.add(where + ": choice '" + choice.text() + "' leads to missing '"
-              + choice.next() + "'");
+          problems.add(where + ": choice '" + choice.text() + "' leads to missing '" + choice.next() + "'");
         }
       }
     }

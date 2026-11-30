@@ -1,5 +1,8 @@
 package net.dp.rpg.engine.tile.tiled;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 import net.dp.rpg.engine.tile.TileGrid;
 import net.dp.rpg.engine.tile.TileLayer;
 import net.dp.rpg.engine.tile.TileMapData;
@@ -9,12 +12,7 @@ import net.dp.rpg.engine.tile.exception.TilesetCoverageException;
 import net.dp.rpg.engine.tile.tileset.TilesetBinding;
 import net.dp.rpg.engine.tile.tileset.TilesetDefinition;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-
 public final class TmxMapWriter {
-
   private static final int FIRST_GID = 1;
 
   private static final String LAYER_KIND = "layerKind";
@@ -78,49 +76,26 @@ public final class TmxMapWriter {
   }
 
   private void writeMapElement(XmlWriter xml, TileMapData map, TilesetDefinition tileset) {
-    xml.open("map")
-        .attr("version", MAP_VERSION)
-        .attr("tiledversion", TILED_VERSION)
-        .attr("orientation", "orthogonal")
-        .attr("renderorder", "right-down")
-        .attr("width", map.width())
-        .attr("height", map.height())
-        .attr("tilewidth", tileset.tileWidth())
-        .attr("tileheight", tileset.tileHeight())
-        .attr("infinite", 0)
-        .attr("nextlayerid", map.layers().size() + 2)
-        .attr("nextobjectid", map.objects().size() + 1);
+    xml.open("map").attr("version", MAP_VERSION).attr("tiledversion", TILED_VERSION).attr("orientation", "orthogonal")
+        .attr("renderorder", "right-down").attr("width", map.width()).attr("height", map.height())
+        .attr("tilewidth", tileset.tileWidth()).attr("tileheight", tileset.tileHeight()).attr("infinite", 0)
+        .attr("nextlayerid", map.layers().size() + 2).attr("nextobjectid", map.objects().size() + 1);
   }
 
   private void writeTilesetReference(XmlWriter xml, TilesetDefinition tileset, String targetPath) {
-    xml.open("tileset")
-        .attr("firstgid", FIRST_GID)
-        .attr("source", TiledPaths.relativize(targetPath, tileset.sourcePath()))
-        .close()
-        .blankLine();
+    xml.open("tileset").attr("firstgid", FIRST_GID)
+        .attr("source", TiledPaths.relativize(targetPath, tileset.sourcePath())).close().blankLine();
   }
 
-  private void writeLayer(XmlWriter xml, TileLayer layer, int layerId,
-                          TmxExportSettings settings) {
+  private void writeLayer(XmlWriter xml, TileLayer layer, int layerId, TmxExportSettings settings) {
     TileGrid grid = layer.grid();
 
-    xml.open("layer")
-        .attr("id", layerId)
-        .attr("name", layer.name())
-        .attr("width", grid.getWidth())
-        .attr("height", grid.getHeight());
+    xml.open("layer").attr("id", layerId).attr("name", layer.name()).attr("width", grid.getWidth()).attr("height",
+        grid.getHeight());
 
-    xml.open("properties")
-        .open("property")
-        .attr("name", LAYER_KIND)
-        .attr("value", layer.kind().name())
-        .close()
-        .close();
+    xml.open("properties").open("property").attr("name", LAYER_KIND).attr("value", layer.kind().name()).close().close();
 
-    xml.open("data")
-        .attr("encoding", "csv")
-        .textBlock(toCsv(grid, settings))
-        .close();
+    xml.open("data").attr("encoding", "csv").textBlock(toCsv(grid, settings)).close();
 
     xml.close().blankLine();
   }
@@ -148,30 +123,25 @@ public final class TmxMapWriter {
     return csv.toString();
   }
 
-  private int toGid(int runtimeId, int x, int y, TilesetBinding binding,
-                    TmxExportSettings settings) {
+  private int toGid(int runtimeId, int x, int y, TilesetBinding binding, TmxExportSettings settings) {
     if (runtimeId == TileGrid.EMPTY) {
       return 0;
     }
 
     String typeId = typeRegistry.require(runtimeId).id();
 
-    int localId = settings.usesVariants()
-        ? binding.localId(typeId, x, y, settings.variantSeed())
-        : binding.localId(typeId);
+    int localId =
+        settings.usesVariants() ? binding.localId(typeId, x, y, settings.variantSeed()) : binding.localId(typeId);
 
     return FIRST_GID + localId;
   }
 
-  private void writeObjects(XmlWriter xml, TileMapData map, int layerId,
-                            TilesetDefinition tileset) {
+  private void writeObjects(XmlWriter xml, TileMapData map, int layerId, TilesetDefinition tileset) {
     if (map.objects().isEmpty()) {
       return;
     }
 
-    xml.open("objectgroup")
-        .attr("id", layerId)
-        .attr("name", "Markers");
+    xml.open("objectgroup").attr("id", layerId).attr("name", "Markers");
 
     for (TileMapObject object : map.objects()) {
       writeObject(xml, object, tileset, map.height());
@@ -180,22 +150,14 @@ public final class TmxMapWriter {
     xml.close();
   }
 
-  private void writeObject(XmlWriter xml, TileMapObject object, TilesetDefinition tileset,
-      int mapHeight) {
-    // Objects are kept in tile units internally and converted back to pixels only here, which is
-    // what lets a map survive a tileset with a different tile size.
+  private void writeObject(XmlWriter xml, TileMapObject object, TilesetDefinition tileset, int mapHeight) {
     float tiledY = TiledAxis.flipObjectY(object.y(), object.height(), mapHeight);
 
-    xml.open("object")
-        .attr("id", object.id())
-        .attrIfPresent("name", object.name())
-        .attrIfPresent("type", object.type())
-        .attr("x", object.x() * tileset.tileWidth())
-        .attr("y", tiledY * tileset.tileHeight());
+    xml.open("object").attr("id", object.id()).attrIfPresent("name", object.name()).attrIfPresent("type", object.type())
+        .attr("x", object.x() * tileset.tileWidth()).attr("y", tiledY * tileset.tileHeight());
 
     if (!object.isPoint()) {
-      xml.attr("width", object.width() * tileset.tileWidth())
-          .attr("height", object.height() * tileset.tileHeight());
+      xml.attr("width", object.width() * tileset.tileWidth()).attr("height", object.height() * tileset.tileHeight());
     }
 
     writeProperties(xml, object.properties());

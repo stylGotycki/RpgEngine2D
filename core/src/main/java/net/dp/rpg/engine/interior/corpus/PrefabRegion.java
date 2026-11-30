@@ -6,15 +6,8 @@ import java.util.List;
 import java.util.Map;
 import net.dp.rpg.engine.tile.TileMapObject;
 
-public record PrefabRegion(
-    int x,
-    int y,
-    int width,
-    int height,
-    String group,
-    Map<String, Object> properties,
+public record PrefabRegion(int x, int y, int width, int height, String group, Map<String, Object> properties,
     List<TileMapObject> objects) {
-
   public PrefabRegion {
     properties = Collections.unmodifiableMap(new LinkedHashMap<>(properties));
     objects = List.copyOf(objects);
@@ -25,8 +18,7 @@ public record PrefabRegion(
   }
 
   public boolean overlaps(PrefabRegion other) {
-    return x < other.x + other.width && other.x < x + width
-        && y < other.y + other.height && other.y < y + height;
+    return x < other.x + other.width && other.x < x + width && y < other.y + other.height && other.y < y + height;
   }
 
   public List<TileMapObject> accessPoints() {

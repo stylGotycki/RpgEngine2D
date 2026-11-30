@@ -3,7 +3,6 @@ package net.dp.rpg.engine.tile.debug;
 import com.badlogic.gdx.Gdx;
 
 public final class GdxTileLogger implements TileLogger {
-
   private final String tag;
 
   public GdxTileLogger() {

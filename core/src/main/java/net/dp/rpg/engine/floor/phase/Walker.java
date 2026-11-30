@@ -1,7 +1,6 @@
 package net.dp.rpg.engine.floor.phase;
 
 import java.util.Random;
-
 import net.dp.rpg.engine.floor.GridBounds;
 import net.dp.rpg.engine.floor.graph.FloorGraph;
 import net.dp.rpg.engine.floor.graph.RoomNode;
@@ -9,7 +8,6 @@ import net.dp.rpg.engine.tile.room.Direction;
 import net.dp.rpg.engine.tile.room.RoomCell;
 
 public final class Walker {
-
   private final GridBounds bounds;
 
   private final WalkerSettings settings;

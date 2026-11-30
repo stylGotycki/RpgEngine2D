@@ -28,10 +28,8 @@ import net.dp.rpg.game.scripts.ItemPickupScript;
 import net.dp.rpg.game.scripts.NpcScript;
 
 public class QuestTracker implements GameEventListener {
-
-  public static final List<Class<? extends GameEvent>> EVENTS = List.of(EnterRoomEvent.class,
-      EnemyKilledEvent.class, ItemPickedEvent.class, PlayerDamagedEvent.class,
-      NpcActionEvent.class, PuzzleSolvedEvent.class);
+  public static final List<Class<? extends GameEvent>> EVENTS = List.of(EnterRoomEvent.class, EnemyKilledEvent.class,
+      ItemPickedEvent.class, PlayerDamagedEvent.class, NpcActionEvent.class, PuzzleSolvedEvent.class);
 
   public enum Status {
     OFFERED,
@@ -41,14 +39,12 @@ public class QuestTracker implements GameEventListener {
   }
 
   public interface Hooks {
-
     void reward(Quest quest);
 
     void respawnChallenge(Quest quest, QuestGoal goal);
   }
 
   private final class State {
-
     private final Quest quest;
 
     private final Map<String, Integer> progress = new HashMap<>();
@@ -193,10 +189,7 @@ public class QuestTracker implements GameEventListener {
 
       if (challenge != null && challenge.rooms().get(0) == index) {
         state.damaged = false;
-        // Cleared with a scratch: the room fills up again, so the challenge never becomes
-        // impossible.
-        if (state.status == Status.ACTIVE && !state.done.contains(challenge.id())
-            && state.challengeLeft <= 0) {
+        if (state.status == Status.ACTIVE && !state.done.contains(challenge.id()) && state.challengeLeft <= 0) {
           hooks.respawnChallenge(state.quest, challenge);
           state.challengeLeft = challenge.count();
         }
@@ -210,15 +203,13 @@ public class QuestTracker implements GameEventListener {
 
     for (State state : states.values()) {
       for (QuestGoal goal : state.quest.goals()) {
-        if (goal.type() == GoalType.KILL && goal.rooms().contains(room)
-            && goal.target().equals(killed.enemy.id())) {
+        if (goal.type() == GoalType.KILL && goal.rooms().contains(room) && goal.target().equals(killed.enemy.id())) {
           state.progress.merge(goal.id(), 1, Integer::sum);
         }
         if (goal.type() == GoalType.CHALLENGE && goal.rooms().get(0) == room) {
           state.challengeLeft--;
           state.progress.put(goal.id(), goal.count() - state.challengeLeft);
-          if (state.challengeLeft <= 0 && !state.damaged && state.status == Status.ACTIVE
-              && state.available(goal)) {
+          if (state.challengeLeft <= 0 && !state.damaged && state.status == Status.ACTIVE && state.available(goal)) {
             markDone(state, goal);
           }
         }
@@ -302,8 +293,7 @@ public class QuestTracker implements GameEventListener {
       return;
     }
 
-    QuestGoal talk = state.quest.goals().stream().filter(goal -> goal.type() == GoalType.TALK)
-        .findFirst().orElse(null);
+    QuestGoal talk = state.quest.goals().stream().filter(goal -> goal.type() == GoalType.TALK).findFirst().orElse(null);
 
     if (state.status == Status.OFFERED) {
       state.talker.lock("Nie znam cię. Porozmawiaj najpierw z: " + state.giverName() + ".");
@@ -324,14 +314,13 @@ public class QuestTracker implements GameEventListener {
 
           for (QuestGoal goal : state.quest.goals()) {
             if (!state.done.contains(goal.id()) && state.available(goal)) {
-              goals.add(texts.goal(goal)
-                  + texts.progress(goal, state.progress.getOrDefault(goal.id(), 0)));
+              goals.add(texts.goal(goal) + texts.progress(goal, state.progress.getOrDefault(goal.id(), 0)));
             }
           }
           lines.add("[[!] " + String.join(", ", goals));
         }
-        case COMPLETED -> lines.add("[#7FD36B][[X] " + texts.summary(state.quest)
-            + " - wróć do: " + state.giverName() + "[]");
+        case COMPLETED ->
+          lines.add("[#7FD36B][[X] " + texts.summary(state.quest) + " - wróć do: " + state.giverName() + "[]");
         case REWARDED -> lines.add("[#A8A8A8][[X] " + texts.summary(state.quest) + "[]");
         default -> {
         }
@@ -363,8 +352,7 @@ public class QuestTracker implements GameEventListener {
   }
 
   private QuestGoal challengeGoal(State state) {
-    return state.quest.goals().stream().filter(goal -> goal.type() == GoalType.CHALLENGE)
-        .findFirst().orElse(null);
+    return state.quest.goals().stream().filter(goal -> goal.type() == GoalType.CHALLENGE).findFirst().orElse(null);
   }
 
   private int challengeRoom(State state) {

@@ -1,7 +1,6 @@
 package net.dp.rpg.engine.floor;
 
 import java.util.List;
-
 import net.dp.rpg.engine.floor.graph.DoorType;
 import net.dp.rpg.engine.floor.graph.FloorGraph;
 import net.dp.rpg.engine.floor.graph.RoomNode;
@@ -17,7 +16,6 @@ import net.dp.rpg.engine.floor.type.RoomType;
 import net.dp.rpg.engine.tile.room.RoomEdge;
 
 public final class FloorBuilder {
-
   private final WalkerLayout walker = new WalkerLayout();
 
   private final AppendixPhase appendices = new AppendixPhase();
@@ -54,19 +52,15 @@ public final class FloorBuilder {
     RetrospectivePass.Result late = retrospective.apply(graph, context, criticalPath);
     List<QuestBundle> bundles = quests.assign(graph, context);
 
-    FloorLayout layout = new FloorLayout(context.plan().archetypeId(), context.seed(), graph, boss,
-        criticalPath, walk.rooms(), attached.attached(), holeRooms,
-        extraDoors, late.relocated(), context.loadout().unspentMandatory(), walk.path(), bundles,
-        walk.reason(), null);
+    FloorLayout layout = new FloorLayout(context.plan().archetypeId(), context.seed(), graph, boss, criticalPath,
+        walk.rooms(), attached.attached(), holeRooms, extraDoors, late.relocated(),
+        context.loadout().unspentMandatory(), walk.path(), bundles, walk.reason(), null);
 
     return layout.normalized();
   }
 
   private RoomNode bossOf(FloorGraph graph) {
-    return graph.rooms().stream()
-        .filter(room -> room.type() == RoomType.BOSS)
-        .findFirst()
-        .orElse(null);
+    return graph.rooms().stream().filter(room -> room.type() == RoomType.BOSS).findFirst().orElse(null);
   }
 
   private int completeDoorways(FloorGraph graph) {
@@ -93,7 +87,6 @@ public final class FloorBuilder {
   }
 
   private boolean isLocked(RoomNode room, RoomNode other) {
-    return room.links().stream()
-        .anyMatch(link -> link.other(room) == other && link.doorType() == DoorType.LOCKED);
+    return room.links().stream().anyMatch(link -> link.other(room) == other && link.doorType() == DoorType.LOCKED);
   }
 }

@@ -11,7 +11,6 @@ import net.dp.rpg.game.TileFloor;
 import net.dp.rpg.game.level.events.EnterRoomEvent;
 
 public class NarratorDirector implements GameEventListener {
-
   public static final String FLOOR_START = "narrator.floor-start";
 
   public static final String ROOM_PREFIX = "narrator.room.";
@@ -38,7 +37,6 @@ public class NarratorDirector implements GameEventListener {
     tell(FLOOR_START);
   }
 
-  // Each special room is introduced once per floor, the first time the player walks in.
   @Override
   public void onEvent(GameEvent event) {
     if (event instanceof EnterRoomEvent enter && floor.owns(enter.room)) {

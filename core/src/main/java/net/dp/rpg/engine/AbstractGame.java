@@ -2,15 +2,13 @@ package net.dp.rpg.engine;
 
 import lombok.Getter;
 
-public abstract class AbstractGame
-{
-    @Getter
-    private EngineServices engine;
+public abstract class AbstractGame {
+  @Getter
+  private EngineServices engine;
 
-    void setEngine(EngineServices engine)
-    {
-        this.engine = engine;
-    }
+  void setEngine(EngineServices engine) {
+    this.engine = engine;
+  }
 
-    public abstract void create();
+  public abstract void create();
 }

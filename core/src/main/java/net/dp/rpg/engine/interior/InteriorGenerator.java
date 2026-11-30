@@ -18,9 +18,7 @@ import net.dp.rpg.engine.tile.TileTypeRegistry;
 import net.dp.rpg.engine.wfc.WfcState;
 
 public final class InteriorGenerator {
-
   public record Settings(int wfcAttempts, int roomAttempts) {
-
     public static final Settings DEFAULTS = new Settings(30, 4);
 
     public Settings {
@@ -46,15 +44,13 @@ public final class InteriorGenerator {
       throw new IllegalArgumentException("Context, types, requirements and settings are required");
     }
 
-    PrefabPhase prefabs =
-        new PrefabPhase(requirements, context.prefabs(), new PrefabPlacer(context.classes()));
+    PrefabPhase prefabs = new PrefabPhase(requirements, context.prefabs(), new PrefabPlacer(context.classes()));
 
     this.context = context;
     this.settings = settings;
-    this.skeleton = new SkeletonPass(context.model(), context.doors(), context.walkable(),
-        prefabs, settings.wfcAttempts());
-    this.details = new LearnedDetailPass(context.details(),
-        runtimeId -> !types.require(runtimeId).walkable());
+    this.skeleton =
+        new SkeletonPass(context.model(), context.doors(), context.walkable(), prefabs, settings.wfcAttempts());
+    this.details = new LearnedDetailPass(context.details(), runtimeId -> !types.require(runtimeId).walkable());
     this.reachability = new RoomReachability(types);
   }
 
@@ -66,8 +62,8 @@ public final class InteriorGenerator {
     String lastFailure = "no attempt made";
 
     for (int attempt = 0; attempt < settings.roomAttempts(); attempt++) {
-      RoomBlueprint used = attempt == 0 ? blueprint : blueprint.withSeed(
-          RandomSource.deriveSeed(blueprint.seed(), "interior.retry#" + attempt));
+      RoomBlueprint used = attempt == 0 ? blueprint
+          : blueprint.withSeed(RandomSource.deriveSeed(blueprint.seed(), "interior.retry#" + attempt));
 
       try {
         SkeletonPass.Result result = skeleton.generate(used);
@@ -101,19 +97,17 @@ public final class InteriorGenerator {
 
     TileMapData map = canvas.toMapData(ground, RandomSource.derive(used.seed(), "interior.skin"));
 
-    return new GeneratedRoom(used, canvas, ground, map, GeneratedRoom.Status.GENERATED, attempts,
-        "");
+    return new GeneratedRoom(used, canvas, ground, map, GeneratedRoom.Status.GENERATED, attempts, "");
   }
 
   private GeneratedRoom emergency(RoomBlueprint blueprint, String reason) {
     RoomCanvas canvas = RoomCanvas.of(blueprint, context.model(), context.doors());
-    TileMapData map = EmergencyRoom.build(canvas, context,
-        RandomSource.derive(blueprint.seed(), "interior.skin"));
+    TileMapData map = EmergencyRoom.build(canvas, context, RandomSource.derive(blueprint.seed(), "interior.skin"));
 
     String note = "after %d attempts: %s".formatted(settings.roomAttempts(), reason);
 
-    return new GeneratedRoom(blueprint, canvas, null, map, GeneratedRoom.Status.FALLBACK,
-        settings.roomAttempts(), note);
+    return new GeneratedRoom(blueprint, canvas, null, map, GeneratedRoom.Status.FALLBACK, settings.roomAttempts(),
+        note);
   }
 
   private static String describe(SkeletonPass.Result result) {

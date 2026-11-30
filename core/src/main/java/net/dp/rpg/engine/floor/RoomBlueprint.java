@@ -13,15 +13,8 @@ import net.dp.rpg.engine.tile.room.RoomCell;
 import net.dp.rpg.engine.tile.room.RoomEdge;
 import net.dp.rpg.engine.tile.room.RoomShape;
 
-public record RoomBlueprint(
-    RoomCell origin,
-    ShapeVariant variant,
-    RoomType type,
-    Map<RoomEdge, DoorType> doors,
-    String questId,
-    int depth,
-    long seed) {
-
+public record RoomBlueprint(RoomCell origin, ShapeVariant variant, RoomType type, Map<RoomEdge, DoorType> doors,
+    String questId, int depth, long seed) {
   public static final Comparator<RoomCell> CELL_ORDER =
       Comparator.comparingInt(RoomCell::y).thenComparingInt(RoomCell::x);
 
@@ -39,8 +32,8 @@ public record RoomBlueprint(
   }
 
   public static RoomBlueprint of(RoomNode room, long floorSeed) {
-    return new RoomBlueprint(room.origin(), room.variant(), room.type(), room.localDoors(),
-        room.questId(), room.depth(), seedOf(floorSeed, room.anchor()));
+    return new RoomBlueprint(room.origin(), room.variant(), room.type(), room.localDoors(), room.questId(),
+        room.depth(), seedOf(floorSeed, room.anchor()));
   }
 
   public static long seedOf(long floorSeed, RoomCell anchor) {
@@ -87,7 +80,8 @@ public record RoomBlueprint(
       boolean facesOut = !shape.contains(edge.cell().neighbour(edge.direction()));
 
       if (!inside || !facesOut) {
-        throw new IllegalArgumentException("Door %s is not an outer edge of the room shape; is it in floor cells instead of local?".formatted(edge));
+        throw new IllegalArgumentException(
+            "Door %s is not an outer edge of the room shape; is it in floor cells instead of local?".formatted(edge));
       }
     }
   }

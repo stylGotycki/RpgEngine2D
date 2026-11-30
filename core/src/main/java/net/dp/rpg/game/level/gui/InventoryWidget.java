@@ -10,7 +10,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Stack;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
-import com.badlogic.gdx.utils.Align;
 import java.util.HashMap;
 import java.util.Map;
 import net.dp.rpg.game.item.ItemCategory;
@@ -19,11 +18,9 @@ import net.dp.rpg.game.item.PlayerStats;
 import net.dp.rpg.game.minimap.MinimapIcons;
 
 public class InventoryWidget extends Table {
-
   private static final float SLOT = 44f;
 
-  private static final ItemCategory[] EQUIPMENT =
-      {ItemCategory.WEAPON, ItemCategory.ARMOR, ItemCategory.RING};
+  private static final ItemCategory[] EQUIPMENT = {ItemCategory.WEAPON, ItemCategory.ARMOR, ItemCategory.RING};
 
   private final PlayerStats stats;
 
@@ -39,8 +36,8 @@ public class InventoryWidget extends Table {
     this.stats = stats;
     this.atlas = atlas;
 
-    Drawable background = new TextureRegionDrawable(atlas.findRegion(MinimapIcons.PIXEL))
-        .tint(new Color(0f, 0f, 0f, 0.55f));
+    Drawable background =
+        new TextureRegionDrawable(atlas.findRegion(MinimapIcons.PIXEL)).tint(new Color(0f, 0f, 0f, 0.55f));
 
     for (int i = 0; i < equipment.length; i++) {
       equipment[i] = new Image();
@@ -85,7 +82,6 @@ public class InventoryWidget extends Table {
       return null;
     }
 
-    return icons.computeIfAbsent(item.icon(),
-        region -> new TextureRegionDrawable(atlas.findRegion(region)));
+    return icons.computeIfAbsent(item.icon(), region -> new TextureRegionDrawable(atlas.findRegion(region)));
   }
 }

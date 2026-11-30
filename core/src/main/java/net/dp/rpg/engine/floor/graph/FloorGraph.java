@@ -10,7 +10,6 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
 import net.dp.rpg.engine.floor.GridBounds;
 import net.dp.rpg.engine.floor.shape.ShapeVariant;
 import net.dp.rpg.engine.tile.room.Direction;
@@ -18,7 +17,6 @@ import net.dp.rpg.engine.tile.room.RoomCell;
 import net.dp.rpg.engine.tile.room.RoomEdge;
 
 public final class FloorGraph {
-
   private final Map<RoomCell, RoomNode> occupied = new LinkedHashMap<>();
 
   private final Set<RoomCell> reserved = new LinkedHashSet<>();
@@ -280,8 +278,7 @@ public final class FloorGraph {
       RoomEdge edge = link.edge();
       RoomEdge movedEdge = new RoomEdge(edge.cell().translated(deltaX, deltaY), edge.direction());
 
-      copy.connect(copy.rooms.get(link.from().index()), copy.rooms.get(link.to().index()),
-          movedEdge, link.doorType());
+      copy.connect(copy.rooms.get(link.from().index()), copy.rooms.get(link.to().index()), movedEdge, link.doorType());
     }
 
     reserved.forEach(cell -> copy.reserve(cell.translated(deltaX, deltaY)));

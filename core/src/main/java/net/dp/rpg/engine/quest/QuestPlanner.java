@@ -12,7 +12,6 @@ import net.dp.rpg.engine.floor.graph.RoomNode;
 import net.dp.rpg.engine.puzzle.PuzzleKind;
 
 public final class QuestPlanner {
-
   public static final List<String> COLLECTIBLES = List.of("quest_relic", "quest_ore", "quest_herb");
 
   public static final List<String> TALKS = List.of("talk.q.sentinel", "talk.q.riddle");
@@ -41,11 +40,8 @@ public final class QuestPlanner {
 
   private Quest plan(QuestBundle bundle, int maxDepth, Random random) {
     RoomNode entrance = bundle.entrance();
-    // Deepest first: the far end of the bundle is where a quest should lead.
     List<RoomNode> others = bundle.rooms().stream().filter(room -> room != entrance)
-        .sorted(Comparator.comparingInt(RoomNode::depth).reversed()
-            .thenComparingInt(RoomNode::index))
-        .toList();
+        .sorted(Comparator.comparingInt(RoomNode::depth).reversed().thenComparingInt(RoomNode::index)).toList();
     double depth = maxDepth == 0 ? 0 : (double) entrance.depth() / maxDepth;
     GoalType type = pickType(!others.isEmpty(), random);
 
@@ -53,36 +49,31 @@ public final class QuestPlanner {
       return null;
     }
 
-    String enemy = random.nextDouble() < 0.15 + 0.5 * depth ? ContentTags.SKELETON
-        : ContentTags.SPIDER;
+    String enemy = random.nextDouble() < 0.15 + 0.5 * depth ? ContentTags.SKELETON : ContentTags.SPIDER;
     List<QuestGoal> goals = switch (type) {
-      case KILL -> List.of(new QuestGoal("g1", GoalType.KILL, enemy, 3 + random.nextInt(3),
-          indices(others), List.of()));
-      case COLLECT -> List.of(new QuestGoal("g1", GoalType.COLLECT,
-          COLLECTIBLES.get(random.nextInt(COLLECTIBLES.size())), 2 + random.nextInt(2),
-          indices(others.isEmpty() ? List.of(entrance) : others), List.of()));
-      case REACH -> List.of(new QuestGoal("g1", GoalType.REACH, null, 1,
-          List.of(others.get(0).index()), List.of()));
+      case KILL ->
+        List.of(new QuestGoal("g1", GoalType.KILL, enemy, 3 + random.nextInt(3), indices(others), List.of()));
+      case COLLECT ->
+        List.of(new QuestGoal("g1", GoalType.COLLECT, COLLECTIBLES.get(random.nextInt(COLLECTIBLES.size())),
+            2 + random.nextInt(2), indices(others.isEmpty() ? List.of(entrance) : others), List.of()));
+      case REACH -> List.of(new QuestGoal("g1", GoalType.REACH, null, 1, List.of(others.get(0).index()), List.of()));
       case CHALLENGE -> List.of(new QuestGoal("g1", GoalType.CHALLENGE, enemy, 3,
           List.of(others.get(random.nextInt(others.size())).index()), List.of()));
-      case TALK -> List.of(new QuestGoal("g1", GoalType.TALK,
-          TALKS.get(random.nextInt(TALKS.size())), 1,
+      case TALK -> List.of(new QuestGoal("g1", GoalType.TALK, TALKS.get(random.nextInt(TALKS.size())), 1,
           List.of((others.isEmpty() ? entrance : others.get(0)).index()), List.of()));
-      case PUZZLE -> List.of(new QuestGoal("g1", GoalType.PUZZLE,
-          PuzzleKind.values()[random.nextInt(PuzzleKind.values().length)].name(), 1,
-          List.of((others.isEmpty() ? entrance : others.get(0)).index()), List.of()));
+      case PUZZLE -> List.of(
+          new QuestGoal("g1", GoalType.PUZZLE, PuzzleKind.values()[random.nextInt(PuzzleKind.values().length)].name(),
+              1, List.of((others.isEmpty() ? entrance : others.get(0)).index()), List.of()));
     };
 
-    return new Quest(bundle.id(), type.name(), entrance.index(), goals, ContentTags.EQUIPMENT,
-        depth);
+    return new Quest(bundle.id(), type.name(), entrance.index(), goals, ContentTags.EQUIPMENT, depth);
   }
 
   private GoalType pickType(boolean hasOtherRooms, Random random) {
     List<GoalType> feasible = new ArrayList<>();
 
     for (GoalType type : GoalType.values()) {
-      boolean needsRooms = type == GoalType.KILL || type == GoalType.REACH
-          || type == GoalType.CHALLENGE;
+      boolean needsRooms = type == GoalType.KILL || type == GoalType.REACH || type == GoalType.CHALLENGE;
 
       if (weights.of(type) > 0 && (hasOtherRooms || !needsRooms)) {
         feasible.add(type);
@@ -90,7 +81,6 @@ public final class QuestPlanner {
     }
 
     double total = feasible.stream().mapToDouble(weights::of).sum();
-    // The roll is drawn even when nothing is feasible, so the stream stays in step.
     double roll = random.nextDouble() * total;
 
     for (GoalType type : feasible) {

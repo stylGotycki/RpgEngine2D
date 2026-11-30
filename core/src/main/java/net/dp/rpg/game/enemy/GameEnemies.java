@@ -3,7 +3,6 @@ package net.dp.rpg.game.enemy;
 import com.badlogic.gdx.Gdx;
 
 public final class GameEnemies {
-
   private static EnemyRegistry registry;
 
   private GameEnemies() {

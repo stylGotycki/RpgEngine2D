@@ -16,21 +16,16 @@ import net.dp.rpg.game.item.Stat;
 import net.dp.rpg.game.minimap.MinimapIcons;
 
 public class StatBarsWidget extends Table {
-
   private static final float BAR_WIDTH = 180f;
 
   private static final float BAR_HEIGHT = 10f;
 
-  // Strength, agility and wisdom reach about 19 with the best gear and a potion; defence caps at
-  // 10, where it stops reducing damage (60%).
   private static final Map<Stat, Integer> MAXIMA =
       Map.of(Stat.STRENGTH, 20, Stat.AGILITY, 20, Stat.WISDOM, 20, Stat.DEFENSE, 10);
 
-  private static final Map<Stat, Color> COLOURS = Map.of(
-      Stat.STRENGTH, new Color(0.85f, 0.27f, 0.22f, 1f),
-      Stat.AGILITY, new Color(0.32f, 0.78f, 0.36f, 1f),
-      Stat.WISDOM, new Color(0.27f, 0.52f, 0.95f, 1f),
-      Stat.DEFENSE, new Color(0.72f, 0.72f, 0.76f, 1f));
+  private static final Map<Stat, Color> COLOURS =
+      Map.of(Stat.STRENGTH, new Color(0.85f, 0.27f, 0.22f, 1f), Stat.AGILITY, new Color(0.32f, 0.78f, 0.36f, 1f),
+          Stat.WISDOM, new Color(0.27f, 0.52f, 0.95f, 1f), Stat.DEFENSE, new Color(0.72f, 0.72f, 0.76f, 1f));
 
   private final PlayerStats stats;
 
@@ -79,8 +74,7 @@ public class StatBarsWidget extends Table {
 
     StringBuilder text = new StringBuilder();
     for (PlayerStats.ActiveEffect active : stats.effects()) {
-      text.append(name(active.effect())).append(' ')
-          .append((int) Math.ceil(active.remaining())).append("s  ");
+      text.append(name(active.effect())).append(' ').append((int) Math.ceil(active.remaining())).append("s  ");
     }
     effects.setText(text.toString().trim());
   }
@@ -96,7 +90,6 @@ public class StatBarsWidget extends Table {
   }
 
   private static final class Bar extends Actor {
-
     private static final Color BACKGROUND = new Color(0f, 0f, 0f, 0.6f);
 
     private final TextureRegion pixel;

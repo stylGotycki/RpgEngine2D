@@ -1,7 +1,6 @@
 package net.dp.rpg.engine.tile.room;
 
 public enum Direction {
-
   NORTH(0, 1),
   EAST(1, 0),
   SOUTH(0, -1),
@@ -36,5 +35,4 @@ public enum Direction {
       case WEST -> EAST;
     };
   }
-
 }

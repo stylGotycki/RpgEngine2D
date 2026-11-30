@@ -5,12 +5,8 @@ import java.util.List;
 import net.dp.rpg.engine.floor.graph.RoomNode;
 import net.dp.rpg.engine.tile.room.RoomCell;
 
-public record Postconditions(
-    int minCriticalLength,
-    int minDeadEnds,
-    int maxBoundingCells,
+public record Postconditions(int minCriticalLength, int minDeadEnds, int maxBoundingCells,
     boolean requireAllAbilities) {
-
   public static Postconditions defaults() {
     return new Postconditions(5, 3, Integer.MAX_VALUE, true);
   }

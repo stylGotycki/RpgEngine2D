@@ -6,7 +6,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 
 public final class GameFonts {
-
   public static final String FONT = "fonts/minecraft.fnt";
 
   public static final String LABEL = "minecraft";

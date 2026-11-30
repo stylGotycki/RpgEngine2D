@@ -15,7 +15,6 @@ import net.dp.rpg.game.appearanceEnums.NpcSpriteId;
 import net.dp.rpg.game.scripts.NpcScript;
 
 public class NpcCreator implements Disposable {
-
   private static final float SIZE = 0.8f;
 
   private final Scene scene;
