@@ -6,6 +6,12 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import net.dp.rpg.engine.floor.type.policy.AtMost;
+import net.dp.rpg.engine.floor.type.policy.Disabled;
+import net.dp.rpg.engine.floor.type.policy.Exactly;
+import net.dp.rpg.engine.floor.type.policy.Expected;
+import net.dp.rpg.engine.floor.type.policy.FillerWeight;
+import net.dp.rpg.engine.floor.type.policy.PerFloorChance;
 
 public final class Loadout {
   private final Map<AbilityPhase, List<LoadoutCharge>> charges = new EnumMap<>(AbilityPhase.class);

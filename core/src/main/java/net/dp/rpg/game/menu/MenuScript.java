@@ -1,8 +1,8 @@
 package net.dp.rpg.game.menu;
 
 import com.badlogic.gdx.Input;
-import net.dp.rpg.engine.SceneScript;
-import net.dp.rpg.engine.systems.input.InputListener;
+import net.dp.rpg.engine.core.SceneScript;
+import net.dp.rpg.engine.input.InputListener;
 
 public class MenuScript extends SceneScript implements InputListener {
   private final ButtonTable buttons;

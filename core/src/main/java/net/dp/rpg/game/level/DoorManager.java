@@ -2,16 +2,15 @@ package net.dp.rpg.game.level;
 
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.IntMap;
-import net.dp.rpg.engine.Engine;
 import net.dp.rpg.engine.content.ContentTags;
+import net.dp.rpg.engine.core.Engine;
+import net.dp.rpg.engine.event.GameEvent;
+import net.dp.rpg.engine.event.GameEventListener;
 import net.dp.rpg.engine.floor.type.RoomType;
-import net.dp.rpg.engine.systems.gameEvent.GameEvent;
-import net.dp.rpg.engine.systems.gameEvent.GameEventListener;
-import net.dp.rpg.game.TileFloor;
-import net.dp.rpg.game.level.events.EnemyKilledEvent;
-import net.dp.rpg.game.level.events.EnterRoomEvent;
-import net.dp.rpg.game.level.events.GameMessageEvent;
-import net.dp.rpg.game.scripts.DoorScript;
+import net.dp.rpg.game.event.EnemyKilledEvent;
+import net.dp.rpg.game.event.EnterRoomEvent;
+import net.dp.rpg.game.event.GameMessageEvent;
+import net.dp.rpg.game.script.DoorScript;
 
 public class DoorManager implements GameEventListener {
   public static final String SEALED_MESSAGE = "Nie ma odwrotu!";

@@ -1,6 +1,9 @@
 package net.dp.rpg.engine.floor;
 
 import java.util.List;
+import net.dp.rpg.engine.floor.settings.BranchSettings;
+import net.dp.rpg.engine.floor.settings.LoopSettings;
+import net.dp.rpg.engine.floor.settings.QuestSettings;
 import net.dp.rpg.engine.floor.shape.ShapePool;
 import net.dp.rpg.engine.floor.shape.ShapePools;
 import net.dp.rpg.engine.floor.type.DefaultRoomTypes;

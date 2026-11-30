@@ -1,7 +1,5 @@
 package net.dp.rpg.engine.floor.shape;
 
-import net.dp.rpg.engine.floor.Shapes;
-
 public final class ShapePools {
   public static final ShapePool STANDARD = ShapePool.named("standard").with(Shapes.SINGLE, 0.800)
       .with(Shapes.WIDE, 0.050).with(Shapes.CORNER, 0.025).with(Shapes.SQUARE, 0.025).with(Shapes.JUNCTION, 0.025)

@@ -9,8 +9,8 @@ import java.util.Set;
 import net.dp.rpg.engine.quest.GoalType;
 import net.dp.rpg.engine.quest.Quest;
 import net.dp.rpg.engine.quest.QuestGoal;
-import net.dp.rpg.game.scripts.ItemPickupScript;
-import net.dp.rpg.game.scripts.NpcScript;
+import net.dp.rpg.game.script.ItemPickupScript;
+import net.dp.rpg.game.script.NpcScript;
 
 final class QuestState {
   final Quest quest;

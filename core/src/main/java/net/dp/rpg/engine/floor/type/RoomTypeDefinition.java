@@ -1,6 +1,9 @@
 package net.dp.rpg.engine.floor.type;
 
 import net.dp.rpg.engine.floor.shape.ShapePool;
+import net.dp.rpg.engine.floor.type.policy.Disabled;
+import net.dp.rpg.engine.floor.type.policy.FillerWeight;
+import net.dp.rpg.engine.floor.type.policy.TypePolicy;
 
 public record RoomTypeDefinition(RoomType type, TypePolicy policy, ShapePool shapes, AbilityPhase phase,
     SlotPreference slot, boolean relocatable) {

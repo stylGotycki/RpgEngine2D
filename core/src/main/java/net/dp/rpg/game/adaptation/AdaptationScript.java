@@ -1,12 +1,12 @@
 package net.dp.rpg.game.adaptation;
 
 import com.badlogic.gdx.Input;
-import net.dp.rpg.engine.systems.gameEvent.GameEvent;
-import net.dp.rpg.engine.systems.input.InputListener;
+import net.dp.rpg.engine.event.GameEvent;
+import net.dp.rpg.engine.input.InputListener;
+import net.dp.rpg.game.event.PlayerDeathEvent;
 import net.dp.rpg.game.item.PlayerStats;
 import net.dp.rpg.game.level.FloorTransition;
-import net.dp.rpg.game.level.events.PlayerDeathEvent;
-import net.dp.rpg.game.scripts.LevelScript;
+import net.dp.rpg.game.script.LevelScript;
 
 public class AdaptationScript extends LevelScript implements InputListener {
   private final GameSession session;

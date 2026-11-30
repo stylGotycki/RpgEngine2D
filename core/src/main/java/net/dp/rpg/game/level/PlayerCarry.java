@@ -1,9 +1,9 @@
 package net.dp.rpg.game.level;
 
-import net.dp.rpg.engine.Scene;
-import net.dp.rpg.engine.components.HealthComponent;
-import net.dp.rpg.engine.components.ScriptComponent;
-import net.dp.rpg.game.scripts.PlayerScript;
+import net.dp.rpg.engine.component.HealthComponent;
+import net.dp.rpg.engine.component.ScriptComponent;
+import net.dp.rpg.engine.core.Scene;
+import net.dp.rpg.game.script.PlayerScript;
 
 public record PlayerCarry(float health, int skillPoints) {
   public static final PlayerCarry NONE = new PlayerCarry(0, 0);

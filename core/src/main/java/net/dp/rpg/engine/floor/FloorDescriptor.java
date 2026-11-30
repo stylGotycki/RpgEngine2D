@@ -1,5 +1,8 @@
 package net.dp.rpg.engine.floor;
 
+import net.dp.rpg.engine.floor.settings.FloorSettings;
+import net.dp.rpg.engine.util.RandomSource;
+
 public record FloorDescriptor(String archetypeId, long seed, int attempt, FloorSettings settings) {
   public static final int DIRECT = -1;
 

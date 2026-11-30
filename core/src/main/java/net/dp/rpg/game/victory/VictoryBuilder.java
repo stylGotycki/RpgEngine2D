@@ -4,11 +4,11 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import java.util.List;
-import net.dp.rpg.engine.EngineServices;
-import net.dp.rpg.engine.Scene;
 import net.dp.rpg.engine.adaptation.FloorReport;
+import net.dp.rpg.engine.core.EngineServices;
+import net.dp.rpg.engine.core.Scene;
 import net.dp.rpg.game.adaptation.GameSession;
-import net.dp.rpg.game.level.gui.GameFonts;
+import net.dp.rpg.game.hud.GameFonts;
 
 public class VictoryBuilder {
   private static final float PAD = 12;

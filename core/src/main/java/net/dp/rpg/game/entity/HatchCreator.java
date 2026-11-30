@@ -1,0 +1,52 @@
+package net.dp.rpg.game.entity;
+
+import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.physics.box2d.BodyDef;
+import net.dp.rpg.engine.component.ScriptComponent;
+import net.dp.rpg.engine.component.SpriteComponent;
+import net.dp.rpg.engine.core.Engine;
+import net.dp.rpg.engine.core.Scene;
+import net.dp.rpg.game.event.InteractEvent;
+import net.dp.rpg.game.script.HatchScript;
+
+public class HatchCreator {
+  public static final String REGION = "level/hatch";
+
+  private static final float SIZE = 2f;
+
+  private final Scene scene;
+
+  private final TextureAtlas atlas;
+
+  public HatchCreator(Scene scene, TextureAtlas atlas) {
+    this.scene = scene;
+    this.atlas = atlas;
+  }
+
+  public HatchScript create(float centerX, float centerY, int player, boolean lastFloor, Runnable descend) {
+    Sprite sprite = atlas.createSprite(REGION);
+
+    if (sprite == null) {
+      throw new IllegalStateException("No region " + REGION + " in the atlas; repack textures");
+    }
+
+    sprite.setSize(SIZE, SIZE);
+    sprite.setOriginCenter();
+    sprite.setCenter(centerX, centerY);
+
+    BodyDef body = new BodyDef();
+    body.type = BodyDef.BodyType.StaticBody;
+    body.position.set(centerX, centerY);
+    int visual = scene.createEntity();
+    scene.createBodyComponent(visual, body);
+    scene.addComponent(visual, new SpriteComponent(sprite, true, true));
+
+    HatchScript script = new HatchScript(player, centerX, centerY, lastFloor, descend);
+    int logic = scene.createEntity();
+    scene.addComponent(logic, new ScriptComponent(script));
+    Engine.eventBus.subscribe(script, InteractEvent.class);
+
+    return script;
+  }
+}

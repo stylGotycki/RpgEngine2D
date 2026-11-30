@@ -1,13 +1,13 @@
 package net.dp.rpg.engine.interior.pass;
 
 import java.util.List;
-import net.dp.rpg.engine.floor.RandomSource;
 import net.dp.rpg.engine.floor.RoomBlueprint;
 import net.dp.rpg.engine.interior.model.DoorPalette;
 import net.dp.rpg.engine.interior.model.InteriorModel;
 import net.dp.rpg.engine.interior.model.WalkableClasses;
 import net.dp.rpg.engine.tile.TileMapData;
 import net.dp.rpg.engine.tile.TileMapObject;
+import net.dp.rpg.engine.util.RandomSource;
 import net.dp.rpg.engine.wfc.WfcResult;
 import net.dp.rpg.engine.wfc.WfcSolver;
 

@@ -30,16 +30,16 @@ import net.dp.rpg.engine.adaptation.FloorStatistics;
 import net.dp.rpg.engine.adaptation.PlayStyle;
 import net.dp.rpg.engine.adaptation.PlayerProfile;
 import net.dp.rpg.engine.adaptation.ProfilePreset;
-import net.dp.rpg.engine.floor.FloorArchetype;
-import net.dp.rpg.engine.floor.FloorArchetypes;
 import net.dp.rpg.engine.floor.FloorGenerator;
 import net.dp.rpg.engine.floor.FloorLayout;
+import net.dp.rpg.engine.floor.archetype.FloorArchetype;
+import net.dp.rpg.engine.floor.archetype.FloorArchetypes;
 import net.dp.rpg.engine.gui.ChangeAction;
 import net.dp.rpg.engine.tile.TileMapData;
 import net.dp.rpg.engine.tile.TileSystem;
 import net.dp.rpg.engine.tile.render.TileMapRenderer;
 import net.dp.rpg.engine.tile.room.RoomGeometry;
-import net.dp.rpg.game.level.gui.GameFonts;
+import net.dp.rpg.game.hud.GameFonts;
 
 public final class AdaptationDemoApp extends ApplicationAdapter {
   private static final String[] PREVIEW_TILESETS = {"tiles/rooms.tsx"};

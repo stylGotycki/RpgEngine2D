@@ -10,10 +10,10 @@ import java.util.Random;
 import java.util.Set;
 import net.dp.rpg.engine.floor.FloorContext;
 import net.dp.rpg.engine.floor.QuestBundle;
-import net.dp.rpg.engine.floor.QuestSettings;
 import net.dp.rpg.engine.floor.graph.FloorGraph;
 import net.dp.rpg.engine.floor.graph.RoomLink;
 import net.dp.rpg.engine.floor.graph.RoomNode;
+import net.dp.rpg.engine.floor.settings.QuestSettings;
 
 public final class QuestPhase {
   private static final int SEED_ATTEMPTS = 12;

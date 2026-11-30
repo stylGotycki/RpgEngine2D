@@ -3,13 +3,13 @@ package net.dp.rpg.game.dialogue;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
-import net.dp.rpg.engine.Engine;
+import net.dp.rpg.engine.core.Engine;
 import net.dp.rpg.engine.dialogue.Dialogue;
 import net.dp.rpg.engine.dialogue.DialogueChoice;
 import net.dp.rpg.engine.dialogue.DialogueNode;
 import net.dp.rpg.engine.dialogue.DialogueRunner;
-import net.dp.rpg.game.level.events.DialogueChoiceEvent;
-import net.dp.rpg.game.level.events.DialogueEndedEvent;
+import net.dp.rpg.game.event.DialogueChoiceEvent;
+import net.dp.rpg.game.event.DialogueEndedEvent;
 
 public class DialogueController {
   private static final float CHARACTERS_PER_SECOND = 45f;

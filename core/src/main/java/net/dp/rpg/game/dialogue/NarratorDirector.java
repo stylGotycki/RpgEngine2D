@@ -4,11 +4,11 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import net.dp.rpg.engine.dialogue.DialogueLibrary;
+import net.dp.rpg.engine.event.GameEvent;
+import net.dp.rpg.engine.event.GameEventListener;
 import net.dp.rpg.engine.floor.type.RoomType;
-import net.dp.rpg.engine.systems.gameEvent.GameEvent;
-import net.dp.rpg.engine.systems.gameEvent.GameEventListener;
-import net.dp.rpg.game.TileFloor;
-import net.dp.rpg.game.level.events.EnterRoomEvent;
+import net.dp.rpg.game.event.EnterRoomEvent;
+import net.dp.rpg.game.level.TileFloor;
 
 public class NarratorDirector implements GameEventListener {
   public static final String FLOOR_START = "narrator.floor-start";

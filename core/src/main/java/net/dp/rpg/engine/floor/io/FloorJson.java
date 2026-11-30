@@ -5,12 +5,12 @@ import com.badlogic.gdx.utils.JsonValue;
 import com.badlogic.gdx.utils.JsonWriter;
 import java.util.ArrayList;
 import java.util.List;
-import net.dp.rpg.engine.floor.BranchSettings;
 import net.dp.rpg.engine.floor.FloorDescriptor;
-import net.dp.rpg.engine.floor.FloorSettings;
-import net.dp.rpg.engine.floor.LoopSettings;
-import net.dp.rpg.engine.floor.QuestSettings;
-import net.dp.rpg.engine.floor.RoomMix;
+import net.dp.rpg.engine.floor.settings.BranchSettings;
+import net.dp.rpg.engine.floor.settings.FloorSettings;
+import net.dp.rpg.engine.floor.settings.LoopSettings;
+import net.dp.rpg.engine.floor.settings.QuestSettings;
+import net.dp.rpg.engine.floor.settings.RoomMix;
 
 public final class FloorJson {
   private static final int SINGLE_LINE_COLUMNS = 160;

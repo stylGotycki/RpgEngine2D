@@ -1,8 +1,8 @@
 package net.dp.rpg.game.level;
 
 import com.badlogic.gdx.Gdx;
-import net.dp.rpg.engine.EngineServices;
-import net.dp.rpg.engine.Scene;
+import net.dp.rpg.engine.core.EngineServices;
+import net.dp.rpg.engine.core.Scene;
 import net.dp.rpg.game.adaptation.GameSession;
 import net.dp.rpg.game.item.PlayerStats;
 import net.dp.rpg.game.victory.VictoryBuilder;

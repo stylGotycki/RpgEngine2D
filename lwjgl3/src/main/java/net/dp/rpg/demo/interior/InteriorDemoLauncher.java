@@ -2,7 +2,7 @@ package net.dp.rpg.demo.interior;
 
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
-import net.dp.rpg.engine.lwjgl3.StartupHelper;
+import net.dp.rpg.lwjgl3.StartupHelper;
 
 public final class InteriorDemoLauncher {
   private InteriorDemoLauncher() {

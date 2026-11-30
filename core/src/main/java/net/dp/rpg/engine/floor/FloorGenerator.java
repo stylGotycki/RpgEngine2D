@@ -1,6 +1,10 @@
 package net.dp.rpg.engine.floor;
 
 import java.util.List;
+import net.dp.rpg.engine.floor.archetype.FloorArchetype;
+import net.dp.rpg.engine.floor.archetype.FloorArchetypes;
+import net.dp.rpg.engine.floor.settings.FloorSettings;
+import net.dp.rpg.engine.util.RandomSource;
 
 public final class FloorGenerator {
   public static final int MAX_ATTEMPTS = 40;

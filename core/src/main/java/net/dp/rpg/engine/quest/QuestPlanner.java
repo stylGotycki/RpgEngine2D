@@ -7,9 +7,9 @@ import java.util.Random;
 import net.dp.rpg.engine.content.ContentTags;
 import net.dp.rpg.engine.floor.FloorLayout;
 import net.dp.rpg.engine.floor.QuestBundle;
-import net.dp.rpg.engine.floor.RandomSource;
 import net.dp.rpg.engine.floor.graph.RoomNode;
 import net.dp.rpg.engine.puzzle.PuzzleKind;
+import net.dp.rpg.engine.util.RandomSource;
 
 public final class QuestPlanner {
   public static final List<String> COLLECTIBLES = List.of("quest_relic", "quest_ore", "quest_herb");

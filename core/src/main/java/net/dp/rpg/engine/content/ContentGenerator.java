@@ -10,7 +10,6 @@ import java.util.Random;
 import java.util.function.Function;
 import net.dp.rpg.engine.floor.FloorLayout;
 import net.dp.rpg.engine.floor.QuestBundle;
-import net.dp.rpg.engine.floor.RandomSource;
 import net.dp.rpg.engine.floor.graph.RoomNode;
 import net.dp.rpg.engine.floor.type.RoomType;
 import net.dp.rpg.engine.interior.GeneratedRoom;
@@ -24,6 +23,7 @@ import net.dp.rpg.engine.quest.QuestContent;
 import net.dp.rpg.engine.quest.TalkerRequest;
 import net.dp.rpg.engine.tile.TileTypeRegistry;
 import net.dp.rpg.engine.tile.room.RoomEdge;
+import net.dp.rpg.engine.util.RandomSource;
 
 public final class ContentGenerator {
   private final TileTypeRegistry types;

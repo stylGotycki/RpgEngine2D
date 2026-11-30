@@ -2,7 +2,7 @@ package net.dp.rpg.engine.adaptation;
 
 import java.util.ArrayList;
 import java.util.List;
-import net.dp.rpg.engine.floor.FloorArchetype;
+import net.dp.rpg.engine.floor.archetype.FloorArchetype;
 
 public final class AdaptiveSession {
   public static final double DEFAULT_BLEND = 0.5;

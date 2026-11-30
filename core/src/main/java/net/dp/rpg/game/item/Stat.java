@@ -1,7 +1,5 @@
 package net.dp.rpg.game.item;
 
-import net.dp.rpg.game.SkillType;
-
 public enum Stat {
   STRENGTH("SIL"),
   AGILITY("ZRE"),

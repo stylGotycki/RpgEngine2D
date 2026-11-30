@@ -1,9 +1,9 @@
 package net.dp.rpg.game.victory;
 
 import com.badlogic.gdx.Input;
-import net.dp.rpg.engine.Scene;
-import net.dp.rpg.engine.SceneScript;
-import net.dp.rpg.engine.systems.input.InputListener;
+import net.dp.rpg.engine.core.Scene;
+import net.dp.rpg.engine.core.SceneScript;
+import net.dp.rpg.engine.input.InputListener;
 import net.dp.rpg.game.menu.MenuBuilder;
 
 public class VictoryScript extends SceneScript implements InputListener {

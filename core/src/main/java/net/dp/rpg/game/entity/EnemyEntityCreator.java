@@ -1,0 +1,134 @@
+package net.dp.rpg.game.entity;
+
+import com.badlogic.gdx.graphics.g2d.Animation;
+import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.physics.box2d.BodyDef;
+import com.badlogic.gdx.physics.box2d.CircleShape;
+import com.badlogic.gdx.physics.box2d.FixtureDef;
+import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.Disposable;
+import java.util.HashMap;
+import java.util.Map;
+import net.dp.rpg.engine.animation.AnimationSet;
+import net.dp.rpg.engine.component.AnimationComponent;
+import net.dp.rpg.engine.component.FractionComponent;
+import net.dp.rpg.engine.component.HealthComponent;
+import net.dp.rpg.engine.component.PeriodicAttackComponent;
+import net.dp.rpg.engine.component.ScriptComponent;
+import net.dp.rpg.engine.component.SpriteComponent;
+import net.dp.rpg.engine.core.Scene;
+import net.dp.rpg.game.appearance.EnemyAnimationId;
+import net.dp.rpg.game.dialogue.DialogueController;
+import net.dp.rpg.game.enemy.EnemyDef;
+import net.dp.rpg.game.level.TileFloor;
+import net.dp.rpg.game.level.TileRoom;
+import net.dp.rpg.game.script.BoneKingScript;
+import net.dp.rpg.game.script.EnemyScript;
+import net.dp.rpg.game.script.SkeletonScript;
+import net.dp.rpg.game.script.SpiderScript;
+
+public class EnemyEntityCreator implements Disposable {
+  private static final float KNOCKBACK = 10;
+
+  private static final float DAMAGE_DELAY = 1;
+
+  private final Scene scene;
+
+  private final TextureAtlas atlas;
+
+  private final int player;
+
+  private final DialogueController dialogues;
+
+  private final BodyDef bodyDef = new BodyDef();
+
+  private final FixtureDef sensorFixtureDef = new FixtureDef();
+
+  private final FixtureDef fixtureDef = new FixtureDef();
+
+  private final CircleShape circle = new CircleShape();
+
+  private final CircleShape sensorCircle = new CircleShape();
+
+  private final Map<String, Animation<TextureRegion>> animations = new HashMap<>();
+
+  public EnemyEntityCreator(Scene scene, TextureAtlas atlas, int player, DialogueController dialogues) {
+    this.dialogues = dialogues;
+    this.scene = scene;
+    this.atlas = atlas;
+    this.player = player;
+
+    bodyDef.type = BodyDef.BodyType.DynamicBody;
+    bodyDef.fixedRotation = true;
+    bodyDef.linearDamping = DefaultEntityProperties.LINEAR_DAMPING;
+    bodyDef.angularDamping = DefaultEntityProperties.ANGULAR_DAMPING;
+
+    fixtureDef.restitution = 0f;
+    fixtureDef.friction = 0f;
+    fixtureDef.density = 1f;
+    fixtureDef.filter.categoryBits = (short) (FixtureCategory.ENEMY | FixtureCategory.ENEMY_ATTACK);
+    fixtureDef.isSensor = false;
+    fixtureDef.shape = circle;
+
+    sensorFixtureDef.density = 0f;
+    sensorFixtureDef.filter.categoryBits = FixtureCategory.SENSOR;
+    sensorFixtureDef.isSensor = true;
+    sensorFixtureDef.shape = sensorCircle;
+  }
+
+  public int create(EnemyDef enemy, float x, float y, TileFloor floor, TileRoom home) {
+    bodyDef.position.set(x, y);
+    circle.setRadius(enemy.size() / 2);
+    float playerDetectionSensorSize = enemy.size() * 12;
+    sensorCircle.setRadius(playerDetectionSensorSize);
+
+    AnimationSet<EnemyAnimationId> animationSet = new AnimationSet<>();
+    animationSet.addAnimation(animation(enemy), EnemyAnimationId.WALK);
+
+    Sprite sprite = new Sprite();
+    float spriteSize = enemy.size() * enemy.spriteScale();
+    sprite.setSize(spriteSize, spriteSize);
+    sprite.setOriginCenter();
+
+    int entityId = scene.createEntity();
+    scene.createBodyComponent(entityId, bodyDef);
+    scene.createFixture(entityId, fixtureDef);
+    scene.createFixture(entityId, sensorFixtureDef);
+    scene.addComponent(entityId, new HealthComponent(enemy.health(), enemy.health()));
+    scene.addComponent(entityId, new SpriteComponent(sprite, false));
+    scene.addComponent(entityId, new AnimationComponent(animationSet));
+    scene.addComponent(entityId, new PeriodicAttackComponent(enemy.damage(), KNOCKBACK, DAMAGE_DELAY));
+    scene.addComponent(entityId, new FractionComponent(Fraction.ENEMY));
+    EnemyScript enemyScript = switch (enemy.id()) {
+      case "spider" -> new SpiderScript(player, enemy, floor, home, dialogues);
+      case "skeleton" -> new SkeletonScript(player, enemy, floor, home, dialogues);
+      case "boss" -> new BoneKingScript(player, enemy, floor, home, dialogues,
+          new EnemyEntityCreator(scene, atlas, player, dialogues));
+      case "miniboss" -> new SpiderScript(player, enemy, floor, home, dialogues);
+      default -> new EnemyScript(player, enemy, floor, home, dialogues);
+    };
+    scene.addComponent(entityId, new ScriptComponent(enemyScript));
+
+    return entityId;
+  }
+
+  private Animation<TextureRegion> animation(EnemyDef enemy) {
+    return animations.computeIfAbsent(enemy.id(), id -> {
+      Array<TextureAtlas.AtlasRegion> frames = atlas.findRegions(enemy.sprite());
+
+      if (frames.isEmpty()) {
+        throw new IllegalStateException("No frames " + enemy.sprite() + " in the atlas");
+      }
+
+      return new Animation<>(enemy.frameTime(), frames, Animation.PlayMode.LOOP);
+    });
+  }
+
+  @Override
+  public void dispose() {
+    circle.dispose();
+    sensorCircle.dispose();
+  }
+}

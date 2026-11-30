@@ -9,17 +9,17 @@ import java.util.EnumMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Supplier;
+import net.dp.rpg.engine.event.GameEvent;
+import net.dp.rpg.engine.event.GameEventListener;
 import net.dp.rpg.engine.floor.FloorLayout;
 import net.dp.rpg.engine.floor.GridBounds;
 import net.dp.rpg.engine.floor.graph.RoomLink;
 import net.dp.rpg.engine.floor.graph.RoomNode;
 import net.dp.rpg.engine.floor.type.RoomType;
-import net.dp.rpg.engine.systems.gameEvent.GameEvent;
-import net.dp.rpg.engine.systems.gameEvent.GameEventListener;
 import net.dp.rpg.engine.tile.room.Direction;
 import net.dp.rpg.engine.tile.room.RoomCell;
 import net.dp.rpg.engine.tile.room.RoomGeometry;
-import net.dp.rpg.game.level.events.EnterRoomEvent;
+import net.dp.rpg.game.event.EnterRoomEvent;
 
 public class MinimapWidget extends Actor implements GameEventListener {
   private static final Color BACKGROUND = new Color(0f, 0f, 0f, 0.55f);

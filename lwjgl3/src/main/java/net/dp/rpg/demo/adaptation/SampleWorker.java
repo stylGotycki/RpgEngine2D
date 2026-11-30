@@ -10,7 +10,7 @@ import java.util.function.BiConsumer;
 import net.dp.rpg.engine.adaptation.Adaptation;
 import net.dp.rpg.engine.adaptation.FloorSample;
 import net.dp.rpg.engine.adaptation.FloorStatistics;
-import net.dp.rpg.engine.floor.FloorArchetype;
+import net.dp.rpg.engine.floor.archetype.FloorArchetype;
 import net.dp.rpg.engine.interior.InteriorContext;
 import net.dp.rpg.engine.interior.InteriorGenerator;
 import net.dp.rpg.engine.tile.TileSystem;

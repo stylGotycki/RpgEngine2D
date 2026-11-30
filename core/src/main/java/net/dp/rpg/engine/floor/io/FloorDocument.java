@@ -1,7 +1,7 @@
 package net.dp.rpg.engine.floor.io;
 
 import java.util.List;
-import net.dp.rpg.engine.floor.FloorSettings;
+import net.dp.rpg.engine.floor.settings.FloorSettings;
 
 public record FloorDocument(int format, String generator, String content, String archetype, long seed,
     String descriptor, int attempt, FloorSettings settings, List<String> preview, List<RoomDoc> rooms,

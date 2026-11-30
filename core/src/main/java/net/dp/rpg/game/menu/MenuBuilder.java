@@ -5,9 +5,9 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Stack;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
-import net.dp.rpg.engine.EngineServices;
-import net.dp.rpg.engine.Gui;
-import net.dp.rpg.engine.Scene;
+import net.dp.rpg.engine.core.EngineServices;
+import net.dp.rpg.engine.core.Gui;
+import net.dp.rpg.engine.core.Scene;
 
 public class MenuBuilder {
   public void build(EngineServices engine, Scene scene) {

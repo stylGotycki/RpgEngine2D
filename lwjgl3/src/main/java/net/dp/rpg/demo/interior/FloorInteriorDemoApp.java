@@ -11,23 +11,23 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import net.dp.rpg.engine.floor.FloorArchetype;
-import net.dp.rpg.engine.floor.FloorArchetypes;
 import net.dp.rpg.engine.floor.FloorGenerator;
 import net.dp.rpg.engine.floor.FloorLayout;
-import net.dp.rpg.engine.floor.RandomSource;
 import net.dp.rpg.engine.floor.RoomBlueprint;
+import net.dp.rpg.engine.floor.archetype.FloorArchetype;
+import net.dp.rpg.engine.floor.archetype.FloorArchetypes;
 import net.dp.rpg.engine.floor.graph.RoomNode;
+import net.dp.rpg.engine.interior.FloorInterior;
 import net.dp.rpg.engine.interior.GeneratedRoom;
 import net.dp.rpg.engine.interior.InteriorContext;
 import net.dp.rpg.engine.interior.InteriorGenerator;
-import net.dp.rpg.engine.interior.assembly.FloorInterior;
 import net.dp.rpg.engine.tile.TileLayerKind;
 import net.dp.rpg.engine.tile.TileMapData;
 import net.dp.rpg.engine.tile.TileSystem;
 import net.dp.rpg.engine.tile.debug.GdxTileLogger;
 import net.dp.rpg.engine.tile.debug.TileLogger;
 import net.dp.rpg.engine.tile.render.TileMapRenderer;
+import net.dp.rpg.engine.util.RandomSource;
 
 public final class FloorInteriorDemoApp extends ApplicationAdapter {
   private static final long FIRST_SEED = 20261005L;

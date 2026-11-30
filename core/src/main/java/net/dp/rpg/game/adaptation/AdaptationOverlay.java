@@ -15,7 +15,7 @@ import net.dp.rpg.engine.adaptation.FloorMetrics;
 import net.dp.rpg.engine.adaptation.PlayStyle;
 import net.dp.rpg.engine.adaptation.PlayerProfile;
 import net.dp.rpg.engine.quest.GoalType;
-import net.dp.rpg.game.level.gui.GameFonts;
+import net.dp.rpg.game.hud.GameFonts;
 import net.dp.rpg.game.minimap.MinimapIcons;
 
 public class AdaptationOverlay extends Table {

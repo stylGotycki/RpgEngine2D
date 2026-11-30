@@ -12,6 +12,7 @@ import net.dp.rpg.engine.floor.type.RoomType;
 import net.dp.rpg.engine.tile.room.RoomCell;
 import net.dp.rpg.engine.tile.room.RoomEdge;
 import net.dp.rpg.engine.tile.room.RoomShape;
+import net.dp.rpg.engine.util.RandomSource;
 
 public record RoomBlueprint(RoomCell origin, ShapeVariant variant, RoomType type, Map<RoomEdge, DoorType> doors,
     String questId, int depth, long seed) {

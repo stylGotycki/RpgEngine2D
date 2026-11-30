@@ -6,8 +6,8 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.Array;
 import lombok.Getter;
-import net.dp.rpg.engine.EngineServices;
-import net.dp.rpg.engine.Scene;
+import net.dp.rpg.engine.core.EngineServices;
+import net.dp.rpg.engine.core.Scene;
 import net.dp.rpg.engine.gui.ChangeAction;
 import net.dp.rpg.game.level.LevelBuilder;
 

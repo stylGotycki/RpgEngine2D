@@ -4,9 +4,9 @@ import com.badlogic.gdx.Gdx;
 import net.dp.rpg.engine.adaptation.AdaptiveSession;
 import net.dp.rpg.engine.adaptation.FloorMetrics;
 import net.dp.rpg.engine.adaptation.FloorReport;
-import net.dp.rpg.engine.floor.FloorArchetype;
-import net.dp.rpg.engine.floor.FloorArchetypes;
-import net.dp.rpg.engine.floor.RandomSource;
+import net.dp.rpg.engine.floor.archetype.FloorArchetype;
+import net.dp.rpg.engine.floor.archetype.FloorArchetypes;
+import net.dp.rpg.engine.util.RandomSource;
 
 public class GameSession {
   private final AdaptiveSession adaptive;

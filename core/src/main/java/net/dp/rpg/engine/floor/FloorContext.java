@@ -6,6 +6,7 @@ import java.util.Random;
 import net.dp.rpg.engine.floor.phase.WalkerSettings;
 import net.dp.rpg.engine.floor.type.Loadout;
 import net.dp.rpg.engine.floor.type.RoomTypes;
+import net.dp.rpg.engine.util.RandomSource;
 
 public final class FloorContext {
   private final Map<String, Random> streams = new LinkedHashMap<>();

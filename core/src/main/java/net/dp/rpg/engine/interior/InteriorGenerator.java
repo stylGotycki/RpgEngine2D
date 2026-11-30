@@ -3,7 +3,6 @@ package net.dp.rpg.engine.interior;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import net.dp.rpg.engine.floor.RandomSource;
 import net.dp.rpg.engine.floor.RoomBlueprint;
 import net.dp.rpg.engine.floor.type.RoomType;
 import net.dp.rpg.engine.interior.detail.LearnedDetailPass;
@@ -16,6 +15,7 @@ import net.dp.rpg.engine.interior.prefab.PrefabPlacer;
 import net.dp.rpg.engine.interior.prefab.PrefabRequirement;
 import net.dp.rpg.engine.tile.TileMapData;
 import net.dp.rpg.engine.tile.TileTypeRegistry;
+import net.dp.rpg.engine.util.RandomSource;
 import net.dp.rpg.engine.wfc.WfcState;
 
 public final class InteriorGenerator {

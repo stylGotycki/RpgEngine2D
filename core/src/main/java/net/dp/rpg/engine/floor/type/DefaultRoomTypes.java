@@ -2,6 +2,9 @@ package net.dp.rpg.engine.floor.type;
 
 import java.util.List;
 import net.dp.rpg.engine.floor.shape.ShapePools;
+import net.dp.rpg.engine.floor.type.policy.Disabled;
+import net.dp.rpg.engine.floor.type.policy.Exactly;
+import net.dp.rpg.engine.floor.type.policy.PerFloorChance;
 
 public final class DefaultRoomTypes {
   private DefaultRoomTypes() {
