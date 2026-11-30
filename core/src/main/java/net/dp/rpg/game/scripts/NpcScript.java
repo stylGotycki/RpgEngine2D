@@ -21,19 +21,7 @@ public class NpcScript extends EntityScript {
 
   public static final String TALK_WRONG = "talk-wrong";
 
-  public enum Role {
-    QUEST_GIVER,
-    TALK
-  }
-
-  public enum State {
-    OFFERING,
-    ACCEPTED,
-    COMPLETED,
-    REWARDED
-  }
-
-  private final Role role;
+  private final NpcRole role;
 
   private final String dialogueId;
 
@@ -41,7 +29,7 @@ public class NpcScript extends EntityScript {
 
   private final Map<String, String> variables = new HashMap<>();
 
-  private State state = State.OFFERING;
+  private NpcState state = NpcState.OFFERING;
 
   private Sprite marker;
 
@@ -49,14 +37,14 @@ public class NpcScript extends EntityScript {
 
   private boolean talkDone;
 
-  public NpcScript(Role role, String name, String dialogueId, String questId) {
+  public NpcScript(NpcRole role, String name, String dialogueId, String questId) {
     this.role = role;
     this.dialogueId = dialogueId;
     this.questId = questId;
     variables.put("name", name);
   }
 
-  public Role role() {
+  public NpcRole role() {
     return role;
   }
 
@@ -64,7 +52,7 @@ public class NpcScript extends EntityScript {
     return questId;
   }
 
-  public State state() {
+  public NpcState state() {
     return state;
   }
 
@@ -100,8 +88,8 @@ public class NpcScript extends EntityScript {
   }
 
   public void complete() {
-    if (state == State.ACCEPTED || state == State.OFFERING) {
-      state = State.COMPLETED;
+    if (state == NpcState.ACCEPTED || state == NpcState.OFFERING) {
+      state = NpcState.COMPLETED;
       refreshMarker();
     }
   }
@@ -125,10 +113,10 @@ public class NpcScript extends EntityScript {
   private void onAction(String action) {
     if (TALK_CORRECT.equals(action)) {
       talkDone = true;
-    } else if (ACCEPT.equals(action) && state == State.OFFERING) {
-      state = State.ACCEPTED;
-    } else if (REWARD.equals(action) && state == State.COMPLETED) {
-      state = State.REWARDED;
+    } else if (ACCEPT.equals(action) && state == NpcState.OFFERING) {
+      state = NpcState.ACCEPTED;
+    } else if (REWARD.equals(action) && state == NpcState.COMPLETED) {
+      state = NpcState.REWARDED;
     }
     refreshMarker();
 
@@ -141,7 +129,7 @@ public class NpcScript extends EntityScript {
 
   private void refreshMarker() {
     if (marker != null) {
-      boolean shown = role == Role.QUEST_GIVER ? state == State.OFFERING || state == State.COMPLETED
+      boolean shown = role == NpcRole.QUEST_GIVER ? state == NpcState.OFFERING || state == NpcState.COMPLETED
           : questId != null && locked == null && !talkDone;
       marker.setAlpha(shown ? 1f : 0f);
     }

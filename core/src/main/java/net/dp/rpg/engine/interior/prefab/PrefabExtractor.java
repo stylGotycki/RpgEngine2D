@@ -48,9 +48,6 @@ public final class PrefabExtractor {
         anchor.anchor(), anchor.facing(), flippable, weight, localObjects);
   }
 
-  private record AnchorAndFacing(PrefabAnchor anchor, Direction facing) {
-  }
-
   private static TileGrid cut(TileGrid source, PrefabRegion region) {
     TileGrid cut = new TileGrid(region.width(), region.height());
 

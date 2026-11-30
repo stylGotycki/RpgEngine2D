@@ -55,7 +55,7 @@ public final class RoomCorpus {
         continue;
       }
 
-      CorpusScanner.ScanResult result = scanner.scan(path, map);
+      CorpusScanResult result = scanner.scan(path, map);
 
       issues.addAll(result.issues());
 

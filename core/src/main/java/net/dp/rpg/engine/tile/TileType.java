@@ -2,7 +2,6 @@ package net.dp.rpg.engine.tile;
 
 import java.util.Map;
 import java.util.Set;
-import lombok.Builder;
 import net.dp.rpg.engine.tile.exception.InvalidTileDefinitionException;
 
 public record TileType(String id, TileRole role, TileLayerKind layer, boolean walkable, boolean blocksSight,
@@ -29,8 +28,16 @@ public record TileType(String id, TileRole role, TileLayerKind layer, boolean wa
     properties = TileValues.properties(properties);
   }
 
-  @Builder(toBuilder = true)
-  private static TileType of(String id, TileRole role, TileLayerKind layer, Boolean walkable, Boolean blocksSight,
+  public static TileTypeBuilder builder() {
+    return new TileTypeBuilder();
+  }
+
+  public TileTypeBuilder toBuilder() {
+    return new TileTypeBuilder().id(id).role(role).layer(layer).walkable(walkable).blocksSight(blocksSight)
+        .defaultWeight(defaultWeight).tags(tags).properties(properties);
+  }
+
+  static TileType of(String id, TileRole role, TileLayerKind layer, Boolean walkable, Boolean blocksSight,
       Double defaultWeight, Set<String> tags, Map<String, Object> properties) {
     TileRole resolvedRole = role == null ? TileRole.UNSPECIFIED : role;
 

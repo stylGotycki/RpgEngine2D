@@ -1,7 +1,6 @@
 package net.dp.rpg.game.quest;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -24,6 +23,7 @@ import net.dp.rpg.game.level.events.NpcActionEvent;
 import net.dp.rpg.game.level.events.PlayerDamagedEvent;
 import net.dp.rpg.game.level.events.PuzzleSolvedEvent;
 import net.dp.rpg.game.level.events.QuestEvent;
+import net.dp.rpg.game.level.events.QuestEventKind;
 import net.dp.rpg.game.scripts.ItemPickupScript;
 import net.dp.rpg.game.scripts.NpcScript;
 
@@ -31,82 +31,33 @@ public class QuestTracker implements GameEventListener {
   public static final List<Class<? extends GameEvent>> EVENTS = List.of(EnterRoomEvent.class, EnemyKilledEvent.class,
       ItemPickedEvent.class, PlayerDamagedEvent.class, NpcActionEvent.class, PuzzleSolvedEvent.class);
 
-  public enum Status {
-    OFFERED,
-    ACTIVE,
-    COMPLETED,
-    REWARDED
-  }
-
-  public interface Hooks {
-    void reward(Quest quest);
-
-    void respawnChallenge(Quest quest, QuestGoal goal);
-  }
-
-  private final class State {
-    private final Quest quest;
-
-    private final Map<String, Integer> progress = new HashMap<>();
-
-    private final Set<String> done = new HashSet<>();
-
-    private final List<ItemPickupScript> pickups = new ArrayList<>();
-
-    private Status status = Status.OFFERED;
-
-    private NpcScript giver;
-
-    private NpcScript talker;
-
-    private boolean damaged;
-
-    private boolean puzzleSolved;
-
-    private int challengeLeft;
-
-    private State(Quest quest) {
-      this.quest = quest;
-      quest.goals().stream().filter(goal -> goal.type() == GoalType.CHALLENGE).findFirst()
-          .ifPresent(goal -> challengeLeft = goal.count());
-    }
-
-    private boolean available(QuestGoal goal) {
-      return done.containsAll(goal.requires());
-    }
-
-    private String giverName() {
-      return giver == null ? "zleceniodawcy" : giver.name();
-    }
-  }
-
   private final FloorLayout layout;
 
   private final QuestTexts texts;
 
-  private final Hooks hooks;
+  private final QuestHooks hooks;
 
-  private final Map<String, State> states = new LinkedHashMap<>();
+  private final Map<String, QuestState> states = new LinkedHashMap<>();
 
   private final Set<Integer> visited = new HashSet<>();
 
-  public QuestTracker(List<Quest> quests, FloorLayout layout, QuestTexts texts, Hooks hooks) {
+  public QuestTracker(List<Quest> quests, FloorLayout layout, QuestTexts texts, QuestHooks hooks) {
     this.layout = layout;
     this.texts = texts;
     this.hooks = hooks;
-    quests.forEach(quest -> states.put(quest.id(), new State(quest)));
+    quests.forEach(quest -> states.put(quest.id(), new QuestState(quest)));
   }
 
   public List<Quest> quests() {
     return states.values().stream().map(state -> state.quest).toList();
   }
 
-  public Status status(String questId) {
+  public QuestStatus status(String questId) {
     return states.get(questId).status;
   }
 
   public void registerGiver(String questId, NpcScript giver) {
-    State state = states.get(questId);
+    QuestState state = states.get(questId);
 
     if (state != null) {
       state.giver = giver;
@@ -116,7 +67,7 @@ public class QuestTracker implements GameEventListener {
   }
 
   public void registerTalker(String questId, NpcScript talker) {
-    State state = states.get(questId);
+    QuestState state = states.get(questId);
 
     if (state != null) {
       state.talker = talker;
@@ -125,11 +76,11 @@ public class QuestTracker implements GameEventListener {
   }
 
   public void registerPickup(ItemPickupScript pickup) {
-    State state = pickup.questId() == null ? null : states.get(pickup.questId());
+    QuestState state = pickup.questId() == null ? null : states.get(pickup.questId());
 
     if (state != null) {
       state.pickups.add(pickup);
-      if (state.status == Status.OFFERED) {
+      if (state.status == QuestStatus.OFFERED) {
         pickup.lock("Najpierw porozmawiaj z: " + state.giverName());
       }
     }
@@ -142,7 +93,7 @@ public class QuestTracker implements GameEventListener {
     } else if (event instanceof EnemyKilledEvent killed) {
       onKill(killed);
     } else if (event instanceof ItemPickedEvent picked && picked.questId != null) {
-      State state = states.get(picked.questId);
+      QuestState state = states.get(picked.questId);
 
       if (state != null) {
         for (QuestGoal goal : state.quest.goals()) {
@@ -155,20 +106,20 @@ public class QuestTracker implements GameEventListener {
     } else if (event instanceof PlayerDamagedEvent damaged) {
       int room = indexOf(damaged.room);
 
-      for (State state : states.values()) {
+      for (QuestState state : states.values()) {
         if (challengeRoom(state) == room) {
           state.damaged = true;
         }
       }
     } else if (event instanceof PuzzleSolvedEvent puzzle && puzzle.questId != null) {
-      State state = states.get(puzzle.questId);
+      QuestState state = states.get(puzzle.questId);
 
       if (state != null) {
         state.puzzleSolved = true;
         evaluate(state);
       }
     } else if (event instanceof NpcActionEvent action && action.questId != null) {
-      State state = states.get(action.questId);
+      QuestState state = states.get(action.questId);
 
       if (state != null) {
         onNpcAction(state, action.action);
@@ -184,12 +135,12 @@ public class QuestTracker implements GameEventListener {
     }
 
     visited.add(index);
-    for (State state : states.values()) {
+    for (QuestState state : states.values()) {
       QuestGoal challenge = challengeGoal(state);
 
       if (challenge != null && challenge.rooms().get(0) == index) {
         state.damaged = false;
-        if (state.status == Status.ACTIVE && !state.done.contains(challenge.id()) && state.challengeLeft <= 0) {
+        if (state.status == QuestStatus.ACTIVE && !state.done.contains(challenge.id()) && state.challengeLeft <= 0) {
           hooks.respawnChallenge(state.quest, challenge);
           state.challengeLeft = challenge.count();
         }
@@ -201,7 +152,7 @@ public class QuestTracker implements GameEventListener {
   private void onKill(EnemyKilledEvent killed) {
     int room = indexOf(killed.room);
 
-    for (State state : states.values()) {
+    for (QuestState state : states.values()) {
       for (QuestGoal goal : state.quest.goals()) {
         if (goal.type() == GoalType.KILL && goal.rooms().contains(room) && goal.target().equals(killed.enemy.id())) {
           state.progress.merge(goal.id(), 1, Integer::sum);
@@ -209,7 +160,8 @@ public class QuestTracker implements GameEventListener {
         if (goal.type() == GoalType.CHALLENGE && goal.rooms().get(0) == room) {
           state.challengeLeft--;
           state.progress.put(goal.id(), goal.count() - state.challengeLeft);
-          if (state.challengeLeft <= 0 && !state.damaged && state.status == Status.ACTIVE && state.available(goal)) {
+          if (state.challengeLeft <= 0 && !state.damaged && state.status == QuestStatus.ACTIVE
+              && state.available(goal)) {
             markDone(state, goal);
           }
         }
@@ -218,24 +170,24 @@ public class QuestTracker implements GameEventListener {
     }
   }
 
-  private void onNpcAction(State state, String action) {
+  private void onNpcAction(QuestState state, String action) {
     switch (action) {
       case NpcScript.ACCEPT -> {
-        if (state.status == Status.OFFERED) {
-          state.status = Status.ACTIVE;
+        if (state.status == QuestStatus.OFFERED) {
+          state.status = QuestStatus.ACTIVE;
           state.pickups.forEach(ItemPickupScript::unlock);
           refreshTalker(state);
-          publish(state, QuestEvent.Kind.ACCEPTED, null);
+          publish(state, QuestEventKind.ACCEPTED, null);
           evaluate(state);
         }
       }
-      case NpcScript.DECLINE -> publish(state, QuestEvent.Kind.DECLINED, null);
+      case NpcScript.DECLINE -> publish(state, QuestEventKind.DECLINED, null);
       case NpcScript.TALK_CORRECT -> evaluate(state);
       case NpcScript.REWARD -> {
-        if (state.status == Status.COMPLETED) {
-          state.status = Status.REWARDED;
+        if (state.status == QuestStatus.COMPLETED) {
+          state.status = QuestStatus.REWARDED;
           hooks.reward(state.quest);
-          publish(state, QuestEvent.Kind.REWARDED, null);
+          publish(state, QuestEventKind.REWARDED, null);
         }
       }
       default -> {
@@ -243,8 +195,8 @@ public class QuestTracker implements GameEventListener {
     }
   }
 
-  private void evaluate(State state) {
-    if (state.status != Status.ACTIVE) {
+  private void evaluate(QuestState state) {
+    if (state.status != QuestStatus.ACTIVE) {
       return;
     }
 
@@ -267,20 +219,20 @@ public class QuestTracker implements GameEventListener {
     }
   }
 
-  private void markDone(State state, QuestGoal goal) {
+  private void markDone(QuestState state, QuestGoal goal) {
     if (!state.done.add(goal.id())) {
       return;
     }
 
-    publish(state, QuestEvent.Kind.GOAL_DONE, goal.id());
+    publish(state, QuestEventKind.GOAL_DONE, goal.id());
     refreshTalker(state);
 
     if (state.done.size() == state.quest.goals().size()) {
-      state.status = Status.COMPLETED;
+      state.status = QuestStatus.COMPLETED;
       if (state.giver != null) {
         state.giver.complete();
       }
-      publish(state, QuestEvent.Kind.COMPLETED, null);
+      publish(state, QuestEventKind.COMPLETED, null);
       message("Zadanie wykonane! Wróć do: " + state.giverName());
     } else {
       message("Cel wykonany: " + texts.goal(goal));
@@ -288,14 +240,14 @@ public class QuestTracker implements GameEventListener {
     }
   }
 
-  private void refreshTalker(State state) {
+  private void refreshTalker(QuestState state) {
     if (state.talker == null) {
       return;
     }
 
     QuestGoal talk = state.quest.goals().stream().filter(goal -> goal.type() == GoalType.TALK).findFirst().orElse(null);
 
-    if (state.status == Status.OFFERED) {
+    if (state.status == QuestStatus.OFFERED) {
       state.talker.lock("Nie znam cię. Porozmawiaj najpierw z: " + state.giverName() + ".");
     } else if (talk != null && !state.available(talk)) {
       state.talker.lock("Wróć, gdy będziesz miał coś dla mnie.");
@@ -307,7 +259,7 @@ public class QuestTracker implements GameEventListener {
   public List<String> lines() {
     List<String> lines = new ArrayList<>();
 
-    for (State state : states.values()) {
+    for (QuestState state : states.values()) {
       switch (state.status) {
         case ACTIVE -> {
           List<String> goals = new ArrayList<>();
@@ -333,7 +285,7 @@ public class QuestTracker implements GameEventListener {
   public Set<Integer> markedRooms() {
     Set<Integer> rooms = new HashSet<>();
 
-    for (State state : states.values()) {
+    for (QuestState state : states.values()) {
       switch (state.status) {
         case OFFERED, COMPLETED -> rooms.add(state.quest.giverRoom());
         case ACTIVE -> {
@@ -351,11 +303,11 @@ public class QuestTracker implements GameEventListener {
     return rooms;
   }
 
-  private QuestGoal challengeGoal(State state) {
+  private QuestGoal challengeGoal(QuestState state) {
     return state.quest.goals().stream().filter(goal -> goal.type() == GoalType.CHALLENGE).findFirst().orElse(null);
   }
 
-  private int challengeRoom(State state) {
+  private int challengeRoom(QuestState state) {
     QuestGoal goal = challengeGoal(state);
 
     return goal == null ? -1 : goal.rooms().get(0);
@@ -372,7 +324,7 @@ public class QuestTracker implements GameEventListener {
     return node.index() < rooms.size() && rooms.get(node.index()) == node ? node.index() : -1;
   }
 
-  private void publish(State state, QuestEvent.Kind kind, String goalId) {
+  private void publish(QuestState state, QuestEventKind kind, String goalId) {
     Engine.eventBus.publish(QuestEvent.class, e -> {
       e.kind = kind;
       e.questId = state.quest.id();

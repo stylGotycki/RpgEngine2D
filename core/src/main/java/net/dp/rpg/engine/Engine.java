@@ -79,7 +79,7 @@ public class Engine extends ApplicationAdapter implements EngineServices {
 
   @Override
   public void setTextureFilters(Texture.TextureFilter minFilter, Texture.TextureFilter magFilter) {
-    com.badlogic.gdx.utils.Array<Texture> textures = new Array<>();
+    Array<Texture> textures = new Array<>();
 
     assetManager.getAll(Texture.class, textures);
     for (Texture texture : textures) {

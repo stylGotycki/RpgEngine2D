@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import net.dp.rpg.engine.content.ContentSettings;
-import net.dp.rpg.engine.content.ContentSettings.Range;
+import net.dp.rpg.engine.content.EnemyRange;
 import net.dp.rpg.engine.floor.BranchSettings;
 import net.dp.rpg.engine.floor.FloorArchetype;
 import net.dp.rpg.engine.floor.FloorSettings;
@@ -113,14 +113,14 @@ public final class AdaptationPolicy {
     return new Adaptation(profile, floor, content, quests, reasons);
   }
 
-  private static Map<RoomType, Range> everyRoomFights(Map<RoomType, Range> enemies) {
-    Map<RoomType, Range> result = new EnumMap<>(RoomType.class);
+  private static Map<RoomType, EnemyRange> everyRoomFights(Map<RoomType, EnemyRange> enemies) {
+    Map<RoomType, EnemyRange> result = new EnumMap<>(RoomType.class);
     result.putAll(enemies);
 
     for (RoomType type : FIGHTING_ROOMS) {
-      Range range = enemies.getOrDefault(type, new Range(0, 0));
+      EnemyRange range = enemies.getOrDefault(type, new EnemyRange(0, 0));
       int min = Math.max(1, range.min());
-      result.put(type, new Range(min, Math.max(min + 1, range.max())));
+      result.put(type, new EnemyRange(min, Math.max(min + 1, range.max())));
     }
 
     return result;

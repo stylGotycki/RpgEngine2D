@@ -23,7 +23,7 @@ public final class FloorRestore {
   private FloorRestore() {
   }
 
-  public static Result read(FloorDocument original) {
+  public static FloorRestoreResult read(FloorDocument original) {
     if (original.format() > FloorDocument.FORMAT) {
       throw new IllegalArgumentException(
           "Floor format %d is newer than %d".formatted(original.format(), FloorDocument.FORMAT));
@@ -39,21 +39,21 @@ public final class FloorRestore {
     FloorGraph graph = new FloorGraph();
     Map<RoomCell, RoomNode> byAnchor = new LinkedHashMap<>();
 
-    for (FloorDocument.RoomDoc room : startFirst(document.rooms())) {
+    for (RoomDoc room : startFirst(document.rooms())) {
       byAnchor.put(Cells.read(room.at()), place(graph, room, warnings));
     }
 
-    for (FloorDocument.DoorDoc door : document.doors()) {
+    for (DoorDoc door : document.doors()) {
       connect(graph, door);
     }
 
     graph.computeDepths();
 
-    return new Result(graph, quests(document, byAnchor, warnings), warnings);
+    return new FloorRestoreResult(graph, quests(document, byAnchor, warnings), warnings);
   }
 
-  private static List<FloorDocument.RoomDoc> startFirst(List<FloorDocument.RoomDoc> rooms) {
-    List<FloorDocument.RoomDoc> ordered = new ArrayList<>();
+  private static List<RoomDoc> startFirst(List<RoomDoc> rooms) {
+    List<RoomDoc> ordered = new ArrayList<>();
 
     rooms.stream().filter(room -> RoomType.START.name().equals(room.type())).forEach(ordered::add);
     rooms.stream().filter(room -> !RoomType.START.name().equals(room.type())).forEach(ordered::add);
@@ -61,7 +61,7 @@ public final class FloorRestore {
     return ordered;
   }
 
-  private static RoomNode place(FloorGraph graph, FloorDocument.RoomDoc doc, List<String> warnings) {
+  private static RoomNode place(FloorGraph graph, RoomDoc doc, List<String> warnings) {
     List<RoomCell> cells = Cells.read(doc.cells());
 
     if (cells.isEmpty()) {
@@ -94,7 +94,7 @@ public final class FloorRestore {
     return room;
   }
 
-  private static void connect(FloorGraph graph, FloorDocument.DoorDoc doc) {
+  private static void connect(FloorGraph graph, DoorDoc doc) {
     RoomCell cell = Cells.read(doc.at());
     Direction direction = Direction.valueOf(doc.dir());
     RoomNode from = graph.roomAt(cell);
@@ -111,7 +111,7 @@ public final class FloorRestore {
       List<String> warnings) {
     List<QuestBundle> bundles = new ArrayList<>();
 
-    for (FloorDocument.QuestDoc doc : document.quests()) {
+    for (QuestDoc doc : document.quests()) {
       List<RoomNode> rooms = new ArrayList<>();
 
       for (String anchor : doc.rooms()) {
@@ -151,7 +151,7 @@ public final class FloorRestore {
     return new RoomCell(minX, minY);
   }
 
-  private static RoomType typeOf(FloorDocument.RoomDoc doc, List<String> warnings) {
+  private static RoomType typeOf(RoomDoc doc, List<String> warnings) {
     try {
       return RoomType.valueOf(doc.type());
     } catch (IllegalArgumentException exception) {
@@ -161,7 +161,7 @@ public final class FloorRestore {
     }
   }
 
-  private static RoomPhase phaseOf(FloorDocument.RoomDoc doc, List<String> warnings) {
+  private static RoomPhase phaseOf(RoomDoc doc, List<String> warnings) {
     try {
       return RoomPhase.valueOf(doc.phase());
     } catch (IllegalArgumentException exception) {
@@ -175,14 +175,4 @@ public final class FloorRestore {
     return new GridBounds(Integer.MAX_VALUE, Integer.MAX_VALUE);
   }
 
-  public record Result(FloorGraph graph, List<QuestBundle> quests, List<String> warnings) {
-    public Result {
-      quests = List.copyOf(quests);
-      warnings = List.copyOf(warnings);
-    }
-
-    public RoomNode boss() {
-      return graph.rooms().stream().filter(room -> room.type() == RoomType.BOSS).findFirst().orElse(null);
-    }
-  }
 }

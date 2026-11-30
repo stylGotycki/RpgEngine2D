@@ -30,8 +30,6 @@ import net.dp.rpg.engine.components.FollowComponent;
 import net.dp.rpg.engine.components.HealthComponent;
 import net.dp.rpg.engine.components.ScriptComponent;
 import net.dp.rpg.engine.components.SpriteComponent;
-import net.dp.rpg.engine.components.TransformComponent;
-import net.dp.rpg.engine.content.ContentKind;
 import net.dp.rpg.engine.content.ContentSpot;
 import net.dp.rpg.engine.content.ContentTags;
 import net.dp.rpg.engine.dialogue.Dialogue;
@@ -40,8 +38,6 @@ import net.dp.rpg.engine.floor.FloorArchetype;
 import net.dp.rpg.engine.floor.RandomSource;
 import net.dp.rpg.engine.floor.graph.DoorType;
 import net.dp.rpg.engine.puzzle.PuzzleSpec;
-import net.dp.rpg.engine.quest.Quest;
-import net.dp.rpg.engine.quest.QuestGoal;
 import net.dp.rpg.engine.systems.TileConverter;
 import net.dp.rpg.engine.systems.gameEvent.GameEvent;
 import net.dp.rpg.engine.tile.room.RoomEdge;
@@ -71,17 +67,16 @@ import net.dp.rpg.game.level.entities.player.PlayerCreator;
 import net.dp.rpg.game.level.events.EnemyKilledEvent;
 import net.dp.rpg.game.level.events.EnterRoomEvent;
 import net.dp.rpg.game.level.events.GameMessageEvent;
-import net.dp.rpg.game.level.events.HealthChangeEvent;
 import net.dp.rpg.game.level.events.InteractEvent;
 import net.dp.rpg.game.level.events.PlayerDeathEvent;
 import net.dp.rpg.game.level.gui.LevelGui;
 import net.dp.rpg.game.minimap.MinimapWidget;
-import net.dp.rpg.game.quest.QuestRewards;
 import net.dp.rpg.game.quest.QuestTexts;
 import net.dp.rpg.game.quest.QuestTracker;
 import net.dp.rpg.game.scripts.CameraScript;
 import net.dp.rpg.game.scripts.DoorScript;
 import net.dp.rpg.game.scripts.ItemPickupScript;
+import net.dp.rpg.game.scripts.NpcRole;
 import net.dp.rpg.game.scripts.NpcScript;
 import net.dp.rpg.game.scripts.PlayerScript;
 import net.dp.rpg.game.scripts.PuzzleScript;
@@ -258,50 +253,9 @@ public class LevelBuilder {
     ItemPickupCreator itemCreator = new ItemPickupCreator(scene, atlas);
     LootTable loot = GameItems.loot();
     int maxDepth = floor.getRooms().stream().mapToInt(room -> room.node().depth()).max().orElse(1);
-    QuestTracker quests = new QuestTracker(floor.getQuests(), floor.getLayout(),
-        new QuestTexts(enemies, GameItems.registry()), new QuestTracker.Hooks() {
-          @Override
-          public void reward(Quest quest) {
-            Random random = RandomSource.derive(seed, "reward:" + quest.id());
-            String text = switch (QuestRewards.roll(random)) {
-              case POTION -> drop(loot.resolve(ContentTags.POTION, random, quest.depth()));
-              case EQUIPMENT -> drop(questReward(quest, loot, random));
-              case SKILL_POINT -> {
-                if (scriptOf(scene, player) instanceof PlayerScript playerScript) {
-                  playerScript.addSkillPoint();
-                }
-                yield "darmowy punkt umiejętności (X)";
-              }
-              case HEAL -> {
-                HealthComponent health = scene.getComponentStorage(HealthComponent.class).getByEntity(player);
-                health.addHealth(health.maxHealth);
-                Engine.eventBus.publish(HealthChangeEvent.class, e -> e.currentHealth = health.health);
-                yield "pełne leczenie";
-              }
-            };
-            Engine.eventBus.publish(GameMessageEvent.class, e -> e.text = "Nagroda: " + text);
-          }
-
-          private String drop(ItemDef item) {
-            ItemPickupCreator creator = new ItemPickupCreator(scene, atlas);
-            Vector2 at = scene.getComponentStorage(TransformComponent.class).getByEntity(player).position;
-            creator.create(item, at.x, at.y, null);
-            creator.dispose();
-            return item.name();
-          }
-
-          @Override
-          public void respawnChallenge(Quest quest, QuestGoal goal) {
-            TileRoom room = floor.getRooms().get(goal.rooms().get(0));
-            EnemyEntityCreator creator = new EnemyEntityCreator(scene, atlas, player, dialogues);
-            for (ContentSpot spot : room.content().ofKind(ContentKind.ENEMY)) {
-              creator.create(enemies.get(spot.tag()), worldX(room, spot.x()), worldY(room, spot.y()), floor, room);
-            }
-            creator.dispose();
-            String message = "Przeciwnicy wrócili. Spróbuj jeszcze raz!";
-            Engine.eventBus.publish(GameMessageEvent.class, e -> e.text = message);
-          }
-        });
+    QuestTracker quests =
+        new QuestTracker(floor.getQuests(), floor.getLayout(), new QuestTexts(enemies, GameItems.registry()),
+            new LevelQuestHooks(seed, scene, atlas, floor, player, dialogues, enemies, loot, stats));
     for (Class<? extends GameEvent> event : QuestTracker.EVENTS) {
       Engine.eventBus.subscribe(quests, event);
     }
@@ -336,8 +290,8 @@ public class LevelBuilder {
           case NPC -> {
             if (spot.tag().startsWith(ContentTags.TALKER_PREFIX)) {
               String dialogueId = spot.tag().substring(ContentTags.TALKER_PREFIX.length());
-              NpcScript talker = new NpcScript(NpcScript.Role.TALK, TALKERS.getOrDefault(dialogueId, "Nieznajomy"),
-                  dialogueId, spot.questId());
+              NpcScript talker = new NpcScript(NpcRole.TALK, TALKERS.getOrDefault(dialogueId, "Nieznajomy"), dialogueId,
+                  spot.questId());
               npcCreator.create(dialogueId.equals("talk.q.sentinel") ? "npc/villager" : "npc/sage", x, y, talker);
               quests.registerTalker(spot.questId(), talker);
             } else {
@@ -409,21 +363,11 @@ public class LevelBuilder {
     List<Dialogue> stories = library.withPrefix("giver.story.");
     Dialogue story = stories.get(RandomSource.derive(seed, "giver:" + spot.questId()).nextInt(stories.size()));
     String name = story.node(story.start()).speaker();
-    return new NpcScript(NpcScript.Role.QUEST_GIVER, name, story.id(), spot.questId());
+    return new NpcScript(NpcRole.QUEST_GIVER, name, story.id(), spot.questId());
   }
 
   private static final Map<String, String> TALKERS =
       Map.of("talk.q.sentinel", "Strażnik", "talk.q.riddle", "Zagadkowy mędrzec");
-
-  private ItemDef questReward(Quest quest, LootTable loot, Random random) {
-    for (int attempt = 0; attempt < 12; attempt++) {
-      ItemDef item = loot.resolve(quest.rewardTag(), random, quest.depth());
-      if (stats.missingRequirement(item).isEmpty()) {
-        return item;
-      }
-    }
-    return loot.resolve(ContentTags.POTION, random, quest.depth());
-  }
 
   private void puzzleReward(Scene scene, TextureAtlas atlas, PuzzleScript puzzle) {
     if (puzzle.spec().questId() != null) {
@@ -438,16 +382,16 @@ public class LevelBuilder {
     creator.dispose();
   }
 
-  private static Script scriptOf(Scene scene, int entity) {
+  static Script scriptOf(Scene scene, int entity) {
     ScriptComponent component = scene.getComponentStorage(ScriptComponent.class).getByEntity(entity);
     return component == null ? null : component.script;
   }
 
-  private static float worldX(TileRoom room, int tileX) {
+  static float worldX(TileRoom room, int tileX) {
     return room.origin().x() * RoomGeometry.CELL_WIDTH + tileX + 0.5f;
   }
 
-  private static float worldY(TileRoom room, int tileY) {
+  static float worldY(TileRoom room, int tileY) {
     return room.origin().y() * RoomGeometry.CELL_HEIGHT + tileY + 0.5f;
   }
 }

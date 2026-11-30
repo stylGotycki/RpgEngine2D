@@ -13,15 +13,6 @@ import net.dp.rpg.engine.floor.graph.RoomNode;
 import net.dp.rpg.engine.puzzle.PuzzleKind;
 
 public final class QuestContent {
-  public record ItemRequest(String questId, String itemId) {
-  }
-
-  public record TalkerRequest(String questId, String dialogueId) {
-  }
-
-  public record PuzzleRequest(String questId, PuzzleKind kind) {
-  }
-
   private QuestContent() {
   }
 

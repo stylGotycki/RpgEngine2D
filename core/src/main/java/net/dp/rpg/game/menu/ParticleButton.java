@@ -1,14 +1,11 @@
 package net.dp.rpg.game.menu;
 
 import com.badlogic.gdx.graphics.g2d.ParticleEffect;
-import com.badlogic.gdx.scenes.scene2d.Actor;
-import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.ParticleEffectActor;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Stack;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
-import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import lombok.Getter;
 
 public class ParticleButton extends Stack {
@@ -27,25 +24,7 @@ public class ParticleButton extends Stack {
 
     button = new TextButton(name, skin);
 
-    ParticleButton particleButton = this;
-
-    button.addListener(new ClickListener() {
-      @Override
-      public void enter(InputEvent event, float x, float y, int pointer, Actor fromActor) {
-        if (stateListener != null) {
-          stateListener.enter(id);
-        }
-        particleButton.enter();
-      }
-
-      @Override
-      public void exit(InputEvent event, float x, float y, int pointer, Actor toActor) {
-        if (stateListener != null) {
-          stateListener.exit(id);
-        }
-        particleButton.exit();
-      }
-    });
+    button.addListener(new ParticleButtonHover(this));
 
     this.add(button);
     this.add(particleActor);
@@ -65,6 +44,20 @@ public class ParticleButton extends Stack {
   public void setListener(ButtonStateListener listener, int buttonId) {
     stateListener = listener;
     id = buttonId;
+  }
+
+  void hoverEntered() {
+    if (stateListener != null) {
+      stateListener.enter(id);
+    }
+    enter();
+  }
+
+  void hoverExited() {
+    if (stateListener != null) {
+      stateListener.exit(id);
+    }
+    exit();
   }
 
   public void enter() {

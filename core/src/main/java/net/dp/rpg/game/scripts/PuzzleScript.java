@@ -14,6 +14,7 @@ import net.dp.rpg.engine.Engine;
 import net.dp.rpg.engine.EntityScript;
 import net.dp.rpg.engine.components.TransformComponent;
 import net.dp.rpg.engine.puzzle.CircuitBoard;
+import net.dp.rpg.engine.puzzle.CircuitPiece;
 import net.dp.rpg.engine.puzzle.PuzzleSpec;
 import net.dp.rpg.engine.puzzle.SequenceGame;
 import net.dp.rpg.engine.puzzle.ToggleBoard;
@@ -131,8 +132,7 @@ public class PuzzleScript extends EntityScript implements GameEventListener {
 
     for (int y = 0; y < circuit.height(); y++) {
       for (int x = 0; x < circuit.width(); x++) {
-        String region =
-            circuit.piece(x, y) == CircuitBoard.Piece.STRAIGHT ? "puzzle/pipe_straight" : "puzzle/pipe_corner";
+        String region = circuit.piece(x, y) == CircuitPiece.STRAIGHT ? "puzzle/pipe_straight" : "puzzle/pipe_corner";
         cells[y * circuit.width() + x] = sprite(region, spec.circuitCell(x, y));
       }
     }

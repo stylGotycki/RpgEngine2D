@@ -29,21 +29,21 @@ public final class PrefabPlacer {
     this.classes = classes;
   }
 
-  public Placement place(RoomCanvas canvas, Prefab prefab, Random random) {
-    List<Candidate> candidates = candidatesFor(canvas, prefab);
+  public PrefabPlacement place(RoomCanvas canvas, Prefab prefab, Random random) {
+    List<PlacementCandidate> candidates = candidatesFor(canvas, prefab);
 
     Collections.shuffle(candidates, random);
 
-    for (Candidate candidate : candidates) {
+    for (PlacementCandidate candidate : candidates) {
       if (tryCommit(canvas, candidate)) {
-        return new Placement(prefab, candidate.orientation(), candidate.originX(), candidate.originY());
+        return new PrefabPlacement(prefab, candidate.orientation(), candidate.originX(), candidate.originY());
       }
     }
 
     return null;
   }
 
-  private List<Candidate> candidatesFor(RoomCanvas canvas, Prefab prefab) {
+  private List<PlacementCandidate> candidatesFor(RoomCanvas canvas, Prefab prefab) {
     return switch (prefab.anchor()) {
       case WALL -> wallCandidates(canvas, prefab);
       case CELL_CENTER -> cellCenterCandidates(canvas, prefab);
@@ -51,8 +51,8 @@ public final class PrefabPlacer {
     };
   }
 
-  private List<Candidate> wallCandidates(RoomCanvas canvas, Prefab prefab) {
-    List<Candidate> candidates = new ArrayList<>();
+  private List<PlacementCandidate> wallCandidates(RoomCanvas canvas, Prefab prefab) {
+    List<PlacementCandidate> candidates = new ArrayList<>();
     Direction drawnFacing = prefab.drawnFacing();
 
     for (Direction facing : Direction.values()) {
@@ -65,7 +65,7 @@ public final class PrefabPlacer {
   }
 
   private void addWallRunCandidates(RoomCanvas canvas, PrefabOrientation orientation, Direction facing,
-      List<Candidate> candidates) {
+      List<PlacementCandidate> candidates) {
     int width = canvas.width();
     int height = canvas.height();
 
@@ -75,7 +75,7 @@ public final class PrefabPlacer {
           continue;
         }
 
-        candidates.add(new Candidate(orientation, x, y));
+        candidates.add(new PlacementCandidate(orientation, x, y));
       }
     }
   }
@@ -110,8 +110,8 @@ public final class PrefabPlacer {
     return true;
   }
 
-  private List<Candidate> cellCenterCandidates(RoomCanvas canvas, Prefab prefab) {
-    List<Candidate> candidates = new ArrayList<>();
+  private List<PlacementCandidate> cellCenterCandidates(RoomCanvas canvas, Prefab prefab) {
+    List<PlacementCandidate> candidates = new ArrayList<>();
 
     for (PrefabOrientation orientation : PrefabOrientation.allFacing(prefab, Direction.NORTH, Direction.NORTH)) {
       for (var cell : canvas.blueprint().shape().cells()) {
@@ -119,7 +119,7 @@ public final class PrefabPlacer {
         int y = cell.centerTileY() - orientation.height() / 2;
 
         if (fitsInInterior(canvas, orientation, x, y)) {
-          candidates.add(new Candidate(orientation, x, y));
+          candidates.add(new PlacementCandidate(orientation, x, y));
         }
       }
     }
@@ -127,14 +127,14 @@ public final class PrefabPlacer {
     return candidates;
   }
 
-  private List<Candidate> anyCandidates(RoomCanvas canvas, Prefab prefab) {
-    List<Candidate> candidates = new ArrayList<>();
+  private List<PlacementCandidate> anyCandidates(RoomCanvas canvas, Prefab prefab) {
+    List<PlacementCandidate> candidates = new ArrayList<>();
 
     for (PrefabOrientation orientation : PrefabOrientation.allFacing(prefab, Direction.NORTH, Direction.NORTH)) {
       for (int y = 0; y < canvas.height(); y++) {
         for (int x = 0; x < canvas.width(); x++) {
           if (fitsInInterior(canvas, orientation, x, y)) {
-            candidates.add(new Candidate(orientation, x, y));
+            candidates.add(new PlacementCandidate(orientation, x, y));
           }
         }
       }
@@ -172,7 +172,7 @@ public final class PrefabPlacer {
     return false;
   }
 
-  private boolean tryCommit(RoomCanvas canvas, Candidate candidate) {
+  private boolean tryCommit(RoomCanvas canvas, PlacementCandidate candidate) {
     WfcGrid trial = canvas.ground().copy();
 
     stamp(trial, candidate);
@@ -187,7 +187,7 @@ public final class PrefabPlacer {
     return true;
   }
 
-  private void stamp(WfcGrid grid, Candidate candidate) {
+  private void stamp(WfcGrid grid, PlacementCandidate candidate) {
     PrefabOrientation orientation = candidate.orientation();
     TileGrid ground = orientation.ground();
 
@@ -202,7 +202,7 @@ public final class PrefabPlacer {
     }
   }
 
-  private void placeObjects(RoomCanvas canvas, Candidate candidate) {
+  private void placeObjects(RoomCanvas canvas, PlacementCandidate candidate) {
     PrefabOrientation orientation = candidate.orientation();
 
     for (int dy = 0; dy < orientation.height(); dy++) {
@@ -223,7 +223,7 @@ public final class PrefabPlacer {
     canvas.addObject(regionOf(candidate));
   }
 
-  private static TileMapObject regionOf(Candidate candidate) {
+  private static TileMapObject regionOf(PlacementCandidate candidate) {
     Prefab prefab = candidate.orientation().prefab();
     Map<String, Object> properties = new LinkedHashMap<>();
 
@@ -241,15 +241,4 @@ public final class PrefabPlacer {
         candidate.orientation().width(), candidate.orientation().height(), properties);
   }
 
-  private record Candidate(PrefabOrientation orientation, int originX, int originY) {
-  }
-
-  public record Placement(Prefab prefab, PrefabOrientation orientation, int originX, int originY) {
-    public List<TileMapObject> accessPoints() {
-      return orientation.objects().stream().filter(object -> object.isType(CorpusScanner.ACCESS_TYPE))
-          .map(object -> new TileMapObject(object.id(), object.name(), object.type(), object.x() + originX,
-              object.y() + originY, object.width(), object.height(), object.properties()))
-          .toList();
-    }
-  }
 }

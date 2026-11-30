@@ -5,23 +5,9 @@ import java.util.List;
 import java.util.Map;
 import net.dp.rpg.engine.floor.type.RoomType;
 
-public record ContentSettings(double difficulty, Map<RoomType, Range> enemies, double depthBonus,
+public record ContentSettings(double difficulty, Map<RoomType, EnemyRange> enemies, double depthBonus,
     List<EnemyWeight> enemyTypes, int enemyDoorClearance, int npcDoorClearance, int spacing, double potionChance,
     int shopOffers, double healingShare) {
-  public record Range(int min, int max) {
-    public Range {
-      if (min < 0 || max < min) {
-        throw new IllegalArgumentException("Bad range " + min + ".." + max);
-      }
-    }
-  }
-
-  public record EnemyWeight(String tag, double shallow, double deep) {
-    public double at(double depthFraction) {
-      return shallow + (deep - shallow) * depthFraction;
-    }
-  }
-
   public static final ContentSettings DEFAULTS = defaults();
 
   public ContentSettings {
@@ -37,8 +23,8 @@ public record ContentSettings(double difficulty, Map<RoomType, Range> enemies, d
     enemyTypes = List.copyOf(enemyTypes);
   }
 
-  public Range enemiesOf(RoomType type) {
-    return enemies.getOrDefault(type, new Range(0, 0));
+  public EnemyRange enemiesOf(RoomType type) {
+    return enemies.getOrDefault(type, new EnemyRange(0, 0));
   }
 
   public ContentSettings withPotionChance(double value) {
@@ -56,20 +42,20 @@ public record ContentSettings(double difficulty, Map<RoomType, Range> enemies, d
         spacing, potionChance, shopOffers, value);
   }
 
-  public ContentSettings withEnemies(Map<RoomType, Range> value) {
+  public ContentSettings withEnemies(Map<RoomType, EnemyRange> value) {
     return new ContentSettings(difficulty, value, depthBonus, enemyTypes, enemyDoorClearance, npcDoorClearance, spacing,
         potionChance, shopOffers, healingShare);
   }
 
   private static ContentSettings defaults() {
-    Map<RoomType, Range> enemies = new EnumMap<>(RoomType.class);
+    Map<RoomType, EnemyRange> enemies = new EnumMap<>(RoomType.class);
 
-    enemies.put(RoomType.NORMAL, new Range(2, 3));
-    enemies.put(RoomType.POWER_FIELD, new Range(1, 2));
-    enemies.put(RoomType.VAULT, new Range(0, 1));
-    enemies.put(RoomType.COLLECTIBLE, new Range(0, 1));
-    enemies.put(RoomType.MINIBOSS, new Range(2, 3));
-    enemies.put(RoomType.BOSS, new Range(3, 4));
+    enemies.put(RoomType.NORMAL, new EnemyRange(2, 3));
+    enemies.put(RoomType.POWER_FIELD, new EnemyRange(1, 2));
+    enemies.put(RoomType.VAULT, new EnemyRange(0, 1));
+    enemies.put(RoomType.COLLECTIBLE, new EnemyRange(0, 1));
+    enemies.put(RoomType.MINIBOSS, new EnemyRange(2, 3));
+    enemies.put(RoomType.BOSS, new EnemyRange(3, 4));
 
     return new ContentSettings(1.0, enemies, 2.0,
         List.of(new EnemyWeight(ContentTags.SPIDER, 0.85, 0.35), new EnemyWeight(ContentTags.SKELETON, 0.15, 0.65)), 3,

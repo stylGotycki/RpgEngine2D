@@ -74,7 +74,7 @@ public final class TmxMapParser {
   }
 
   private GidResolver buildResolver(Element root, String sourcePath) {
-    GidResolver.Builder builder = GidResolver.builder(typeRegistry);
+    GidResolverBuilder builder = GidResolver.builder(typeRegistry);
 
     for (Element reference : root.getChildrenByName("tileset")) {
       int firstGid = reference.getIntAttribute("firstgid");

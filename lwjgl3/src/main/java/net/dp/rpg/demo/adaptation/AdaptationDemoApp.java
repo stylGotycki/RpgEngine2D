@@ -9,15 +9,11 @@ import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import com.badlogic.gdx.scenes.scene2d.Actor;
-import com.badlogic.gdx.scenes.scene2d.InputEvent;
-import com.badlogic.gdx.scenes.scene2d.InputListener;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Slider;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
-import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
 import com.badlogic.gdx.utils.ScreenUtils;
@@ -38,7 +34,7 @@ import net.dp.rpg.engine.floor.FloorArchetype;
 import net.dp.rpg.engine.floor.FloorArchetypes;
 import net.dp.rpg.engine.floor.FloorGenerator;
 import net.dp.rpg.engine.floor.FloorLayout;
-import net.dp.rpg.engine.quest.GoalType;
+import net.dp.rpg.engine.gui.ChangeAction;
 import net.dp.rpg.engine.tile.TileMapData;
 import net.dp.rpg.engine.tile.TileSystem;
 import net.dp.rpg.engine.tile.render.TileMapRenderer;
@@ -148,25 +144,12 @@ public final class AdaptationDemoApp extends ApplicationAdapter {
       Slider slider = new Slider((float) PlayerProfile.MIN, (float) PlayerProfile.MAX, 0.05f, false, sliderStyle);
       Label value = new Label("", labelStyle);
       slider.setValue((float) PlayerProfile.NEUTRAL_VALUE);
-      slider.addListener(new ChangeListener() {
-        @Override
-        public void changed(ChangeEvent event, Actor actor) {
-          if (!applyingPreset) {
-            refresh(!slider.isDragging());
-          }
+      slider.addListener(new ChangeAction(actor -> {
+        if (!applyingPreset) {
+          refresh(!slider.isDragging());
         }
-      });
-      slider.addListener(new InputListener() {
-        @Override
-        public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
-          return true;
-        }
-
-        @Override
-        public void touchUp(InputEvent event, float x, float y, int pointer, int button) {
-          refresh(true);
-        }
-      });
+      }));
+      slider.addListener(new TouchReleaseAction(() -> refresh(true)));
       sliders.put(style, slider);
       values.put(style, value);
       panel.add(new Label(style.label(), labelStyle)).width(120);
@@ -179,12 +162,7 @@ public final class AdaptationDemoApp extends ApplicationAdapter {
     for (ProfilePreset preset : ProfilePreset.values()) {
       TextButton button = new TextButton(preset.label(), buttonStyle);
       button.pad(4, 8, 4, 8);
-      button.addListener(new ChangeListener() {
-        @Override
-        public void changed(ChangeEvent event, Actor actor) {
-          applyPreset(preset);
-        }
-      });
+      button.addListener(new ChangeAction(actor -> applyPreset(preset)));
       presets.add(button).pad(3).fillX();
       if (++column % 3 == 0) {
         presets.row();
@@ -215,8 +193,8 @@ public final class AdaptationDemoApp extends ApplicationAdapter {
 
     status = new Label("", labelStyle);
     stats.add(status).colspan(4).padTop(10).row();
-    String keysHint = "[#AAAAAA]R / Shift+R - seed, TAB - piętro neutralne, ESC - wyjście[]";
-    panel.add(new Label(keysHint, labelStyle)).colspan(3).padTop(6);
+    panel.add(new Label("[#AAAAAA]R / Shift+R - seed, TAB - piętro neutralne, ESC - wyjście[]", labelStyle)).colspan(3)
+        .padTop(6);
 
     Table root = new Table();
     root.setFillParent(true);
@@ -352,60 +330,5 @@ public final class AdaptationDemoApp extends ApplicationAdapter {
     white.dispose();
     renderer.dispose();
     previewTiles.dispose();
-  }
-
-  private enum StatRow {
-    ROOMS("Pokoje"),
-    CRITICAL("Na ścieżce krytycznej"),
-    DEAD_ENDS("Ślepe końce"),
-    LOOPS("Pętle"),
-    ENEMIES("Wrogowie"),
-    PER_ROOM("Wrogów na pokój"),
-    FIGHTING("Pokoje z wrogami"),
-    MINIBOSSES("Minibossy"),
-    SHOPS("Sklepy"),
-    PUZZLES("Zagadki"),
-    POTIONS("Mikstury"),
-    HEALING("w tym leczenia"),
-    QUESTS("Questy"),
-    FIGHT_QUESTS("  walki"),
-    EXPLORE_QUESTS("  eksploracji"),
-    THINK_QUESTS("  zagadek/rozmów");
-
-    private final String label;
-
-    StatRow(String label) {
-      this.label = label;
-    }
-
-    String label() {
-      return label;
-    }
-
-    String format(double value) {
-      return this == CRITICAL || this == FIGHTING ? String.format(Locale.ROOT, "%.0f%%", value * 100)
-          : String.format(Locale.ROOT, "%.2f", value);
-    }
-
-    double of(FloorStatistics s) {
-      return switch (this) {
-        case ROOMS -> s.rooms();
-        case CRITICAL -> s.criticalShare();
-        case DEAD_ENDS -> s.deadEnds();
-        case LOOPS -> s.loops();
-        case ENEMIES -> s.enemies();
-        case PER_ROOM -> s.enemiesPerRoom();
-        case FIGHTING -> s.fightingShare();
-        case MINIBOSSES -> s.minibosses();
-        case SHOPS -> s.shops();
-        case PUZZLES -> s.puzzles();
-        case POTIONS -> s.potions();
-        case HEALING -> s.healing();
-        case QUESTS -> s.allQuests();
-        case FIGHT_QUESTS -> s.quests(GoalType.KILL, GoalType.CHALLENGE);
-        case EXPLORE_QUESTS -> s.quests(GoalType.REACH);
-        case THINK_QUESTS -> s.quests(GoalType.PUZZLE, GoalType.TALK);
-      };
-    }
   }
 }

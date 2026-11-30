@@ -7,13 +7,13 @@ import java.util.List;
 import java.util.Map;
 import net.dp.rpg.engine.floor.graph.FloorGraph;
 import net.dp.rpg.engine.floor.graph.RoomNode;
-import net.dp.rpg.engine.floor.phase.WalkerLayout;
+import net.dp.rpg.engine.floor.phase.WalkStopReason;
 import net.dp.rpg.engine.floor.type.RoomType;
 import net.dp.rpg.engine.tile.room.RoomCell;
 
 public record FloorLayout(String archetypeId, long seed, FloorGraph graph, RoomNode boss, List<RoomNode> criticalPath,
     int trunkRooms, int appendixRooms, int holeRooms, int extraDoors, int relocated, List<RoomType> unspentAbilities,
-    List<RoomCell> walkerPath, List<QuestBundle> quests, WalkerLayout.StopReason walkStop, FloorDescriptor descriptor) {
+    List<RoomCell> walkerPath, List<QuestBundle> quests, WalkStopReason walkStop, FloorDescriptor descriptor) {
   public FloorLayout {
     criticalPath = List.copyOf(criticalPath);
     unspentAbilities = List.copyOf(unspentAbilities);

@@ -8,7 +8,6 @@ import net.dp.rpg.engine.floor.type.RoomType;
 import net.dp.rpg.engine.systems.gameEvent.GameEvent;
 import net.dp.rpg.engine.systems.gameEvent.GameEventListener;
 import net.dp.rpg.game.TileFloor;
-import net.dp.rpg.game.TileRoom;
 import net.dp.rpg.game.level.events.EnemyKilledEvent;
 import net.dp.rpg.game.level.events.EnterRoomEvent;
 import net.dp.rpg.game.level.events.GameMessageEvent;
@@ -19,19 +18,15 @@ public class DoorManager implements GameEventListener {
 
   private final IntMap<Array<DoorScript>> roomDoors = new IntMap<>();
   private final TileFloor floor;
-  private final BossDefeated bossDefeated;
+  private final BossDefeatedListener bossDefeated;
   private boolean bossDead;
-
-  public interface BossDefeated {
-    void onBossDefeated(TileRoom room);
-  }
 
   public DoorManager(TileFloor floor) {
     this(floor, room -> {
     });
   }
 
-  public DoorManager(TileFloor floor, BossDefeated bossDefeated) {
+  public DoorManager(TileFloor floor, BossDefeatedListener bossDefeated) {
     this.floor = floor;
     this.bossDefeated = bossDefeated;
   }

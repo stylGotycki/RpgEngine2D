@@ -22,6 +22,7 @@ import net.dp.rpg.engine.floor.io.FloorDocument;
 import net.dp.rpg.engine.floor.io.FloorDocuments;
 import net.dp.rpg.engine.floor.io.FloorJson;
 import net.dp.rpg.engine.floor.io.FloorRestore;
+import net.dp.rpg.engine.floor.io.FloorRestoreResult;
 import net.dp.rpg.engine.tile.TileMapData;
 import net.dp.rpg.engine.tile.TileSystem;
 import net.dp.rpg.engine.tile.debug.GdxTileLogger;
@@ -236,7 +237,7 @@ public final class FloorDemoApp extends ApplicationAdapter {
     }
 
     try {
-      FloorRestore.Result restored = FloorRestore.read(FloorJson.read(file.readString()));
+      FloorRestoreResult restored = FloorRestore.read(FloorJson.read(file.readString()));
 
       logger.log("Loaded %s: rooms %d of %d, doors %d of %d, quests %d of %d".formatted(fileName(),
           restored.graph().size(), layout.rooms(), restored.graph().links().size(), layout.graph().links().size(),

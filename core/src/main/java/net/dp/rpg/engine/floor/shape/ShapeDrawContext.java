@@ -30,11 +30,11 @@ public final class ShapeDrawContext {
   }
 
   public ShapeVariant draw(ShapePool pool, int roomsLeft, int cellsLeft, double budgetFactor, Random random) {
-    List<ShapePool.ShapeEntry> candidates = new ArrayList<>();
+    List<ShapeEntry> candidates = new ArrayList<>();
     List<Double> weights = new ArrayList<>();
     double total = 0.0;
 
-    for (ShapePool.ShapeEntry entry : pool.entries()) {
+    for (ShapeEntry entry : pool.entries()) {
       int size = entry.shape().size();
 
       if (size > cellsLeft - (roomsLeft - 1) || isLocked(entry.shape())) {
@@ -72,7 +72,7 @@ public final class ShapeDrawContext {
     return Math.clamp(remainingSlack / (initialSlack * THROTTLE_START), 0.0, 1.0);
   }
 
-  private ShapeVariant variantOf(ShapePool.ShapeEntry entry, Random random) {
+  private ShapeVariant variantOf(ShapeEntry entry, Random random) {
     List<ShapeVariant> variants = entry.shape().variants();
 
     return variants.get(random.nextInt(variants.size()));
@@ -82,8 +82,7 @@ public final class ShapeDrawContext {
     return exclusiveGroups && shape.grouped() && lockedGroups.contains(shape.group());
   }
 
-  private ShapePool.ShapeEntry pick(List<ShapePool.ShapeEntry> candidates, List<Double> weights, double total,
-      Random random) {
+  private ShapeEntry pick(List<ShapeEntry> candidates, List<Double> weights, double total, Random random) {
     double roll = random.nextDouble() * total;
 
     for (int index = 0; index < candidates.size(); index++) {

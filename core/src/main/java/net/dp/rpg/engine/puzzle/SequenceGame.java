@@ -5,13 +5,6 @@ import java.util.List;
 import java.util.Random;
 
 public final class SequenceGame {
-  public enum Result {
-    IGNORED,
-    CORRECT,
-    WRONG,
-    SOLVED
-  }
-
   private final int plates;
 
   private final int length;
@@ -48,22 +41,22 @@ public final class SequenceGame {
     return !sequence.isEmpty() && !solved;
   }
 
-  public Result step(int plate) {
+  public SequenceResult step(int plate) {
     if (!isRunning()) {
-      return Result.IGNORED;
+      return SequenceResult.IGNORED;
     }
     if (sequence.get(position) != plate) {
       sequence.clear();
-      return Result.WRONG;
+      return SequenceResult.WRONG;
     }
 
     position++;
     if (position == sequence.size()) {
       solved = true;
-      return Result.SOLVED;
+      return SequenceResult.SOLVED;
     }
 
-    return Result.CORRECT;
+    return SequenceResult.CORRECT;
   }
 
   public boolean isSolved() {

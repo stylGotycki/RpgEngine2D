@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.Random;
 
 public final class Loadout {
-  private final Map<AbilityPhase, List<Charge>> charges = new EnumMap<>(AbilityPhase.class);
+  private final Map<AbilityPhase, List<LoadoutCharge>> charges = new EnumMap<>(AbilityPhase.class);
 
   private final List<RoomTypeDefinition> fillers;
 
@@ -25,27 +25,26 @@ public final class Loadout {
 
     for (RoomTypeDefinition definition : types.all()) {
       int count = switch (definition.policy()) {
-        case TypePolicy.Exactly exactly -> exactly.count();
-        case TypePolicy.AtMost atMost -> atMost.count();
-        case TypePolicy.PerFloorChance chance -> random.nextDouble() < chance.chance() ? 1 : 0;
-        case TypePolicy.Expected expected -> expected.roll(random);
-        case TypePolicy.FillerWeight ignored -> 0;
-        case TypePolicy.Disabled ignored -> 0;
+        case Exactly exactly -> exactly.count();
+        case AtMost atMost -> atMost.count();
+        case PerFloorChance chance -> random.nextDouble() < chance.chance() ? 1 : 0;
+        case Expected expected -> expected.roll(random);
+        case FillerWeight ignored -> 0;
+        case Disabled ignored -> 0;
       };
 
       if (count > 0) {
-        boolean mandatory = definition.policy() instanceof TypePolicy.Exactly
-            || definition.policy() instanceof TypePolicy.PerFloorChance
-            || definition.policy() instanceof TypePolicy.Expected;
+        boolean mandatory = definition.policy() instanceof Exactly || definition.policy() instanceof PerFloorChance
+            || definition.policy() instanceof Expected;
 
-        loadout.charges.get(definition.phase()).add(new Charge(definition, count, mandatory));
+        loadout.charges.get(definition.phase()).add(new LoadoutCharge(definition, count, mandatory));
       }
     }
 
     return loadout;
   }
 
-  public List<Charge> charges(AbilityPhase phase) {
+  public List<LoadoutCharge> charges(AbilityPhase phase) {
     return List.copyOf(charges.get(phase));
   }
 
@@ -58,13 +57,13 @@ public final class Loadout {
   }
 
   public RoomType next(AbilityPhase phase, int opportunitiesLeft, RoomType fallback, Random random) {
-    List<Charge> pending = new ArrayList<>();
+    List<LoadoutCharge> pending = new ArrayList<>();
 
     charges.get(phase).stream().filter(charge -> charge.remaining() > 0 && !structural(charge.definition().slot()))
         .forEach(pending::add);
-    pending.sort(Comparator.comparingInt(Charge::remaining).reversed());
+    pending.sort(Comparator.comparingInt(LoadoutCharge::remaining).reversed());
 
-    for (Charge charge : pending) {
+    for (LoadoutCharge charge : pending) {
       double opportunities = Math.max(charge.remaining(), opportunitiesLeft);
 
       if (random.nextDouble() < charge.remaining() / opportunities) {
@@ -80,7 +79,7 @@ public final class Loadout {
   }
 
   public void spend(AbilityPhase phase, RoomType type) {
-    for (Charge charge : charges.get(phase)) {
+    for (LoadoutCharge charge : charges.get(phase)) {
       if (charge.type() == type && charge.remaining() > 0) {
         charge.remaining--;
 
@@ -113,33 +112,4 @@ public final class Loadout {
     return unspent;
   }
 
-  public static final class Charge {
-    private final RoomTypeDefinition definition;
-
-    private final boolean mandatory;
-
-    private int remaining;
-
-    private Charge(RoomTypeDefinition definition, int remaining, boolean mandatory) {
-      this.definition = definition;
-      this.remaining = remaining;
-      this.mandatory = mandatory;
-    }
-
-    public RoomTypeDefinition definition() {
-      return definition;
-    }
-
-    public RoomType type() {
-      return definition.type();
-    }
-
-    public int remaining() {
-      return remaining;
-    }
-
-    public boolean mandatory() {
-      return mandatory;
-    }
-  }
 }

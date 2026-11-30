@@ -1,15 +1,14 @@
 package net.dp.rpg.game.level.gui;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import java.util.EnumMap;
 import java.util.Map;
+import net.dp.rpg.game.item.ActiveEffect;
 import net.dp.rpg.game.item.PlayerStats;
 import net.dp.rpg.game.item.PotionEffect;
 import net.dp.rpg.game.item.Stat;
@@ -29,7 +28,7 @@ public class StatBarsWidget extends Table {
 
   private final PlayerStats stats;
 
-  private final Map<Stat, Bar> bars = new EnumMap<>(Stat.class);
+  private final Map<Stat, StatBar> bars = new EnumMap<>(Stat.class);
 
   private final Map<Stat, Label> values = new EnumMap<>(Stat.class);
 
@@ -42,7 +41,7 @@ public class StatBarsWidget extends Table {
     TextureRegion pixel = atlas.findRegion(MinimapIcons.PIXEL);
 
     for (Stat stat : Stat.values()) {
-      Bar bar = new Bar(pixel, COLOURS.get(stat));
+      StatBar bar = new StatBar(pixel, COLOURS.get(stat));
       Label value = new Label("", skin, GameFonts.LABEL);
 
       bars.put(stat, bar);
@@ -73,7 +72,7 @@ public class StatBarsWidget extends Table {
     attack.setText("ATK %d   Tempo %.2f".formatted(stats.damage(), stats.attackSpeed()));
 
     StringBuilder text = new StringBuilder();
-    for (PlayerStats.ActiveEffect active : stats.effects()) {
+    for (ActiveEffect active : stats.effects()) {
       text.append(name(active.effect())).append(' ').append((int) Math.ceil(active.remaining())).append("s  ");
     }
     effects.setText(text.toString().trim());
@@ -89,29 +88,4 @@ public class StatBarsWidget extends Table {
     };
   }
 
-  private static final class Bar extends Actor {
-    private static final Color BACKGROUND = new Color(0f, 0f, 0f, 0.6f);
-
-    private final TextureRegion pixel;
-
-    private final Color colour;
-
-    private float fraction;
-
-    Bar(TextureRegion pixel, Color colour) {
-      this.pixel = pixel;
-      this.colour = colour;
-    }
-
-    @Override
-    public void draw(Batch batch, float parentAlpha) {
-      Color previous = batch.getColor().cpy();
-
-      batch.setColor(BACKGROUND.r, BACKGROUND.g, BACKGROUND.b, BACKGROUND.a * parentAlpha);
-      batch.draw(pixel, getX(), getY(), getWidth(), getHeight());
-      batch.setColor(colour.r, colour.g, colour.b, colour.a * parentAlpha);
-      batch.draw(pixel, getX() + 1, getY() + 1, (getWidth() - 2) * fraction, getHeight() - 2);
-      batch.setColor(previous);
-    }
-  }
 }

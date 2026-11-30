@@ -9,6 +9,7 @@ import net.dp.rpg.engine.tile.TileType;
 import net.dp.rpg.engine.tile.exception.InvalidTiledFormatException;
 import net.dp.rpg.engine.tile.tileset.LoadedTileset;
 import net.dp.rpg.engine.tile.tileset.TilesetBinding;
+import net.dp.rpg.engine.tile.tileset.TilesetBindingBuilder;
 import net.dp.rpg.engine.tile.tileset.TilesetDefinition;
 
 public final class TsxTilesetParser {
@@ -39,7 +40,7 @@ public final class TsxTilesetParser {
 
     String imagePath = TiledPaths.resolveSibling(sourcePath, requireAttribute(image, "source", sourcePath));
 
-    TilesetBinding.Builder binding = TilesetBinding.builder();
+    TilesetBindingBuilder binding = TilesetBinding.builder();
     List<TileType> types = new ArrayList<>();
 
     for (Element tile : root.getChildrenByName("tile")) {
@@ -56,7 +57,7 @@ public final class TsxTilesetParser {
     return new LoadedTileset(definition, types);
   }
 
-  private void readTile(Element tile, String sourcePath, TilesetBinding.Builder binding, List<TileType> types) {
+  private void readTile(Element tile, String sourcePath, TilesetBindingBuilder binding, List<TileType> types) {
     int localId = tile.getIntAttribute("id");
     TiledProperties properties = TiledProperties.read(tile);
 

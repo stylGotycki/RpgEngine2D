@@ -9,6 +9,7 @@ import java.util.Map;
 import net.dp.rpg.engine.floor.graph.DoorType;
 import net.dp.rpg.engine.interior.InteriorContext;
 import net.dp.rpg.engine.interior.InteriorGenerator;
+import net.dp.rpg.engine.interior.InteriorSettings;
 import net.dp.rpg.engine.interior.prefab.DefaultInteriorTypes;
 import net.dp.rpg.engine.tile.TileSystem;
 
@@ -31,8 +32,7 @@ public final class PlaceholderInterior {
   }
 
   public static InteriorGenerator generator(InteriorContext context, TileSystem tiles) {
-    return new InteriorGenerator(context, tiles.types(), DefaultInteriorTypes.catalog(),
-        InteriorGenerator.Settings.DEFAULTS);
+    return new InteriorGenerator(context, tiles.types(), DefaultInteriorTypes.catalog(), InteriorSettings.DEFAULTS);
   }
 
   private static List<String> assetPaths() {

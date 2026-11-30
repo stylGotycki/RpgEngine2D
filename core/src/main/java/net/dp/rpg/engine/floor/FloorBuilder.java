@@ -5,10 +5,13 @@ import net.dp.rpg.engine.floor.graph.DoorType;
 import net.dp.rpg.engine.floor.graph.FloorGraph;
 import net.dp.rpg.engine.floor.graph.RoomNode;
 import net.dp.rpg.engine.floor.phase.AppendixPhase;
+import net.dp.rpg.engine.floor.phase.AppendixResult;
 import net.dp.rpg.engine.floor.phase.HolePhase;
 import net.dp.rpg.engine.floor.phase.LoopPhase;
 import net.dp.rpg.engine.floor.phase.QuestPhase;
 import net.dp.rpg.engine.floor.phase.RetrospectivePass;
+import net.dp.rpg.engine.floor.phase.RetrospectiveResult;
+import net.dp.rpg.engine.floor.phase.WalkResult;
 import net.dp.rpg.engine.floor.phase.WalkerLayout;
 import net.dp.rpg.engine.floor.phase.WalkerSettings;
 import net.dp.rpg.engine.floor.shape.ShapeDrawContext;
@@ -33,14 +36,14 @@ public final class FloorBuilder {
   }
 
   public FloorLayout build(FloorContext context) {
-    WalkerLayout.WalkResult walk = walker.grow(context);
+    WalkResult walk = walker.grow(context);
     FloorGraph graph = walk.graph();
 
     ShapeDrawContext shapes = new ShapeDrawContext(context.plan().exclusiveGroups());
 
     graph.rooms().forEach(room -> shapes.confirm(room.variant()));
 
-    AppendixPhase.Result attached = appendices.attach(graph, context, shapes);
+    AppendixResult attached = appendices.attach(graph, context, shapes);
     int holeRooms = holes.fill(graph, context);
     int extraDoors = loops.open(graph, context) + completeDoorways(graph);
 
@@ -49,7 +52,7 @@ public final class FloorBuilder {
     RoomNode boss = bossOf(graph);
     List<RoomNode> criticalPath = boss == null ? List.of() : graph.pathToStart(boss);
 
-    RetrospectivePass.Result late = retrospective.apply(graph, context, criticalPath);
+    RetrospectiveResult late = retrospective.apply(graph, context, criticalPath);
     List<QuestBundle> bundles = quests.assign(graph, context);
 
     FloorLayout layout = new FloorLayout(context.plan().archetypeId(), context.seed(), graph, boss, criticalPath,

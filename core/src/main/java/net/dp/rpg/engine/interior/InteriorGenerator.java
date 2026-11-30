@@ -11,6 +11,7 @@ import net.dp.rpg.engine.interior.pass.PrefabPhase;
 import net.dp.rpg.engine.interior.pass.RoomCanvas;
 import net.dp.rpg.engine.interior.pass.RoomReachability;
 import net.dp.rpg.engine.interior.pass.SkeletonPass;
+import net.dp.rpg.engine.interior.pass.SkeletonResult;
 import net.dp.rpg.engine.interior.prefab.PrefabPlacer;
 import net.dp.rpg.engine.interior.prefab.PrefabRequirement;
 import net.dp.rpg.engine.tile.TileMapData;
@@ -18,16 +19,6 @@ import net.dp.rpg.engine.tile.TileTypeRegistry;
 import net.dp.rpg.engine.wfc.WfcState;
 
 public final class InteriorGenerator {
-  public record Settings(int wfcAttempts, int roomAttempts) {
-    public static final Settings DEFAULTS = new Settings(30, 4);
-
-    public Settings {
-      if (wfcAttempts <= 0 || roomAttempts <= 0) {
-        throw new IllegalArgumentException("Attempt limits must be greater than zero");
-      }
-    }
-  }
-
   private final InteriorContext context;
 
   private final SkeletonPass skeleton;
@@ -36,10 +27,10 @@ public final class InteriorGenerator {
 
   private final RoomReachability reachability;
 
-  private final Settings settings;
+  private final InteriorSettings settings;
 
   public InteriorGenerator(InteriorContext context, TileTypeRegistry types,
-      Map<RoomType, List<PrefabRequirement>> requirements, Settings settings) {
+      Map<RoomType, List<PrefabRequirement>> requirements, InteriorSettings settings) {
     if (context == null || types == null || requirements == null || settings == null) {
       throw new IllegalArgumentException("Context, types, requirements and settings are required");
     }
@@ -66,7 +57,7 @@ public final class InteriorGenerator {
           : blueprint.withSeed(RandomSource.deriveSeed(blueprint.seed(), "interior.retry#" + attempt));
 
       try {
-        SkeletonPass.Result result = skeleton.generate(used);
+        SkeletonResult result = skeleton.generate(used);
 
         if (!result.isSolved()) {
           lastFailure = describe(result);
@@ -89,7 +80,7 @@ public final class InteriorGenerator {
     return emergency(blueprint, lastFailure);
   }
 
-  private GeneratedRoom finish(RoomBlueprint used, SkeletonPass.Result result, int attempts) {
+  private GeneratedRoom finish(RoomBlueprint used, SkeletonResult result, int attempts) {
     RoomCanvas canvas = result.canvas();
     WfcState ground = result.ground().state();
 
@@ -97,7 +88,7 @@ public final class InteriorGenerator {
 
     TileMapData map = canvas.toMapData(ground, RandomSource.derive(used.seed(), "interior.skin"));
 
-    return new GeneratedRoom(used, canvas, ground, map, GeneratedRoom.Status.GENERATED, attempts, "");
+    return new GeneratedRoom(used, canvas, ground, map, GeneratedRoomStatus.GENERATED, attempts, "");
   }
 
   private GeneratedRoom emergency(RoomBlueprint blueprint, String reason) {
@@ -106,11 +97,10 @@ public final class InteriorGenerator {
 
     String note = "after %d attempts: %s".formatted(settings.roomAttempts(), reason);
 
-    return new GeneratedRoom(blueprint, canvas, null, map, GeneratedRoom.Status.FALLBACK, settings.roomAttempts(),
-        note);
+    return new GeneratedRoom(blueprint, canvas, null, map, GeneratedRoomStatus.FALLBACK, settings.roomAttempts(), note);
   }
 
-  private static String describe(SkeletonPass.Result result) {
+  private static String describe(SkeletonResult result) {
     if (result.ground() == null) {
       return "the walkable spine could not join the doors with walkable tiles";
     }

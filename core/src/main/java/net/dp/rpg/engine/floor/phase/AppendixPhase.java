@@ -16,7 +16,7 @@ import net.dp.rpg.engine.floor.shape.ShapeDrawContext;
 import net.dp.rpg.engine.floor.shape.ShapePool;
 import net.dp.rpg.engine.floor.shape.ShapeVariant;
 import net.dp.rpg.engine.floor.type.AbilityPhase;
-import net.dp.rpg.engine.floor.type.Loadout;
+import net.dp.rpg.engine.floor.type.LoadoutCharge;
 import net.dp.rpg.engine.floor.type.RoomType;
 import net.dp.rpg.engine.floor.type.SlotPreference;
 import net.dp.rpg.engine.tile.room.Direction;
@@ -30,7 +30,7 @@ public final class AppendixPhase {
 
   private static final int ANCHOR_RETRIES = 10;
 
-  public Result attach(FloorGraph graph, FloorContext context, ShapeDrawContext shapes) {
+  public AppendixResult attach(FloorGraph graph, FloorContext context, ShapeDrawContext shapes) {
     Random anchorRandom = context.stream("anchor");
     Random shapeRandom = context.stream("appendix");
     Random typeRandom = context.stream("appendixType");
@@ -56,14 +56,14 @@ public final class AppendixPhase {
 
     attached += spendRemaining(graph, context, shapes, anchorRandom, shapeRandom);
 
-    return new Result(attached, boss);
+    return new AppendixResult(attached, boss);
   }
 
   private int spendRemaining(FloorGraph graph, FloorContext context, ShapeDrawContext shapes, Random anchorRandom,
       Random shapeRandom) {
     int attached = 0;
 
-    for (Loadout.Charge charge : context.loadout().charges(AbilityPhase.APPENDIX)) {
+    for (LoadoutCharge charge : context.loadout().charges(AbilityPhase.APPENDIX)) {
       boolean structural = charge.definition().slot() == SlotPreference.CRITICAL_TERMINAL;
 
       while (charge.mandatory() && charge.remaining() > 0 && !structural) {
@@ -279,6 +279,4 @@ public final class AppendixPhase {
     return shapes.draw(pool, roomsLeft, cellsLeft, factor, shapeRandom);
   }
 
-  public record Result(int attached, RoomNode boss) {
-  }
 }

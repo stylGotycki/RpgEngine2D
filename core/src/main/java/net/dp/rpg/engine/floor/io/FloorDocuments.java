@@ -13,7 +13,7 @@ import net.dp.rpg.engine.floor.RandomSource;
 import net.dp.rpg.engine.floor.graph.RoomLink;
 import net.dp.rpg.engine.floor.graph.RoomNode;
 import net.dp.rpg.engine.floor.shape.RoomShapeDef;
-import net.dp.rpg.engine.floor.shape.ShapePool;
+import net.dp.rpg.engine.floor.shape.ShapeEntry;
 import net.dp.rpg.engine.floor.type.RoomTypeDefinition;
 import net.dp.rpg.engine.tile.room.Direction;
 import net.dp.rpg.engine.tile.room.RoomCell;
@@ -32,13 +32,13 @@ public final class FloorDocuments {
 
     return new FloorDocument(FloorDocument.FORMAT, GENERATOR_VERSION, content, floor.archetypeId(), descriptor.seed(),
         fingerprint(content, descriptor), descriptor.attempt(), descriptor.settings(), preview(floor), rooms(floor),
-        doors(floor), quests(floor), FloorDocument.StateDoc.empty());
+        doors(floor), quests(floor), StateDoc.empty());
   }
 
   public static String contentHash(FloorArchetype archetype) {
     StringBuilder builder = new StringBuilder(archetype.id());
 
-    for (ShapePool.ShapeEntry entry : archetype.defaultShapes().entries()) {
+    for (ShapeEntry entry : archetype.defaultShapes().entries()) {
       builder.append('|').append(entry.shape().id()).append('=').append(entry.weight());
     }
 
@@ -79,16 +79,16 @@ public final class FloorDocuments {
     return List.of(FloorDebug.render(floor.graph(), floor.extent()).split("\\R"));
   }
 
-  private static List<FloorDocument.RoomDoc> rooms(FloorLayout floor) {
+  private static List<RoomDoc> rooms(FloorLayout floor) {
     List<RoomNode> sorted = new ArrayList<>(floor.graph().rooms());
 
     sorted.sort(Comparator.comparing(RoomNode::anchor, Cells.ROW_ORDER));
 
-    List<FloorDocument.RoomDoc> docs = new ArrayList<>();
+    List<RoomDoc> docs = new ArrayList<>();
 
     for (RoomNode room : sorted) {
-      docs.add(new FloorDocument.RoomDoc(Cells.write(room.anchor()), Cells.write(room.cells()), room.variant().id(),
-          rotationOf(room), room.type().name(), room.phase().name(), room.questId()));
+      docs.add(new RoomDoc(Cells.write(room.anchor()), Cells.write(room.cells()), room.variant().id(), rotationOf(room),
+          room.type().name(), room.phase().name(), room.questId()));
     }
 
     return docs;
@@ -100,17 +100,16 @@ public final class FloorDocuments {
     return Math.max(0, definition.variants().indexOf(room.variant()));
   }
 
-  private static List<FloorDocument.DoorDoc> doors(FloorLayout floor) {
-    List<FloorDocument.DoorDoc> docs = new ArrayList<>();
+  private static List<DoorDoc> doors(FloorLayout floor) {
+    List<DoorDoc> docs = new ArrayList<>();
 
     for (RoomLink link : floor.graph().links()) {
       RoomEdge edge = canonical(link.edge());
 
-      docs.add(new FloorDocument.DoorDoc(Cells.write(edge.cell()), edge.direction().name(), link.doorType().name()));
+      docs.add(new DoorDoc(Cells.write(edge.cell()), edge.direction().name(), link.doorType().name()));
     }
 
-    docs.sort(
-        Comparator.comparing(FloorDocument.DoorDoc::at, comparingCells()).thenComparing(FloorDocument.DoorDoc::dir));
+    docs.sort(Comparator.comparing(DoorDoc::at, comparingCells()).thenComparing(DoorDoc::dir));
 
     return docs;
   }
@@ -127,18 +126,18 @@ public final class FloorDocuments {
     return (first, second) -> Cells.ROW_ORDER.compare(Cells.read(first), Cells.read(second));
   }
 
-  private static List<FloorDocument.QuestDoc> quests(FloorLayout floor) {
-    List<FloorDocument.QuestDoc> docs = new ArrayList<>();
+  private static List<QuestDoc> quests(FloorLayout floor) {
+    List<QuestDoc> docs = new ArrayList<>();
 
     for (QuestBundle bundle : floor.quests()) {
       List<RoomCell> anchors = new ArrayList<>();
 
       bundle.rooms().forEach(room -> anchors.add(room.anchor()));
 
-      docs.add(new FloorDocument.QuestDoc(bundle.id(), Cells.write(anchors)));
+      docs.add(new QuestDoc(bundle.id(), Cells.write(anchors)));
     }
 
-    docs.sort(Comparator.comparing(FloorDocument.QuestDoc::id));
+    docs.sort(Comparator.comparing(QuestDoc::id));
 
     return docs;
   }

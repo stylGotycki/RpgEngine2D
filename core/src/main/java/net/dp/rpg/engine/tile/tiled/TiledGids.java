@@ -1,8 +1,11 @@
 package net.dp.rpg.engine.tile.tiled;
 
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.Base64;
+import java.util.zip.DataFormatException;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.Inflater;
 import net.dp.rpg.engine.tile.exception.InvalidTiledFormatException;
@@ -84,7 +87,7 @@ public final class TiledGids {
 
     try {
       return switch (compression) {
-        case "gzip" -> readAll(new GZIPInputStream(new java.io.ByteArrayInputStream(raw)));
+        case "gzip" -> readAll(new GZIPInputStream(new ByteArrayInputStream(raw)));
         case "zlib" -> inflate(raw);
         default -> throw new InvalidTiledFormatException("Unsupported tile layer compression: " + compression);
       };
@@ -113,14 +116,14 @@ public final class TiledGids {
       }
 
       return output.toByteArray();
-    } catch (java.util.zip.DataFormatException exception) {
+    } catch (DataFormatException exception) {
       throw new InvalidTiledFormatException("Corrupt zlib tile layer data", exception);
     } finally {
       inflater.end();
     }
   }
 
-  private static byte[] readAll(java.io.InputStream stream) throws IOException {
+  private static byte[] readAll(InputStream stream) throws IOException {
     try (stream) {
       return stream.readAllBytes();
     }

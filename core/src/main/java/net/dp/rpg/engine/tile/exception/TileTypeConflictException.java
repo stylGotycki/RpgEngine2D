@@ -2,6 +2,7 @@ package net.dp.rpg.engine.tile.exception;
 
 import java.util.LinkedHashSet;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 public class TileTypeConflictException extends TileException {
@@ -22,7 +23,7 @@ public class TileTypeConflictException extends TileException {
       Object left = existing.get(key);
       Object right = candidate.get(key);
 
-      if (!java.util.Objects.equals(left, right)) {
+      if (!Objects.equals(left, right)) {
         differences.append("%n  %s: %s vs %s".formatted(key, describe(left), describe(right)));
       }
     }

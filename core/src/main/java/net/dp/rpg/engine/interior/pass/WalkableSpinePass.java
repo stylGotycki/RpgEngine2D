@@ -2,6 +2,7 @@ package net.dp.rpg.engine.interior.pass;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.PriorityQueue;
 import java.util.Random;
@@ -77,8 +78,8 @@ public final class WalkableSpinePass {
     int[] cameFrom = new int[width * height];
     boolean[] closed = new boolean[width * height];
 
-    java.util.Arrays.fill(bestCost, Double.POSITIVE_INFINITY);
-    java.util.Arrays.fill(cameFrom, -1);
+    Arrays.fill(bestCost, Double.POSITIVE_INFINITY);
+    Arrays.fill(cameFrom, -1);
 
     PriorityQueue<long[]> open =
         new PriorityQueue<>((a, b) -> Double.compare(Double.longBitsToDouble(a[1]), Double.longBitsToDouble(b[1])));

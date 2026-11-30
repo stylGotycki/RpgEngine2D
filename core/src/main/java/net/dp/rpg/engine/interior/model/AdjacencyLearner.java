@@ -11,6 +11,7 @@ import net.dp.rpg.engine.tile.TileGrid;
 import net.dp.rpg.engine.tile.TileRole;
 import net.dp.rpg.engine.tile.room.Direction;
 import net.dp.rpg.engine.wfc.AdjacencyRules;
+import net.dp.rpg.engine.wfc.AdjacencyRulesBuilder;
 import net.dp.rpg.engine.wfc.WeightTable;
 
 public final class AdjacencyLearner {
@@ -36,7 +37,7 @@ public final class AdjacencyLearner {
       throw new IllegalArgumentException("Cannot learn an interior model from an empty corpus");
     }
 
-    AdjacencyRules.Builder rules = AdjacencyRules.builder(classes.tokenCount());
+    AdjacencyRulesBuilder rules = AdjacencyRules.builder(classes.tokenCount());
 
     rules.allowEverywhere(TileClasses.VOID, TileClasses.VOID);
     Map<RoomType, Map<Zone, ZoneStatistics>> statsByTypeAndZone = new EnumMap<>(RoomType.class);
@@ -57,7 +58,7 @@ public final class AdjacencyLearner {
     return new InteriorModel(classes, rules.build(), toWeightTables(statsByTypeAndZone, motifWide));
   }
 
-  private void learnAdjacency(AdjacencyRules.Builder rules, CorpusSample sample) {
+  private void learnAdjacency(AdjacencyRulesBuilder rules, CorpusSample sample) {
     TileGrid grid = sample.ground().grid();
 
     for (int y = 0; y < grid.getHeight(); y++) {

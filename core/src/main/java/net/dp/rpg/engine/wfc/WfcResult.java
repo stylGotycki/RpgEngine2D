@@ -1,16 +1,8 @@
 package net.dp.rpg.engine.wfc;
 
-public record WfcResult(Status status, int attempts, int observations, WfcState state) {
-  public enum Status {
-    SOLVED,
-
-    CONTRADICTION,
-
-    UNSATISFIABLE
-  }
-
+public record WfcResult(WfcStatus status, int attempts, int observations, WfcState state) {
   public boolean isSolved() {
-    return status == Status.SOLVED;
+    return status == WfcStatus.SOLVED;
   }
 
   public int tokenAt(int x, int y) {

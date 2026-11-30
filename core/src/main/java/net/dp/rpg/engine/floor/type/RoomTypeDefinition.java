@@ -5,8 +5,7 @@ import net.dp.rpg.engine.floor.shape.ShapePool;
 public record RoomTypeDefinition(RoomType type, TypePolicy policy, ShapePool shapes, AbilityPhase phase,
     SlotPreference slot, boolean relocatable) {
   public static RoomTypeDefinition filler(RoomType type, double weight) {
-    return new RoomTypeDefinition(type, new TypePolicy.FillerWeight(weight), null, AbilityPhase.TRUNK,
-        SlotPreference.ANY, false);
+    return new RoomTypeDefinition(type, new FillerWeight(weight), null, AbilityPhase.TRUNK, SlotPreference.ANY, false);
   }
 
   public ShapePool shapesOr(ShapePool fallback) {
@@ -14,14 +13,14 @@ public record RoomTypeDefinition(RoomType type, TypePolicy policy, ShapePool sha
   }
 
   public boolean isFiller() {
-    return policy instanceof TypePolicy.FillerWeight;
+    return policy instanceof FillerWeight;
   }
 
   public boolean isDisabled() {
-    return policy instanceof TypePolicy.Disabled;
+    return policy instanceof Disabled;
   }
 
   public double fillerWeight() {
-    return policy instanceof TypePolicy.FillerWeight(double weight) ? weight : 0.0;
+    return policy instanceof FillerWeight(double weight) ? weight : 0.0;
   }
 }

@@ -36,7 +36,7 @@ public final class FloorJson {
 
     JsonValue rooms = array();
 
-    for (FloorDocument.RoomDoc room : document.rooms()) {
+    for (RoomDoc room : document.rooms()) {
       JsonValue node = object();
 
       node.addChild("at", new JsonValue(room.at()));
@@ -57,7 +57,7 @@ public final class FloorJson {
 
     JsonValue doors = array();
 
-    for (FloorDocument.DoorDoc door : document.doors()) {
+    for (DoorDoc door : document.doors()) {
       JsonValue node = object();
 
       node.addChild("at", new JsonValue(door.at()));
@@ -70,7 +70,7 @@ public final class FloorJson {
 
     JsonValue quests = array();
 
-    for (FloorDocument.QuestDoc quest : document.quests()) {
+    for (QuestDoc quest : document.quests()) {
       JsonValue node = object();
 
       node.addChild("id", new JsonValue(quest.id()));
@@ -99,25 +99,24 @@ public final class FloorJson {
       throw new IllegalArgumentException("Floor document is empty");
     }
 
-    List<FloorDocument.RoomDoc> rooms = new ArrayList<>();
+    List<RoomDoc> rooms = new ArrayList<>();
 
     for (JsonValue node = child(root, "rooms"); node != null; node = node.next) {
-      rooms.add(new FloorDocument.RoomDoc(node.getString("at"), strings(node.get("cells")),
-          node.getString("shape", "1x1"), node.getInt("rot", 0), node.getString("type", "NORMAL"),
-          node.getString("phase", "TRUNK"), node.getString("quest", null)));
+      rooms.add(new RoomDoc(node.getString("at"), strings(node.get("cells")), node.getString("shape", "1x1"),
+          node.getInt("rot", 0), node.getString("type", "NORMAL"), node.getString("phase", "TRUNK"),
+          node.getString("quest", null)));
     }
 
-    List<FloorDocument.DoorDoc> doors = new ArrayList<>();
+    List<DoorDoc> doors = new ArrayList<>();
 
     for (JsonValue node = child(root, "doors"); node != null; node = node.next) {
-      doors.add(
-          new FloorDocument.DoorDoc(node.getString("at"), node.getString("dir"), node.getString("type", "NORMAL")));
+      doors.add(new DoorDoc(node.getString("at"), node.getString("dir"), node.getString("type", "NORMAL")));
     }
 
-    List<FloorDocument.QuestDoc> quests = new ArrayList<>();
+    List<QuestDoc> quests = new ArrayList<>();
 
     for (JsonValue node = child(root, "quests"); node != null; node = node.next) {
-      quests.add(new FloorDocument.QuestDoc(node.getString("id"), strings(node.get("rooms"))));
+      quests.add(new QuestDoc(node.getString("id"), strings(node.get("rooms"))));
     }
 
     return new FloorDocument(root.getInt("format", FloorDocument.FORMAT), root.getString("generator", "unknown"),
@@ -178,13 +177,12 @@ public final class FloorJson {
         mix);
   }
 
-  private static FloorDocument.StateDoc state(JsonValue node) {
+  private static StateDoc state(JsonValue node) {
     if (node == null) {
-      return FloorDocument.StateDoc.empty();
+      return StateDoc.empty();
     }
 
-    return new FloorDocument.StateDoc(strings(node.get("visited")), strings(node.get("cleared")),
-        strings(node.get("opened")));
+    return new StateDoc(strings(node.get("visited")), strings(node.get("cleared")), strings(node.get("opened")));
   }
 
   private static JsonValue child(JsonValue root, String name) {

@@ -7,7 +7,7 @@ import net.dp.rpg.engine.floor.FloorContext;
 import net.dp.rpg.engine.floor.graph.FloorGraph;
 import net.dp.rpg.engine.floor.graph.RoomNode;
 import net.dp.rpg.engine.floor.type.AbilityPhase;
-import net.dp.rpg.engine.floor.type.Loadout;
+import net.dp.rpg.engine.floor.type.LoadoutCharge;
 import net.dp.rpg.engine.floor.type.RoomType;
 import net.dp.rpg.engine.floor.type.RoomTypeDefinition;
 import net.dp.rpg.engine.floor.type.SlotPreference;
@@ -15,11 +15,11 @@ import net.dp.rpg.engine.floor.type.SlotPreference;
 public final class RetrospectivePass {
   private static final double MIDPOINT_RATIO = 0.60;
 
-  public Result apply(FloorGraph graph, FloorContext context, List<RoomNode> criticalPath) {
+  public RetrospectiveResult apply(FloorGraph graph, FloorContext context, List<RoomNode> criticalPath) {
     List<RoomType> assigned = new ArrayList<>();
     int relocated = 0;
 
-    for (Loadout.Charge charge : context.loadout().charges(AbilityPhase.RETROSPECTIVE)) {
+    for (LoadoutCharge charge : context.loadout().charges(AbilityPhase.RETROSPECTIVE)) {
       int total = charge.remaining();
 
       for (int index = 0; index < total; index++) {
@@ -47,7 +47,7 @@ public final class RetrospectivePass {
 
     assigned.addAll(deadEndMinibosses(graph, context, criticalPath));
 
-    return new Result(List.copyOf(assigned), relocated);
+    return new RetrospectiveResult(List.copyOf(assigned), relocated);
   }
 
   private List<RoomType> deadEndMinibosses(FloorGraph graph, FloorContext context, List<RoomNode> criticalPath) {
@@ -206,6 +206,4 @@ public final class RetrospectivePass {
         && context.types().poolFor(definition.type()).contains(room.variant().definition());
   }
 
-  public record Result(List<RoomType> assigned, int relocated) {
-  }
 }

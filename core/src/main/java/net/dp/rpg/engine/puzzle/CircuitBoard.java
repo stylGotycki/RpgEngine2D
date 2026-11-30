@@ -16,22 +16,11 @@ public final class CircuitBoard {
 
   public static final int WEST = 8;
 
-  public enum Piece {
-    STRAIGHT(NORTH | SOUTH),
-    CORNER(NORTH | EAST);
-
-    private final int base;
-
-    Piece(int base) {
-      this.base = base;
-    }
-  }
-
   private final int width;
 
   private final int height;
 
-  private final Piece[] pieces;
+  private final CircuitPiece[] pieces;
 
   private final int[] rotations;
 
@@ -41,7 +30,7 @@ public final class CircuitBoard {
 
   private final int sinkRow;
 
-  private CircuitBoard(int width, int height, Piece[] pieces, int[] rotations, int sourceRow, int sinkRow) {
+  private CircuitBoard(int width, int height, CircuitPiece[] pieces, int[] rotations, int sourceRow, int sinkRow) {
     this.width = width;
     this.height = height;
     this.pieces = pieces;
@@ -53,18 +42,18 @@ public final class CircuitBoard {
 
   public static CircuitBoard generate(int width, int height, Random random) {
     List<int[]> path = path(width, height, random);
-    Piece[] pieces = new Piece[width * height];
+    CircuitPiece[] pieces = new CircuitPiece[width * height];
     int[] rotations = new int[width * height];
 
     for (int i = 0; i < pieces.length; i++) {
-      pieces[i] = random.nextBoolean() ? Piece.STRAIGHT : Piece.CORNER;
+      pieces[i] = random.nextBoolean() ? CircuitPiece.STRAIGHT : CircuitPiece.CORNER;
     }
     for (int i = 0; i < path.size(); i++) {
       int[] cell = path.get(i);
       int in = i == 0 ? WEST : direction(cell, path.get(i - 1));
       int out = i == path.size() - 1 ? EAST : direction(cell, path.get(i + 1));
       boolean straight = (in | out) == (NORTH | SOUTH) || (in | out) == (EAST | WEST);
-      Piece piece = straight ? Piece.STRAIGHT : Piece.CORNER;
+      CircuitPiece piece = straight ? CircuitPiece.STRAIGHT : CircuitPiece.CORNER;
 
       pieces[cell[1] * width + cell[0]] = piece;
       rotations[cell[1] * width + cell[0]] = rotationFor(piece, in | out);
@@ -126,7 +115,7 @@ public final class CircuitBoard {
     return to[1] > from[1] ? NORTH : SOUTH;
   }
 
-  private static int rotationFor(Piece piece, int mask) {
+  private static int rotationFor(CircuitPiece piece, int mask) {
     for (int rotation = 0; rotation < 4; rotation++) {
       if (turn(piece.base, rotation) == mask) {
         return rotation;
@@ -162,7 +151,7 @@ public final class CircuitBoard {
     return sinkRow;
   }
 
-  public Piece piece(int x, int y) {
+  public CircuitPiece piece(int x, int y) {
     return pieces[y * width + x];
   }
 

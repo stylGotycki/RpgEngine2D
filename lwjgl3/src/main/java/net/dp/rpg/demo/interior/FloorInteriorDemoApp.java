@@ -31,12 +31,6 @@ import net.dp.rpg.engine.tile.exception.TileException;
 import net.dp.rpg.engine.tile.render.TileMapRenderer;
 
 public final class FloorInteriorDemoApp extends ApplicationAdapter {
-  private enum LayerView {
-    BOTH,
-    GROUND,
-    DETAILS
-  }
-
   private static final long FIRST_SEED = 20261005L;
 
   private static final float MIN_ZOOM = 0.05f;

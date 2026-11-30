@@ -28,7 +28,7 @@ public final class WfcSolver {
     WfcState start = grid.newState();
 
     if (!start.isConsistent()) {
-      return new WfcResult(WfcResult.Status.UNSATISFIABLE, 0, 0, start);
+      return new WfcResult(WfcStatus.UNSATISFIABLE, 0, 0, start);
     }
 
     WfcState last = start;
@@ -40,13 +40,13 @@ public final class WfcSolver {
       observations = run(state, randomForAttempt.apply(attempt));
 
       if (state.isSolved()) {
-        return new WfcResult(WfcResult.Status.SOLVED, attempt + 1, observations, state);
+        return new WfcResult(WfcStatus.SOLVED, attempt + 1, observations, state);
       }
 
       last = state;
     }
 
-    return new WfcResult(WfcResult.Status.CONTRADICTION, maxAttempts, observations, last);
+    return new WfcResult(WfcStatus.CONTRADICTION, maxAttempts, observations, last);
   }
 
   public int run(WfcState state, Random random) {

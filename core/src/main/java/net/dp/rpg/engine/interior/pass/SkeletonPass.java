@@ -35,30 +35,25 @@ public final class SkeletonPass {
     this.solver = new WfcSolver(maxAttempts);
   }
 
-  public Result generate(RoomBlueprint blueprint) {
+  public SkeletonResult generate(RoomBlueprint blueprint) {
     RoomCanvas canvas = RoomCanvas.of(blueprint, model, doors);
     List<TileMapObject> accessPoints = prefabs.apply(canvas, RandomSource.derive(blueprint.seed(), "interior.prefab"));
     boolean spineOk = spine.apply(canvas, accessPoints, RandomSource.derive(blueprint.seed(), "interior.spine"));
 
     if (!spineOk) {
-      return new Result(canvas, null, null);
+      return new SkeletonResult(canvas, null, null);
     }
 
     WfcResult ground =
         solver.solve(canvas.ground(), attempt -> RandomSource.derive(blueprint.seed(), "interior.ground#" + attempt));
 
     if (!ground.isSolved()) {
-      return new Result(canvas, ground, null);
+      return new SkeletonResult(canvas, ground, null);
     }
 
     TileMapData map = canvas.toMapData(ground.state(), RandomSource.derive(blueprint.seed(), "interior.skin"));
 
-    return new Result(canvas, ground, map);
+    return new SkeletonResult(canvas, ground, map);
   }
 
-  public record Result(RoomCanvas canvas, WfcResult ground, TileMapData map) {
-    public boolean isSolved() {
-      return map != null;
-    }
-  }
 }

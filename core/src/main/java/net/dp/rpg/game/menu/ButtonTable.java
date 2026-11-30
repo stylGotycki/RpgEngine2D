@@ -1,7 +1,6 @@
 package net.dp.rpg.game.menu;
 
 import com.badlogic.gdx.graphics.g2d.ParticleEffect;
-import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
@@ -9,6 +8,7 @@ import com.badlogic.gdx.utils.Array;
 import lombok.Getter;
 import net.dp.rpg.engine.EngineServices;
 import net.dp.rpg.engine.Scene;
+import net.dp.rpg.engine.gui.ChangeAction;
 import net.dp.rpg.game.level.LevelBuilder;
 
 public class ButtonTable extends Table implements ButtonStateListener {
@@ -23,21 +23,13 @@ public class ButtonTable extends Table implements ButtonStateListener {
     this.skin = skin;
     this.particle = particle;
 
-    addButton("Play", new ChangeListener() {
-      @Override
-      public void changed(ChangeEvent event, Actor actor) {
-        Scene scene = engine.createScene();
-        LevelBuilder.fromSystemProperty().build(engine, scene);
-        engine.switchScene(scene);
-      }
-    });
+    addButton("Play", new ChangeAction(actor -> {
+      Scene scene = engine.createScene();
+      LevelBuilder.fromSystemProperty().build(engine, scene);
+      engine.switchScene(scene);
+    }));
 
-    addButton("Exit", new ChangeListener() {
-      @Override
-      public void changed(ChangeEvent event, Actor actor) {
-        engine.exit();
-      }
-    });
+    addButton("Exit", new ChangeAction(actor -> engine.exit()));
   }
 
   public void setNextActive() {

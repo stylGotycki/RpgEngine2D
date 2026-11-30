@@ -3,15 +3,7 @@ package net.dp.rpg.game.level.events;
 import net.dp.rpg.engine.systems.gameEvent.GameEvent;
 
 public class QuestEvent implements GameEvent {
-  public enum Kind {
-    ACCEPTED,
-    DECLINED,
-    GOAL_DONE,
-    COMPLETED,
-    REWARDED
-  }
-
-  public Kind kind;
+  public QuestEventKind kind;
 
   public String questId;
 

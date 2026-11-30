@@ -2,6 +2,7 @@ package net.dp.rpg.engine.floor.phase;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Deque;
 import java.util.LinkedHashMap;
@@ -129,7 +130,7 @@ public final class LoopPhase {
     int[] steps = new int[graph.size()];
     Deque<RoomNode> pending = new ArrayDeque<>();
 
-    java.util.Arrays.fill(steps, -1);
+    Arrays.fill(steps, -1);
     steps[from.index()] = 0;
     pending.add(from);
 

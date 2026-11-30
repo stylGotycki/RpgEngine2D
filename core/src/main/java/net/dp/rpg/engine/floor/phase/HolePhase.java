@@ -12,6 +12,7 @@ import net.dp.rpg.engine.floor.graph.FloorGraph;
 import net.dp.rpg.engine.floor.graph.RoomNode;
 import net.dp.rpg.engine.floor.graph.RoomPhase;
 import net.dp.rpg.engine.floor.shape.RoomShapeDef;
+import net.dp.rpg.engine.floor.shape.ShapeEntry;
 import net.dp.rpg.engine.floor.shape.ShapePool;
 import net.dp.rpg.engine.floor.shape.ShapeVariant;
 import net.dp.rpg.engine.floor.type.AbilityPhase;
@@ -74,7 +75,7 @@ public final class HolePhase {
     Set<RoomCell> allowed = new LinkedHashSet<>(region);
     List<RoomShapeDef> candidates = new ArrayList<>();
 
-    pool.entries().stream().map(ShapePool.ShapeEntry::shape).filter(shape -> shape.size() <= region.size())
+    pool.entries().stream().map(ShapeEntry::shape).filter(shape -> shape.size() <= region.size())
         .forEach(candidates::add);
     Collections.shuffle(candidates, shapeRandom);
     candidates.sort((first, second) -> Integer.compare(second.size(), first.size()));

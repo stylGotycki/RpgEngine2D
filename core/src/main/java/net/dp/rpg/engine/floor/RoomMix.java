@@ -3,7 +3,13 @@ package net.dp.rpg.engine.floor;
 import java.util.ArrayList;
 import java.util.List;
 import net.dp.rpg.engine.floor.type.AbilityPhase;
+import net.dp.rpg.engine.floor.type.AtMost;
 import net.dp.rpg.engine.floor.type.DefaultRoomTypes;
+import net.dp.rpg.engine.floor.type.Disabled;
+import net.dp.rpg.engine.floor.type.Exactly;
+import net.dp.rpg.engine.floor.type.Expected;
+import net.dp.rpg.engine.floor.type.FillerWeight;
+import net.dp.rpg.engine.floor.type.PerFloorChance;
 import net.dp.rpg.engine.floor.type.RoomType;
 import net.dp.rpg.engine.floor.type.RoomTypeDefinition;
 import net.dp.rpg.engine.floor.type.SlotPreference;
@@ -59,10 +65,10 @@ public record RoomMix(double shops, double minibosses, double normal, double puz
                 SlotPreference.ANY, false)
             : with(definition, counted(shops));
         case MINIBOSS -> with(definition, counted(minibosses));
-        case NORMAL -> with(definition, new TypePolicy.FillerWeight(normal));
-        case PUZZLE -> with(definition, new TypePolicy.FillerWeight(puzzle));
-        case EMPTY -> with(definition, new TypePolicy.FillerWeight(empty));
-        case COLLECTIBLE -> with(definition, new TypePolicy.FillerWeight(collectible));
+        case NORMAL -> with(definition, new FillerWeight(normal));
+        case PUZZLE -> with(definition, new FillerWeight(puzzle));
+        case EMPTY -> with(definition, new FillerWeight(empty));
+        case COLLECTIBLE -> with(definition, new FillerWeight(collectible));
         default -> definition;
       });
     }
@@ -83,7 +89,7 @@ public record RoomMix(double shops, double minibosses, double normal, double puz
   }
 
   private static TypePolicy counted(double count) {
-    return count <= 0 ? new TypePolicy.Disabled() : new TypePolicy.Expected(count);
+    return count <= 0 ? new Disabled() : new Expected(count);
   }
 
   private static RoomTypeDefinition with(RoomTypeDefinition definition, TypePolicy policy) {
@@ -93,12 +99,12 @@ public record RoomMix(double shops, double minibosses, double normal, double puz
 
   private static double expected(TypePolicy policy) {
     return switch (policy) {
-      case TypePolicy.Exactly exactly -> exactly.count();
-      case TypePolicy.AtMost atMost -> atMost.count();
-      case TypePolicy.PerFloorChance chance -> chance.chance();
-      case TypePolicy.Expected expected -> expected.count();
-      case TypePolicy.FillerWeight ignored -> 0;
-      case TypePolicy.Disabled ignored -> 0;
+      case Exactly exactly -> exactly.count();
+      case AtMost atMost -> atMost.count();
+      case PerFloorChance chance -> chance.chance();
+      case Expected expected -> expected.count();
+      case FillerWeight ignored -> 0;
+      case Disabled ignored -> 0;
     };
   }
 }

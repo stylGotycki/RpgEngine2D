@@ -34,32 +34,6 @@ public final class PlayerStats {
 
   private ItemDef ring;
 
-  public static final class ActiveEffect {
-    private final PotionEffect effect;
-
-    private final boolean big;
-
-    private float remaining;
-
-    ActiveEffect(PotionEffect effect, boolean big, float remaining) {
-      this.effect = effect;
-      this.big = big;
-      this.remaining = remaining;
-    }
-
-    public PotionEffect effect() {
-      return effect;
-    }
-
-    public boolean big() {
-      return big;
-    }
-
-    public float remaining() {
-      return remaining;
-    }
-  }
-
   public static final int START_POINTS = 3;
 
   public static final int START_CAP = 2;

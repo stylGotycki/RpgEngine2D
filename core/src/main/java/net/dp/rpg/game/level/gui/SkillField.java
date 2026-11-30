@@ -1,11 +1,10 @@
 package net.dp.rpg.game.level.gui;
 
-import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.ImageButton;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
-import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import net.dp.rpg.engine.Engine;
+import net.dp.rpg.engine.gui.ChangeAction;
 import net.dp.rpg.game.SkillType;
 import net.dp.rpg.game.level.events.SkillPointUsedEvent;
 
@@ -23,16 +22,13 @@ public class SkillField extends ImageButton {
 
     getImageCell().expand().fill();
 
-    addListener(new ChangeListener() {
-      @Override
-      public void changed(ChangeEvent event, Actor actor) {
-        actor.setTouchable(Touchable.disabled);
-        Engine.eventBus.publish(SkillPointUsedEvent.class, e -> {
-          e.level = skillLevel;
-          e.skillType = skillType;
-        });
-      }
-    });
+    addListener(new ChangeAction(actor -> {
+      actor.setTouchable(Touchable.disabled);
+      Engine.eventBus.publish(SkillPointUsedEvent.class, e -> {
+        e.level = skillLevel;
+        e.skillType = skillType;
+      });
+    }));
   }
 
   public void updateState(int availablePoints) {

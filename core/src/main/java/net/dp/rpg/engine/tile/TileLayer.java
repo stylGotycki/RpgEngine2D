@@ -1,5 +1,6 @@
 package net.dp.rpg.engine.tile;
 
+import java.util.Locale;
 import net.dp.rpg.engine.tile.exception.InvalidTileMapException;
 
 public record TileLayer(String name, TileLayerKind kind, TileGrid grid) {
@@ -34,7 +35,7 @@ public record TileLayer(String name, TileLayerKind kind, TileGrid grid) {
       throw new InvalidTileMapException("Layer kind must not be null");
     }
 
-    String lowerCase = kind.name().toLowerCase(java.util.Locale.ROOT);
+    String lowerCase = kind.name().toLowerCase(Locale.ROOT);
 
     return Character.toUpperCase(lowerCase.charAt(0)) + lowerCase.substring(1);
   }

@@ -19,9 +19,6 @@ public class CombatSystem {
   private final ComponentStorage<ScriptComponent> scriptComponents;
   private Vector2 push = new Vector2();
 
-  private record PeriodicDamageKey(int attacker, int attacked) {
-  }
-
   private final Set<PeriodicDamageKey> periodicDamageContacts = new HashSet<>();
 
   public CombatSystem(ComponentStorage<HealthComponent> healthComponents,
@@ -61,11 +58,12 @@ public class CombatSystem {
     }
 
     for (PeriodicDamageKey contact : periodicDamageContacts) {
-      PeriodicAttackComponent periodicAttack = periodicAttackComponents.getByEntity(contact.attacker);
+      PeriodicAttackComponent periodicAttack = periodicAttackComponents.getByEntity(contact.attacker());
       if (!periodicAttack.canAttack()) {
         continue;
       }
-      if (dealDamageIfPossible(contact.attacker, contact.attacked, periodicAttack.damage, periodicAttack.knockback)) {
+      if (dealDamageIfPossible(contact.attacker(), contact.attacked(), periodicAttack.damage,
+          periodicAttack.knockback)) {
         periodicAttack.resetTimer();
       }
     }

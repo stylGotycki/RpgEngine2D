@@ -27,11 +27,11 @@ final class FloorDocumentMigration {
   }
 
   private static FloorDocument fromFormat1(FloorDocument document) {
-    Mirror mirror = Mirror.of(document);
+    FloorMirror mirror = FloorMirror.of(document);
     Map<String, String> anchors = new LinkedHashMap<>();
-    List<FloorDocument.RoomDoc> rooms = new ArrayList<>();
+    List<RoomDoc> rooms = new ArrayList<>();
 
-    for (FloorDocument.RoomDoc room : document.rooms()) {
+    for (RoomDoc room : document.rooms()) {
       List<RoomCell> cells = new ArrayList<>();
 
       Cells.read(room.cells()).forEach(cell -> cells.add(mirror.apply(cell)));
@@ -39,30 +39,29 @@ final class FloorDocumentMigration {
       String anchor = Cells.write(cells.stream().min(Cells.ROW_ORDER).orElseThrow());
 
       anchors.put(room.at(), anchor);
-      rooms.add(new FloorDocument.RoomDoc(anchor, Cells.write(cells), room.shape(), room.rot(), room.type(),
-          room.phase(), room.quest()));
+      rooms.add(
+          new RoomDoc(anchor, Cells.write(cells), room.shape(), room.rot(), room.type(), room.phase(), room.quest()));
     }
 
-    rooms.sort(Comparator.comparing(FloorDocument.RoomDoc::at, Mirror::compareCells));
+    rooms.sort(Comparator.comparing(RoomDoc::at, FloorMirror::compareCells));
 
-    List<FloorDocument.DoorDoc> doors = new ArrayList<>();
+    List<DoorDoc> doors = new ArrayList<>();
 
-    for (FloorDocument.DoorDoc door : document.doors()) {
-      doors.add(new FloorDocument.DoorDoc(Cells.write(mirror.apply(Cells.read(door.at()))), door.dir(), door.type()));
+    for (DoorDoc door : document.doors()) {
+      doors.add(new DoorDoc(Cells.write(mirror.apply(Cells.read(door.at()))), door.dir(), door.type()));
     }
 
-    doors.sort(Comparator.comparing(FloorDocument.DoorDoc::at, Mirror::compareCells)
-        .thenComparing(FloorDocument.DoorDoc::dir));
+    doors.sort(Comparator.comparing(DoorDoc::at, FloorMirror::compareCells).thenComparing(DoorDoc::dir));
 
-    List<FloorDocument.QuestDoc> quests = new ArrayList<>();
+    List<QuestDoc> quests = new ArrayList<>();
 
-    for (FloorDocument.QuestDoc quest : document.quests()) {
-      quests.add(new FloorDocument.QuestDoc(quest.id(), renamed(quest.rooms(), anchors)));
+    for (QuestDoc quest : document.quests()) {
+      quests.add(new QuestDoc(quest.id(), renamed(quest.rooms(), anchors)));
     }
 
-    FloorDocument.StateDoc state = document.state() == null ? FloorDocument.StateDoc.empty()
-        : new FloorDocument.StateDoc(renamed(document.state().visited(), anchors),
-            renamed(document.state().cleared(), anchors), renamed(document.state().opened(), anchors));
+    StateDoc state = document.state() == null ? StateDoc.empty()
+        : new StateDoc(renamed(document.state().visited(), anchors), renamed(document.state().cleared(), anchors),
+            renamed(document.state().opened(), anchors));
 
     return new FloorDocument(FloorDocument.FORMAT, document.generator(), document.content(), document.archetype(),
         document.seed(), document.descriptor(), document.attempt(), document.settings(), document.preview(), rooms,
@@ -73,27 +72,4 @@ final class FloorDocumentMigration {
     return oldAnchors.stream().map(anchor -> anchors.getOrDefault(anchor, anchor)).toList();
   }
 
-  private record Mirror(int minX, int maxY) {
-    static Mirror of(FloorDocument document) {
-      int minX = Integer.MAX_VALUE;
-      int maxY = Integer.MIN_VALUE;
-
-      for (FloorDocument.RoomDoc room : document.rooms()) {
-        for (RoomCell cell : Cells.read(room.cells())) {
-          minX = Math.min(minX, cell.x());
-          maxY = Math.max(maxY, cell.y());
-        }
-      }
-
-      return new Mirror(minX, maxY);
-    }
-
-    RoomCell apply(RoomCell cell) {
-      return new RoomCell(cell.x() - minX, maxY - cell.y());
-    }
-
-    static int compareCells(String first, String second) {
-      return Cells.ROW_ORDER.compare(Cells.read(first), Cells.read(second));
-    }
-  }
 }

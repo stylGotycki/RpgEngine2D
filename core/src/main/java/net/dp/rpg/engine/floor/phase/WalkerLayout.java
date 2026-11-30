@@ -45,25 +45,25 @@ public final class WalkerLayout {
 
     int steps = 0;
     int barrenSteps = 0;
-    StopReason reason = null;
+    WalkStopReason reason = null;
 
     while (reason == null) {
       if (graph.size() >= plan.trunkRooms()) {
-        reason = StopReason.BUDGET_REACHED;
+        reason = WalkStopReason.BUDGET_REACHED;
       } else if (barrenSteps >= settings.maxBarrenSteps()) {
-        reason = StopReason.BARREN;
+        reason = WalkStopReason.BARREN;
       } else if (steps >= settings.hardStepCap()) {
-        reason = StopReason.STEP_CAP;
+        reason = WalkStopReason.STEP_CAP;
       } else {
-        Outcome outcome = attemptStep(graph, walker, context, shapes, layoutRandom, shapeRandom, typeRandom);
+        WalkOutcome outcome = attemptStep(graph, walker, context, shapes, layoutRandom, shapeRandom, typeRandom);
 
-        if (outcome == Outcome.BLOCKED) {
-          reason = StopReason.BLOCKED;
+        if (outcome == WalkOutcome.BLOCKED) {
+          reason = WalkStopReason.BLOCKED;
         } else {
           steps++;
-          barrenSteps = outcome == Outcome.CREATED ? 0 : barrenSteps + 1;
+          barrenSteps = outcome == WalkOutcome.CREATED ? 0 : barrenSteps + 1;
 
-          if (outcome != Outcome.NO_FIT) {
+          if (outcome != WalkOutcome.NO_FIT) {
             path.add(walker.cell());
           }
         }
@@ -94,7 +94,7 @@ public final class WalkerLayout {
     context.loadout().spend(AbilityPhase.TRUNK, RoomType.START);
   }
 
-  private Outcome attemptStep(FloorGraph graph, Walker walker, FloorContext context, ShapeDrawContext shapes,
+  private WalkOutcome attemptStep(FloorGraph graph, Walker walker, FloorContext context, ShapeDrawContext shapes,
       Random layoutRandom, Random shapeRandom, Random typeRandom) {
     Direction excluded = null;
 
@@ -102,22 +102,22 @@ public final class WalkerLayout {
       Direction direction = walker.chooseDirection(graph, layoutRandom, excluded);
 
       if (direction == null) {
-        return Outcome.BLOCKED;
+        return WalkOutcome.BLOCKED;
       }
 
-      Outcome outcome = step(graph, walker, direction, context, shapes, shapeRandom, typeRandom);
+      WalkOutcome outcome = step(graph, walker, direction, context, shapes, shapeRandom, typeRandom);
 
-      if (outcome != Outcome.NO_FIT) {
+      if (outcome != WalkOutcome.NO_FIT) {
         return outcome;
       }
 
       excluded = direction;
     }
 
-    return Outcome.NO_FIT;
+    return WalkOutcome.NO_FIT;
   }
 
-  private Outcome step(FloorGraph graph, Walker walker, Direction direction, FloorContext context,
+  private WalkOutcome step(FloorGraph graph, Walker walker, Direction direction, FloorContext context,
       ShapeDrawContext shapes, Random shapeRandom, Random typeRandom) {
     RoomCell from = walker.cell();
     RoomCell target = from.neighbour(direction);
@@ -126,7 +126,7 @@ public final class WalkerLayout {
     if (graph.isOccupied(target)) {
       walker.moveTo(target, direction);
 
-      return Outcome.MOVED;
+      return WalkOutcome.MOVED;
     }
 
     int opportunities = Math.max(1, context.plan().trunkRooms() - graph.size());
@@ -150,10 +150,10 @@ public final class WalkerLayout {
       graph.computeDepths();
       walker.moveTo(target, direction);
 
-      return Outcome.CREATED;
+      return WalkOutcome.CREATED;
     }
 
-    return Outcome.NO_FIT;
+    return WalkOutcome.NO_FIT;
   }
 
   private RoomCell fittingOrigin(FloorGraph graph, ShapeVariant variant, RoomCell target, GridBounds bounds,
@@ -192,23 +192,4 @@ public final class WalkerLayout {
     return shapes.draw(pool, roomsLeft, cellsLeft, factor, shapeRandom);
   }
 
-  private enum Outcome {
-    CREATED,
-    MOVED,
-    NO_FIT,
-    BLOCKED
-  }
-
-  public enum StopReason {
-    BUDGET_REACHED,
-    BARREN,
-    STEP_CAP,
-    BLOCKED
-  }
-
-  public record WalkResult(FloorGraph graph, int rooms, int steps, List<RoomCell> path, StopReason reason) {
-    public WalkResult {
-      path = List.copyOf(path);
-    }
-  }
 }

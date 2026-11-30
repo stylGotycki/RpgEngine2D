@@ -7,6 +7,7 @@ import java.util.Random;
 import net.dp.rpg.engine.floor.type.RoomType;
 import net.dp.rpg.engine.interior.prefab.Prefab;
 import net.dp.rpg.engine.interior.prefab.PrefabLibrary;
+import net.dp.rpg.engine.interior.prefab.PrefabPlacement;
 import net.dp.rpg.engine.interior.prefab.PrefabPlacer;
 import net.dp.rpg.engine.interior.prefab.PrefabRequirement;
 import net.dp.rpg.engine.tile.TileMapObject;
@@ -54,7 +55,7 @@ public final class PrefabPhase {
     }
 
     Prefab prefab = library.draw(requirement.group(), random);
-    PrefabPlacer.Placement placement = placer.place(canvas, prefab, random);
+    PrefabPlacement placement = placer.place(canvas, prefab, random);
 
     if (placement == null) {
       requireOptional(requirement, "no position fit prefab group '%s' in this room".formatted(requirement.group()));

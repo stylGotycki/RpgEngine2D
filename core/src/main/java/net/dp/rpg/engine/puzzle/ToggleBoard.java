@@ -1,6 +1,7 @@
 package net.dp.rpg.engine.puzzle;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
@@ -47,7 +48,7 @@ public final class ToggleBoard {
       }
 
       boolean[] start = new boolean[width * height];
-      java.util.Arrays.fill(start, true);
+      Arrays.fill(start, true);
       for (int[] visit : path) {
         start[visit[1] * width + visit[0]] ^= true;
       }
