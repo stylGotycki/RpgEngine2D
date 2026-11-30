@@ -1,10 +1,10 @@
 package net.dp.rpg.game.item;
 
 public enum Stat {
-  STRENGTH("SIL"),
-  AGILITY("ZRE"),
+  STRENGTH("STR"),
+  AGILITY("AGI"),
   WISDOM("INT"),
-  DEFENSE("OBR");
+  DEFENSE("DEF");
 
   private final String shortName;
 

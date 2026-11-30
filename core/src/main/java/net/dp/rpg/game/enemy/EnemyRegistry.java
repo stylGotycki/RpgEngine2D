@@ -19,10 +19,9 @@ public final class EnemyRegistry {
 
     for (JsonValue entry : new JsonReader().parse(json).get("enemies")) {
       EnemyDef enemy = new EnemyDef(entry.getString("id"), entry.getString("name", entry.getString("id")),
-          entry.getString("few", entry.getString("id")), entry.getString("many", entry.getString("id")),
-          entry.getFloat("health"), entry.getFloat("damage"), entry.getFloat("acceleration"), entry.getFloat("size"),
-          entry.getString("sprite"), entry.getFloat("frameTime", 0.1f), entry.getFloat("spriteScale", 1.6f),
-          entry.getBoolean("boss", false));
+          entry.getString("plural", entry.getString("id")), entry.getFloat("health"), entry.getFloat("damage"),
+          entry.getFloat("acceleration"), entry.getFloat("size"), entry.getString("sprite"),
+          entry.getFloat("frameTime", 0.1f), entry.getFloat("spriteScale", 1.6f), entry.getBoolean("boss", false));
 
       if (registry.enemies.put(enemy.id(), enemy) != null) {
         throw new IllegalArgumentException("Duplicate enemy id: " + enemy.id());

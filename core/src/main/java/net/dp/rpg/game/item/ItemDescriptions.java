@@ -22,7 +22,7 @@ public final class ItemDescriptions {
     lines.add(GREY + category(item) + END);
 
     if (item.category() == ItemCategory.QUEST) {
-      lines.add(GREEN + "Potrzebne do zadania" + END);
+      lines.add(GREEN + "Needed for a quest" + END);
     } else if (item.category() == ItemCategory.POTION) {
       lines.add(GREEN + potion(item) + END);
     } else {
@@ -32,7 +32,7 @@ public final class ItemDescriptions {
         lines.add(GREEN + bonuses + END);
       }
       if (item.attackSpeed() != 1.0) {
-        lines.add(GREEN + "Szybkość ataku " + Math.round(item.attackSpeed() * 100) + "%" + END);
+        lines.add(GREEN + "Attack speed " + Math.round(item.attackSpeed() * 100) + "%" + END);
       }
       if (item.category() == ItemCategory.WEAPON || item.category() == ItemCategory.RING
           || item.bonus(Stat.STRENGTH) != 0 || item.bonus(Stat.AGILITY) != 0 || item.bonus(Stat.WISDOM) != 0) {
@@ -47,7 +47,7 @@ public final class ItemDescriptions {
       }
     }
 
-    lines.add(shop ? "[[E] Wybierz (zostaje 1 z 3)" : "[[E] Podnieś");
+    lines.add(shop ? "[[E] Choose (1 of 3 stays)" : "[[E] Pick up");
 
     return lines;
   }
@@ -55,16 +55,16 @@ public final class ItemDescriptions {
   private static String category(ItemDef item) {
     return switch (item.category()) {
       case WEAPON -> switch (item.weapon()) {
-        case SWORD -> "Broń: miecz (siła)";
-        case STAFF -> "Broń: kostur (inteligencja)";
-        case KNIVES -> "Broń: noże (zręczność)";
-        case UNIQUE -> "Broń unikatowa";
-        case FISTS -> "Pięści";
+        case SWORD -> "Weapon: sword (strength)";
+        case STAFF -> "Weapon: staff (intelligence)";
+        case KNIVES -> "Weapon: knives (agility)";
+        case UNIQUE -> "Unique weapon";
+        case FISTS -> "Fists";
       };
-      case ARMOR -> "Zbroja";
-      case RING -> "Pierścień";
-      case POTION -> item.big() ? "Duża mikstura (50 s)" : "Mała mikstura (20 s)";
-      case QUEST -> "Przedmiot z zadania";
+      case ARMOR -> "Armor";
+      case RING -> "Ring";
+      case POTION -> item.big() ? "Large potion (50 s)" : "Small potion (20 s)";
+      case QUEST -> "Quest item";
     };
   }
 
@@ -72,11 +72,11 @@ public final class ItemDescriptions {
     boolean big = item.big();
 
     return switch (item.potion()) {
-      case HEAL -> "+" + (big ? 60 : 25) + " HP od razu";
-      case STRENGTH -> "SIL +" + (big ? 4 : 2);
+      case HEAL -> "+" + (big ? 60 : 25) + " HP at once";
+      case STRENGTH -> "STR +" + (big ? 4 : 2);
       case WISDOM -> "INT +" + (big ? 4 : 2);
-      case SPEED -> "Szybkość +" + (big ? 60 : 30) + "%";
-      case INVISIBILITY -> "Wrogowie cię nie widzą";
+      case SPEED -> "Speed +" + (big ? 60 : 30) + "%";
+      case INVISIBILITY -> "Enemies cannot see you";
     };
   }
 
@@ -95,7 +95,7 @@ public final class ItemDescriptions {
   }
 
   private static String requirements(ItemDef item, PlayerStats stats) {
-    StringBuilder text = new StringBuilder("Wymaga:");
+    StringBuilder text = new StringBuilder("Requires:");
 
     for (Stat stat : Stat.values()) {
       Integer required = item.requires().get(stat);

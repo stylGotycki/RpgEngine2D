@@ -44,6 +44,6 @@ final class QuestState {
   }
 
   String giverName() {
-    return giver == null ? "zleceniodawcy" : giver.name();
+    return giver == null ? "the quest giver" : giver.name();
   }
 }

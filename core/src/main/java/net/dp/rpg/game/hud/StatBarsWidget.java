@@ -69,7 +69,7 @@ public class StatBarsWidget extends Table {
       values.get(stat).setText(String.valueOf(value));
     }
 
-    attack.setText("ATK %d   Tempo %.2f".formatted(stats.damage(), stats.attackSpeed()));
+    attack.setText("ATK %d   Speed %.2f".formatted(stats.damage(), stats.attackSpeed()));
 
     StringBuilder text = new StringBuilder();
     for (ActiveEffect active : stats.effects()) {
@@ -80,11 +80,11 @@ public class StatBarsWidget extends Table {
 
   private static String name(PotionEffect effect) {
     return switch (effect) {
-      case HEAL -> "Leczenie";
-      case STRENGTH -> "Siła";
-      case WISDOM -> "Inteligencja";
-      case SPEED -> "Szybkość";
-      case INVISIBILITY -> "Niewidzialność";
+      case HEAL -> "Healing";
+      case STRENGTH -> "Strength";
+      case WISDOM -> "Intelligence";
+      case SPEED -> "Speed";
+      case INVISIBILITY -> "Invisibility";
     };
   }
 

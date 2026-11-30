@@ -83,7 +83,7 @@ public class EnemyScript extends EntityScript {
       e.room = home;
     });
     if (enemy.boss()) {
-      Engine.eventBus.publish(GameMessageEvent.class, e -> e.text = enemy.name() + " pokonany!");
+      Engine.eventBus.publish(GameMessageEvent.class, e -> e.text = enemy.name() + " defeated!");
     }
   }
 

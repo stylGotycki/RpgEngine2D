@@ -241,7 +241,7 @@ public class PlayerScript extends EntityScript implements InputListener, GameEve
     } else if (isCategory(otherCategory, NPC) && isCategory(category, SENSOR)) {
       if (scriptOf(otherEntity) instanceof NpcScript npc) {
         npcReached = npc;
-        message("[[E] Porozmawiaj: " + npc.name());
+        message("[[E] Talk: " + npc.name());
       }
     }
   }
@@ -476,12 +476,12 @@ public class PlayerScript extends EntityScript implements InputListener, GameEve
     } else if (item.isEquipment()) {
       Optional<String> missing = stats.missingRequirement(item);
       if (missing.isPresent()) {
-        message("Wymaga: " + missing.get());
+        message("Requires: " + missing.get());
         return;
       }
       stats.equip(item).ifPresent(this::drop);
     } else if (stats.addPotion(item) < 0) {
-      message("Brak miejsca na miksturę (1, 2, 3)");
+      message("No free potion slot (1, 2, 3)");
       return;
     }
 
@@ -495,7 +495,7 @@ public class PlayerScript extends EntityScript implements InputListener, GameEve
       e.fromShop = fromShop;
       e.questId = questId;
     });
-    message("Podniesiono: " + item.name());
+    message("Picked up: " + item.name());
   }
 
   private void drop(ItemDef item) {

@@ -55,8 +55,8 @@ public final class AdaptationPolicy {
     double scale = Math.min(MAX_SIZE_SCALE, profileScale * sizeGrowth);
     int minRooms = Math.max(8, (int) Math.round(base.minRooms() * scale));
     int maxRooms = Math.max(minRooms, (int) Math.round(base.maxRooms() * scale));
-    reasons.add(format("Piętro %d: rozmiar x%.2f, trudność x%.2f", floorNumber, sizeGrowth, difficultyGrowth));
-    reasons.add(format("Rozmiar x%.2f: %d-%d pokoi", scale, minRooms, maxRooms));
+    reasons.add(format("Floor %d: size x%.2f, difficulty x%.2f", floorNumber, sizeGrowth, difficultyGrowth));
+    reasons.add(format("Size x%.2f: %d-%d rooms", scale, minRooms, maxRooms));
 
     double linearity = clamp(1.25 * neg(s) + 0.6 * neg(e) - pos(e), 0, 1);
     double open = 1 - linearity;
@@ -69,7 +69,7 @@ public final class AdaptationPolicy {
     double noBosses = clamp(1 - 1.5 * pos(p), 0, 1);
     double deadEnds = clamp((e - 0.3) / 0.5, 0, 1) * noBosses;
     String shapeReason =
-        "Kształt: liniowość %.2f, pień %.2f, ścieżka krytyczna %.2f, odnogi w łańcuch %.0f%%, pętle %.2f/pokój";
+        "Shape: linearity %.2f, trunk %.2f, critical path %.2f, chained branches %.0f%%, loops %.2f/room";
     reasons.add(format(shapeReason, linearity, trunk, critical, 100 * chaining, loops.loopsPerRoom()));
 
     RoomMix mix = base.rooms();
@@ -81,8 +81,7 @@ public final class AdaptationPolicy {
     double collectible = mix.collectible() * Math.pow(2, 1.2 * e - 1.5 * pos(s));
     RoomMix rooms = mix.withShops(shops).withMinibosses(minibosses).withFillers(normal, puzzle, empty, collectible);
     reasons.add(format(
-        "Pokoje: sklepy %.1f, minibossy %.1f + %.0f%% ślepych końców, "
-            + "zagadki x%.2f, puste x%.2f, ze skarbem x%.2f",
+        "Rooms: shops %.1f, minibosses %.1f + %.0f%% of dead ends, " + "puzzles x%.2f, empty x%.2f, treasure x%.2f",
         shops, minibosses, 100 * deadEnds, puzzle / mix.puzzle(), empty / mix.empty(),
         collectible / mix.collectible()));
 
@@ -102,12 +101,13 @@ public final class AdaptationPolicy {
     if (c >= EVERY_ROOM_FIGHTS) {
       content = content.withEnemies(everyRoomFights(defaults.enemies()));
     }
-    String everyRoomReason = c >= EVERY_ROOM_FIGHTS ? ", wróg w każdym pokoju walki" : "";
-    reasons.add(format("Wrogowie: trudność x%.2f%s", difficulty, everyRoomReason));
-    reasons.add(format("Mikstury: %.0f%% pokoi, w tym leczenia %.0f%% + losowe", potions * 100, healing * 100));
+    String everyRoomReason = c >= EVERY_ROOM_FIGHTS ? ", an enemy in every combat room" : "";
+    reasons.add(format("Enemies: difficulty x%.2f%s", difficulty, everyRoomReason));
+    reasons.add(
+        format("Potions: %.0f%% of rooms, %.0f%% of them healing, plus random drops", potions * 100, healing * 100));
 
     QuestWeights quests = questWeights(c, e, p, s);
-    reasons.add(format("Questy: %.0f%% wolnych pokoi, do %d pokoi na quest; %s", questRatio * 100, bundleMax,
+    reasons.add(format("Quests: %.0f%% of free rooms, up to %d rooms per quest; %s", questRatio * 100, bundleMax,
         describe(quests)));
 
     return new Adaptation(profile, floor, content, quests, reasons);

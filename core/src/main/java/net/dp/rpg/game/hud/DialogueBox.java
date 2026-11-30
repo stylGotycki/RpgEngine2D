@@ -83,7 +83,7 @@ public class DialogueBox extends Table {
       choices[i].setColor(selected ? SELECTED : CHOICE);
     }
 
-    hint.setText(!dialogues.isTextComplete() ? "[[E] pomiń"
-        : options.isEmpty() ? "[[E] dalej" : "[[1-3] lub [[W/S] + [[E] wybierz");
+    hint.setText(
+        !dialogues.isTextComplete() ? "[[E] skip" : options.isEmpty() ? "[[E] next" : "[[1-3] or [[W/S] + [[E] choose");
   }
 }

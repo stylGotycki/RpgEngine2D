@@ -68,16 +68,16 @@ final class LevelQuestHooks implements QuestHooks {
         if (LevelBuilder.scriptOf(scene, player) instanceof PlayerScript playerScript) {
           playerScript.addSkillPoint();
         }
-        yield "darmowy punkt umiejętności (X)";
+        yield "a free skill point (X)";
       }
       case HEAL -> {
         HealthComponent health = scene.getComponentStorage(HealthComponent.class).getByEntity(player);
         health.addHealth(health.maxHealth);
         Engine.eventBus.publish(HealthChangeEvent.class, e -> e.currentHealth = health.health);
-        yield "pełne leczenie";
+        yield "full healing";
       }
     };
-    Engine.eventBus.publish(GameMessageEvent.class, e -> e.text = "Nagroda: " + text);
+    Engine.eventBus.publish(GameMessageEvent.class, e -> e.text = "Reward: " + text);
   }
 
   @Override
@@ -89,7 +89,7 @@ final class LevelQuestHooks implements QuestHooks {
           floor, room);
     }
     creator.dispose();
-    Engine.eventBus.publish(GameMessageEvent.class, e -> e.text = "Przeciwnicy wrócili. Spróbuj jeszcze raz!");
+    Engine.eventBus.publish(GameMessageEvent.class, e -> e.text = "The enemies are back. Try again!");
   }
 
   private ItemDef equipmentReward(Quest quest, Random random) {

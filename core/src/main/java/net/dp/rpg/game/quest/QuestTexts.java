@@ -18,13 +18,13 @@ public class QuestTexts {
 
   public String goal(QuestGoal goal) {
     return switch (goal.type()) {
-      case KILL -> "Zabij " + enemies.get(goal.target()).countOf(goal.count());
-      case COLLECT -> goal.count() == 1 ? "Znajdź: " + items.get(goal.target()).name()
-          : "Znajdź: " + items.get(goal.target()).name() + " x" + goal.count();
-      case REACH -> "Dotrzyj do najdalszej komnaty";
-      case CHALLENGE -> "Oczyść komnatę bez otrzymania obrażeń";
-      case TALK -> "Porozmawiaj z nieznajomym i odpowiedz mu właściwie";
-      case PUZZLE -> "Rozwiąż zagadkę komnaty";
+      case KILL -> "Kill " + enemies.get(goal.target()).countOf(goal.count());
+      case COLLECT -> goal.count() == 1 ? "Find: " + items.get(goal.target()).name()
+          : "Find: " + items.get(goal.target()).name() + " x" + goal.count();
+      case REACH -> "Reach the farthest chamber";
+      case CHALLENGE -> "Clear the chamber without taking damage";
+      case TALK -> "Talk to the stranger and answer him right";
+      case PUZZLE -> "Solve the puzzle of the chamber";
     };
   }
 
@@ -42,15 +42,19 @@ public class QuestTexts {
   public String offer(Quest quest) {
     QuestGoal first = quest.goals().get(0);
     String ask = switch (GoalType.valueOf(quest.template())) {
-      case KILL -> "W dalszych komnatach grasują " + enemies.get(first.target()).few() + ". " + goal(first)
-          + ", a dobrze ci zapłacę.";
-      case COLLECT -> "Zgubiłem tu coś cennego. " + goal(first) + " i przynieś mi.";
-      case REACH -> "Nikt nie wie, co jest w najdalszej komnacie. Sprawdzisz to dla mnie?";
-      case CHALLENGE -> "Pokaż, co potrafisz: oczyść komnatę dalej i nie daj się nawet drasnąć.";
-      case TALK -> "Dalej stoi ktoś dziwny i zadaje pytania. Odpowiedz mu, może się czegoś dowiesz.";
-      case PUZZLE -> "Dalej jest stara zagadka, której nikt nie rozwiązał. Spróbujesz?";
+      case KILL -> capitalized(enemies.get(first.target()).plural()) + " roam the chambers further on. " + goal(first)
+          + " and I will pay you well.";
+      case COLLECT -> "I lost something precious here. " + goal(first) + " and bring it to me.";
+      case REACH -> "Nobody knows what lies in the farthest chamber. Will you find out for me?";
+      case CHALLENGE -> "Show me what you can do: clear the next chamber without a single scratch.";
+      case TALK -> "Someone strange further on keeps asking questions. Answer him, you may learn something.";
+      case PUZZLE -> "Further on there is an old puzzle that nobody has solved. Will you try?";
     };
 
-    return ask + " Pomożesz?";
+    return ask + " Will you help?";
+  }
+
+  private static String capitalized(String text) {
+    return text.isEmpty() ? text : Character.toUpperCase(text.charAt(0)) + text.substring(1);
   }
 }

@@ -8,7 +8,7 @@ import com.badlogic.gdx.physics.box2d.CircleShape;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.utils.Disposable;
 import net.dp.rpg.engine.component.AttackComponent;
-import net.dp.rpg.engine.component.FractionComponent;
+import net.dp.rpg.engine.component.FactionComponent;
 import net.dp.rpg.engine.component.ScriptComponent;
 import net.dp.rpg.engine.component.SpriteComponent;
 import net.dp.rpg.engine.core.Scene;
@@ -56,7 +56,7 @@ public class SpellCreator implements Disposable {
     scene.createFixture(entityId, fixtureDef);
     scene.addComponent(entityId, new SpriteComponent(sprite, true));
     scene.addComponent(entityId, new AttackComponent(damage, knockback));
-    scene.addComponent(entityId, new FractionComponent(Fraction.PLAYER));
+    scene.addComponent(entityId, new FactionComponent(Faction.PLAYER));
     scene.addComponent(entityId, new ScriptComponent(new SpellScript(speed, direction)));
 
     return entityId;

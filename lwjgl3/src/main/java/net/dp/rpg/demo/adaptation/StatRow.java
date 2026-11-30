@@ -5,22 +5,22 @@ import net.dp.rpg.engine.adaptation.FloorStatistics;
 import net.dp.rpg.engine.quest.GoalType;
 
 enum StatRow {
-  ROOMS("Pokoje"),
-  CRITICAL("Na ścieżce krytycznej"),
-  DEAD_ENDS("Ślepe końce"),
-  LOOPS("Pętle"),
-  ENEMIES("Wrogowie"),
-  PER_ROOM("Wrogów na pokój"),
-  FIGHTING("Pokoje z wrogami"),
-  MINIBOSSES("Minibossy"),
-  SHOPS("Sklepy"),
-  PUZZLES("Zagadki"),
-  POTIONS("Mikstury"),
-  HEALING("w tym leczenia"),
-  QUESTS("Questy"),
-  FIGHT_QUESTS("  walki"),
-  EXPLORE_QUESTS("  eksploracji"),
-  THINK_QUESTS("  zagadek/rozmów");
+  ROOMS("Rooms"),
+  CRITICAL("On the critical path"),
+  DEAD_ENDS("Dead ends"),
+  LOOPS("Loops"),
+  ENEMIES("Enemies"),
+  PER_ROOM("Enemies per room"),
+  FIGHTING("Rooms with enemies"),
+  MINIBOSSES("Minibosses"),
+  SHOPS("Shops"),
+  PUZZLES("Puzzles"),
+  POTIONS("Potions"),
+  HEALING("of them healing"),
+  QUESTS("Quests"),
+  FIGHT_QUESTS("  combat"),
+  EXPLORE_QUESTS("  exploration"),
+  THINK_QUESTS("  puzzles/talks");
 
   private final String label;
 

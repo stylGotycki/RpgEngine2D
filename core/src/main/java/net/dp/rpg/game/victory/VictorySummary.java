@@ -9,9 +9,9 @@ import net.dp.rpg.engine.adaptation.PlayStyle;
 import net.dp.rpg.engine.adaptation.PlayerProfile;
 
 public final class VictorySummary {
-  public static final String TITLE = "[#FFD966]ZWYCIĘSTWO[]";
+  public static final String TITLE = "[#FFD966]VICTORY[]";
 
-  public static final String[] HEADER = {"Piętro", "Pokoje", "Wrogowie", "Zagadki", "Questy", "Obrażenia", "Czas"};
+  public static final String[] HEADER = {"Floor", "Rooms", "Enemies", "Puzzles", "Quests", "Damage", "Time"};
 
   private VictorySummary() {
   }
@@ -35,7 +35,7 @@ public final class VictorySummary {
       rows.add(row(String.valueOf(report.floor()), values, m.damageTaken(), m.seconds()));
     }
 
-    rows.add(row("[#FFD966]Razem[]", totals, damage, seconds));
+    rows.add(row("[#FFD966]Total[]", totals, damage, seconds));
     return rows;
   }
 
@@ -60,11 +60,11 @@ public final class VictorySummary {
   }
 
   public static String totalTime(List<FloorReport> reports) {
-    return "Łączny czas gry: " + time(totalSeconds(reports));
+    return "Total play time: " + time(totalSeconds(reports));
   }
 
   public static String profile(PlayerProfile profile) {
-    StringBuilder text = new StringBuilder("[#FFD966]Twój styl gry[]");
+    StringBuilder text = new StringBuilder("[#FFD966]Your play style[]");
 
     for (PlayStyle style : PlayStyle.values()) {
       text.append('\n').append(style.label()).append(": ")
@@ -75,11 +75,11 @@ public final class VictorySummary {
   }
 
   public static String logLine(String path) {
-    return "[#AAAAAA]Log sesji: " + path + "[]";
+    return "[#AAAAAA]Session log: " + path + "[]";
   }
 
   public static String hint() {
-    return "[#AAAAAA]Enter - wróć do menu[]";
+    return "[#AAAAAA]Enter - back to menu[]";
   }
 
   public static List<String> allText(List<FloorReport> reports, PlayerProfile profile, String logPath) {

@@ -13,7 +13,7 @@ import net.dp.rpg.game.event.GameMessageEvent;
 import net.dp.rpg.game.script.DoorScript;
 
 public class DoorManager implements GameEventListener {
-  public static final String SEALED_MESSAGE = "Nie ma odwrotu!";
+  public static final String SEALED_MESSAGE = "There is no way back!";
 
   private final IntMap<Array<DoorScript>> roomDoors = new IntMap<>();
   private final TileFloor floor;

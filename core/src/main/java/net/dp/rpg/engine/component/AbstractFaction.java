@@ -1,4 +1,4 @@
 package net.dp.rpg.engine.component;
 
-public interface AbstractFraction {
+public interface AbstractFaction {
 }

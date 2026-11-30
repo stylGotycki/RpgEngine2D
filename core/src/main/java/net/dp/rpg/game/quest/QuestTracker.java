@@ -81,7 +81,7 @@ public class QuestTracker implements GameEventListener {
     if (state != null) {
       state.pickups.add(pickup);
       if (state.status == QuestStatus.OFFERED) {
-        pickup.lock("Najpierw porozmawiaj z: " + state.giverName());
+        pickup.lock("First talk to: " + state.giverName());
       }
     }
   }
@@ -233,9 +233,9 @@ public class QuestTracker implements GameEventListener {
         state.giver.complete();
       }
       publish(state, QuestEventKind.COMPLETED, null);
-      message("Zadanie wykonane! Wróć do: " + state.giverName());
+      message("Quest complete! Return to: " + state.giverName());
     } else {
-      message("Cel wykonany: " + texts.goal(goal));
+      message("Goal done: " + texts.goal(goal));
       evaluate(state);
     }
   }
@@ -248,9 +248,9 @@ public class QuestTracker implements GameEventListener {
     QuestGoal talk = state.quest.goals().stream().filter(goal -> goal.type() == GoalType.TALK).findFirst().orElse(null);
 
     if (state.status == QuestStatus.OFFERED) {
-      state.talker.lock("Nie znam cię. Porozmawiaj najpierw z: " + state.giverName() + ".");
+      state.talker.lock("I do not know you. First talk to: " + state.giverName() + ".");
     } else if (talk != null && !state.available(talk)) {
-      state.talker.lock("Wróć, gdy będziesz miał coś dla mnie.");
+      state.talker.lock("Come back when you have something for me.");
     } else {
       state.talker.unlock();
     }
@@ -272,7 +272,7 @@ public class QuestTracker implements GameEventListener {
           lines.add("[[!] " + String.join(", ", goals));
         }
         case COMPLETED ->
-          lines.add("[#7FD36B][[X] " + texts.summary(state.quest) + " - wróć do: " + state.giverName() + "[]");
+          lines.add("[#7FD36B][[X] " + texts.summary(state.quest) + " - return to: " + state.giverName() + "[]");
         case REWARDED -> lines.add("[#A8A8A8][[X] " + texts.summary(state.quest) + "[]");
         default -> {
         }

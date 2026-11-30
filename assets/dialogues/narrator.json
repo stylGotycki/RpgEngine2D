@@ -1,21 +1,21 @@
 {
   "dialogues": [
     { "id": "narrator.floor-start", "start": "a", "nodes": {
-      "a": { "text": "Schodzisz w głąb lochu. Powietrze jest ciężkie od kurzu i starej magii.", "next": "b" },
-      "b": { "text": "Gdzieś na dole czeka {boss}. Lepiej się do tego przygotować." }
+      "a": { "text": "You descend deeper into the dungeon. The air is heavy with dust and old magic.", "next": "b" },
+      "b": { "text": "Somewhere below, {boss} is waiting. Better get ready for it." }
     } },
     { "id": "narrator.room.SHOP", "start": "a", "nodes": {
-      "a": { "text": "Ktoś rozłożył tu towary. Weźmiesz tylko jedną rzecz, więc wybieraj mądrze." }
+      "a": { "text": "Someone has laid out their wares here. You may take only one thing, so choose wisely." }
     } },
     { "id": "narrator.room.VAULT", "start": "a", "nodes": {
-      "a": { "text": "Skarbiec. Ktoś bardzo nie chciał, żeby to znaleziono." }
+      "a": { "text": "A vault. Someone really did not want this to be found." }
     } },
     { "id": "narrator.room.MINIBOSS", "start": "a", "nodes": {
-      "a": { "text": "Pajęczyny drgają. Coś dużego wyczuło twoje kroki." }
+      "a": { "text": "The cobwebs tremble. Something big has sensed your steps." }
     } },
     { "id": "narrator.room.BOSS", "start": "a", "nodes": {
-      "a": { "text": "Ziemia drży. {boss} wie, że tu jesteś.", "next": "b" },
-      "b": { "text": "Nie ma odwrotu." }
+      "a": { "text": "The ground shakes. {boss} knows you are here.", "next": "b" },
+      "b": { "text": "There is no way back." }
     } }
   ]
 }

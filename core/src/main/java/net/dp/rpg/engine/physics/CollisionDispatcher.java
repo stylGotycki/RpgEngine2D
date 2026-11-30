@@ -6,7 +6,7 @@ import com.badlogic.gdx.physics.box2d.ContactListener;
 import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.Manifold;
 import lombok.Setter;
-import net.dp.rpg.engine.component.FractionComponent;
+import net.dp.rpg.engine.component.FactionComponent;
 import net.dp.rpg.engine.component.ScriptComponent;
 import net.dp.rpg.engine.core.Scene;
 import net.dp.rpg.engine.system.CombatSystem;
@@ -55,10 +55,10 @@ public class CollisionDispatcher implements ContactListener {
     }
 
     if (begin) {
-      FractionComponent fractionA = scene.getComponent(entityA, FractionComponent.class);
-      FractionComponent fractionB = scene.getComponent(entityB, FractionComponent.class);
+      FactionComponent factionA = scene.getComponent(entityA, FactionComponent.class);
+      FactionComponent factionB = scene.getComponent(entityB, FactionComponent.class);
       if (entityA >= 0 && entityB >= 0
-          && (fractionA == null || fractionB == null || fractionA.fraction != fractionB.fraction)) {
+          && (factionA == null || factionB == null || factionA.faction != factionB.faction)) {
         short categoryA = fixtureA.getFilterData().categoryBits;
         short categoryB = fixtureB.getFilterData().categoryBits;
         if ((categoryA & attackMask) != 0 && (categoryB & bodyMask) != 0) {

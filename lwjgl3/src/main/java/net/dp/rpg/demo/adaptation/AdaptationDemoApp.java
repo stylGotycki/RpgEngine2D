@@ -178,9 +178,9 @@ public final class AdaptationDemoApp extends ApplicationAdapter {
     stats.setBackground(box(new Color(0.08f, 0.08f, 0.1f, 0.95f), 1, 1));
     stats.top().left().pad(14);
     stats.defaults().left().padRight(14);
-    stats.add(new Label("[#AAAAAA]średnio[]", labelStyle));
-    stats.add(new Label("[#AAAAAA]neutralny[]", labelStyle));
-    stats.add(new Label("[#AAAAAA]profil[]", labelStyle));
+    stats.add(new Label("[#AAAAAA]average[]", labelStyle));
+    stats.add(new Label("[#AAAAAA]neutral[]", labelStyle));
+    stats.add(new Label("[#AAAAAA]profile[]", labelStyle));
     stats.add(new Label("", labelStyle)).row();
     for (StatRow row : StatRow.values()) {
       stats.add(new Label(row.label(), labelStyle));
@@ -193,7 +193,7 @@ public final class AdaptationDemoApp extends ApplicationAdapter {
 
     status = new Label("", labelStyle);
     stats.add(status).colspan(4).padTop(10).row();
-    panel.add(new Label("[#AAAAAA]R / Shift+R - seed, TAB - piętro neutralne, ESC - wyjście[]", labelStyle)).colspan(3)
+    panel.add(new Label("[#AAAAAA]R / Shift+R - seed, TAB - neutral floor, ESC - exit[]", labelStyle)).colspan(3)
         .padTop(6);
 
     Table root = new Table();
@@ -231,14 +231,14 @@ public final class AdaptationDemoApp extends ApplicationAdapter {
     adaptation = policy.adapt(profile, archetype);
     values.forEach((style, label) -> label.setText(String.format(Locale.ROOT, "%+.2f", profile.get(style))));
 
-    StringBuilder text = new StringBuilder("[#FFD966]Decyzje polityki[]\n");
+    StringBuilder text = new StringBuilder("[#FFD966]Policy decisions[]\n");
     adaptation.reasons().forEach(reason -> text.append(reason).append('\n'));
     decisions.setText(text.toString().trim());
 
     paintPreview();
 
     if (sample) {
-      status.setText("[#AAAAAA]liczę " + SampleWorker.FLOORS + " pięter...[]");
+      status.setText("[#AAAAAA]sampling " + SampleWorker.FLOORS + " floors...[]");
       worker.sample(adaptation, neutralStats == null ? neutral : null, this::showStatistics);
     }
   }
@@ -258,7 +258,7 @@ public final class AdaptationDemoApp extends ApplicationAdapter {
       cells[2].setText(Math.abs(change) < 0.5 ? "[#777777]=[]"
           : String.format(Locale.ROOT, "[#%s]%+.0f%%[]", change > 0 ? "8CE68C" : "E07070", change));
     }
-    status.setText(String.format(Locale.ROOT, "[#AAAAAA]%d pięter, seedy %d..%d[]", adapted.floors(),
+    status.setText(String.format(Locale.ROOT, "[#AAAAAA]%d floors, seeds %d..%d[]", adapted.floors(),
         SampleWorker.FIRST_SEED, SampleWorker.FIRST_SEED + adapted.floors() - 1));
   }
 
@@ -273,8 +273,8 @@ public final class AdaptationDemoApp extends ApplicationAdapter {
     updateViewport(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 
     title.setText(String.format(Locale.ROOT,
-        "[#FFD966]ADAPTACJA - %s, seed %d[]\npodgląd: %s, %d pokoi, ścieżka krytyczna %d", archetype.id(), seed,
-        showNeutral ? "[#88CCFF]neutralny[]" : "ten profil", layout.graph().size(), layout.criticalLength()));
+        "[#FFD966]ADAPTATION - %s, seed %d[]\npreview: %s, %d rooms, critical path %d", archetype.id(), seed,
+        showNeutral ? "[#88CCFF]neutral[]" : "this profile", layout.graph().size(), layout.criticalLength()));
   }
 
   private void updateViewport(int width, int height) {

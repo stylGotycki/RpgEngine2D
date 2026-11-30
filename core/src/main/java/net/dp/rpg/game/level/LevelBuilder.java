@@ -288,8 +288,8 @@ public class LevelBuilder {
           case NPC -> {
             if (spot.tag().startsWith(ContentTags.TALKER_PREFIX)) {
               String dialogueId = spot.tag().substring(ContentTags.TALKER_PREFIX.length());
-              NpcScript talker = new NpcScript(NpcRole.TALK, TALKERS.getOrDefault(dialogueId, "Nieznajomy"), dialogueId,
-                  spot.questId());
+              NpcScript talker =
+                  new NpcScript(NpcRole.TALK, TALKERS.getOrDefault(dialogueId, "Stranger"), dialogueId, spot.questId());
               npcCreator.create(dialogueId.equals("talk.q.sentinel") ? "npc/villager" : "npc/sage", x, y, talker);
               quests.registerTalker(spot.questId(), talker);
             } else {
@@ -353,8 +353,9 @@ public class LevelBuilder {
     boolean lastFloor = session.adaptive().floor() >= AdaptiveSession.FLOORS;
     new HatchCreator(scene, atlas).create(x, y, player, lastFloor,
         () -> FloorTransition.descend(engine, scene, session, stats, player));
-    Engine.eventBus.publish(GameMessageEvent.class, e -> e.text =
-        lastFloor ? "Wyjście otwarte. Stań na włazie i naciśnij E." : "Właz otwarty. Stań na nim i naciśnij E.");
+    Engine.eventBus.publish(GameMessageEvent.class,
+        e -> e.text = lastFloor ? "The exit is open. Stand on the hatch and press E."
+            : "The hatch is open. Stand on it and press E.");
   }
 
   private NpcScript questGiver(ContentSpot spot, DialogueLibrary library) {
@@ -365,7 +366,7 @@ public class LevelBuilder {
   }
 
   private static final Map<String, String> TALKERS =
-      Map.of("talk.q.sentinel", "Strażnik", "talk.q.riddle", "Zagadkowy mędrzec");
+      Map.of("talk.q.sentinel", "Sentinel", "talk.q.riddle", "Riddling Sage");
 
   private void puzzleReward(Scene scene, TextureAtlas atlas, PuzzleScript puzzle) {
     if (puzzle.spec().questId() != null) {

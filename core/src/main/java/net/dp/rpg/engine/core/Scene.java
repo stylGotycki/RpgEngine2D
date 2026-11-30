@@ -24,8 +24,8 @@ import net.dp.rpg.engine.component.BoundingComponent;
 import net.dp.rpg.engine.component.CameraComponent;
 import net.dp.rpg.engine.component.Component;
 import net.dp.rpg.engine.component.ComponentStorage;
+import net.dp.rpg.engine.component.FactionComponent;
 import net.dp.rpg.engine.component.FollowComponent;
-import net.dp.rpg.engine.component.FractionComponent;
 import net.dp.rpg.engine.component.HealthComponent;
 import net.dp.rpg.engine.component.LightComponent;
 import net.dp.rpg.engine.component.MoveComponent;
@@ -110,7 +110,7 @@ public class Scene implements Disposable {
     componentStorages.add(new ComponentStorage<>(SpriteComponent.class));
     componentStorages.add(new ComponentStorage<>(AnimationComponent.class));
     componentStorages.add(new ComponentStorage<>(AttackComponent.class));
-    componentStorages.add(new ComponentStorage<>(FractionComponent.class));
+    componentStorages.add(new ComponentStorage<>(FactionComponent.class));
     componentStorages.add(new ComponentStorage<>(PeriodicAttackComponent.class));
 
     combatSystem = new CombatSystem(getComponentStorage(HealthComponent.class),

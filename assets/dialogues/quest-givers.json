@@ -1,43 +1,43 @@
 {
   "dialogues": [
     { "id": "giver.story.miner", "start": "story", "nodes": {
-      "story": { "speaker": "Stary górnik", "text": "Kiedyś kopaliśmy tu srebro. Potem z głębi wyszły pająki.", "next": "story2" },
-      "story2": { "speaker": "Stary górnik", "text": "Moi ludzie nie wrócili z dolnych korytarzy. Ja już nie mam siły, żeby ich szukać.", "next": "offer" },
-      "offer": { "speaker": "Stary górnik", "text": "{quest}", "choices": [
-        { "text": "Pomogę ci.", "action": "quest-accept", "next": "thanks" },
-        { "text": "Nie teraz.", "action": "quest-decline", "next": "refused" }
+      "story": { "speaker": "Old Miner", "text": "We used to dig silver here. Then the spiders came out of the depths.", "next": "story2" },
+      "story2": { "speaker": "Old Miner", "text": "My men never came back from the lower tunnels. I no longer have the strength to look for them.", "next": "offer" },
+      "offer": { "speaker": "Old Miner", "text": "{quest}", "choices": [
+        { "text": "I will help you.", "action": "quest-accept", "next": "thanks" },
+        { "text": "Not now.", "action": "quest-decline", "next": "refused" }
       ] },
-      "thanks": { "speaker": "Stary górnik", "text": "Niech ci kilof lekkim będzie. Wróć, gdy skończysz." },
-      "refused": { "speaker": "Stary górnik", "text": "Rozumiem. Gdybyś zmienił zdanie, będę tutaj." }
+      "thanks": { "speaker": "Old Miner", "text": "May your pickaxe be light. Come back when you are done." },
+      "refused": { "speaker": "Old Miner", "text": "I understand. If you change your mind, I will be here." }
     } },
     { "id": "giver.story.pilgrim", "start": "story", "nodes": {
-      "story": { "speaker": "Pielgrzym", "text": "Szedłem do świątyni na dole, ale drogę zagrodziły kości, które chodzą.", "next": "story2" },
-      "story2": { "speaker": "Pielgrzym", "text": "Nie jestem wojownikiem. Mam tylko modlitwy i parę monet, a modlitwy na nie nie działają.", "next": "offer" },
-      "offer": { "speaker": "Pielgrzym", "text": "{quest}", "choices": [
-        { "text": "Zajmę się tym.", "action": "quest-accept", "next": "thanks" },
-        { "text": "Radź sobie sam.", "action": "quest-decline", "next": "refused" }
+      "story": { "speaker": "Pilgrim", "text": "I was on my way to the temple below, but walking bones blocked the road.", "next": "story2" },
+      "story2": { "speaker": "Pilgrim", "text": "I am no warrior. All I have are prayers and a few coins, and prayers do not work on them.", "next": "offer" },
+      "offer": { "speaker": "Pilgrim", "text": "{quest}", "choices": [
+        { "text": "I will take care of it.", "action": "quest-accept", "next": "thanks" },
+        { "text": "Deal with it yourself.", "action": "quest-decline", "next": "refused" }
       ] },
-      "thanks": { "speaker": "Pielgrzym", "text": "Niech cię strzegą wszyscy święci. Czekam tutaj." },
-      "refused": { "speaker": "Pielgrzym", "text": "Pomodlę się, żebyś zmienił zdanie." }
+      "thanks": { "speaker": "Pilgrim", "text": "May all the saints watch over you. I will wait here." },
+      "refused": { "speaker": "Pilgrim", "text": "I will pray that you change your mind." }
     } },
     { "id": "giver.story.scholar", "start": "story", "nodes": {
-      "story": { "speaker": "Uczony", "text": "Badam te ruiny od lat. Każda komnata ma swoją tajemnicę.", "next": "story2" },
-      "story2": { "speaker": "Uczony", "text": "Brakuje mi tylko kogoś, kto nie boi się pobrudzić rąk. Albo miecza.", "next": "offer" },
-      "offer": { "speaker": "Uczony", "text": "{quest}", "choices": [
-        { "text": "Brzmi ciekawie.", "action": "quest-accept", "next": "thanks" },
-        { "text": "Może później.", "action": "quest-decline", "next": "refused" }
+      "story": { "speaker": "Scholar", "text": "I have studied these ruins for years. Every chamber has its own secret.", "next": "story2" },
+      "story2": { "speaker": "Scholar", "text": "All I lack is someone who is not afraid to get their hands dirty. Or their sword.", "next": "offer" },
+      "offer": { "speaker": "Scholar", "text": "{quest}", "choices": [
+        { "text": "Sounds interesting.", "action": "quest-accept", "next": "thanks" },
+        { "text": "Maybe later.", "action": "quest-decline", "next": "refused" }
       ] },
-      "thanks": { "speaker": "Uczony", "text": "Wspaniale! Zapiszę twoje imię w przypisach." },
-      "refused": { "speaker": "Uczony", "text": "Szkoda. Nauka poczeka, ruiny też." }
+      "thanks": { "speaker": "Scholar", "text": "Splendid! I will put your name in the footnotes." },
+      "refused": { "speaker": "Scholar", "text": "A pity. Science can wait, and so can the ruins." }
     } },
     { "id": "giver.waiting", "start": "a", "nodes": {
-      "a": { "speaker": "{name}", "text": "Jak ci idzie? {progress}" }
+      "a": { "speaker": "{name}", "text": "How is it going? {progress}" }
     } },
     { "id": "giver.done", "start": "a", "nodes": {
-      "a": { "speaker": "{name}", "text": "Udało ci się! Weź to, należy ci się.", "action": "quest-reward" }
+      "a": { "speaker": "{name}", "text": "You did it! Take this, you have earned it.", "action": "quest-reward" }
     } },
     { "id": "giver.finished", "start": "a", "nodes": {
-      "a": { "speaker": "{name}", "text": "Jeszcze raz dziękuję. Uważaj na siebie w dole." }
+      "a": { "speaker": "{name}", "text": "Thank you once again. Take care of yourself down there." }
     } }
   ]
 }

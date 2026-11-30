@@ -4,12 +4,12 @@ import java.util.EnumMap;
 import java.util.Map;
 
 public enum ProfilePreset {
-  NEUTRAL("Neutralny", 0, 0, 0, 0, 0),
-  FIGHTER("Wojownik", 0.9, -0.4, -0.3, -0.6, 0.3),
-  EXPLORER("Odkrywca", -0.3, 0.9, 0.2, 0, 0.1),
-  SOLVER("Zagadkowicz", -0.5, 0.2, 0.2, 0.9, 0),
-  NOVICE("Nowicjusz", -0.2, -0.3, -0.5, -0.2, -0.8),
-  VETERAN("Weteran", 0.3, 0.3, 0.3, 0.2, 0.9);
+  NEUTRAL("Neutral", 0, 0, 0, 0, 0),
+  FIGHTER("Fighter", 0.9, -0.4, -0.3, -0.6, 0.3),
+  EXPLORER("Explorer", -0.3, 0.9, 0.2, 0, 0.1),
+  SOLVER("Solver", -0.5, 0.2, 0.2, 0.9, 0),
+  NOVICE("Novice", -0.2, -0.3, -0.5, -0.2, -0.8),
+  VETERAN("Veteran", 0.3, 0.3, 0.3, 0.2, 0.9);
 
   private final String label;
 

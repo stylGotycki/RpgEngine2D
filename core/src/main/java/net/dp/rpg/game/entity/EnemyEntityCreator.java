@@ -13,7 +13,7 @@ import java.util.HashMap;
 import java.util.Map;
 import net.dp.rpg.engine.animation.AnimationSet;
 import net.dp.rpg.engine.component.AnimationComponent;
-import net.dp.rpg.engine.component.FractionComponent;
+import net.dp.rpg.engine.component.FactionComponent;
 import net.dp.rpg.engine.component.HealthComponent;
 import net.dp.rpg.engine.component.PeriodicAttackComponent;
 import net.dp.rpg.engine.component.ScriptComponent;
@@ -100,7 +100,7 @@ public class EnemyEntityCreator implements Disposable {
     scene.addComponent(entityId, new SpriteComponent(sprite, false));
     scene.addComponent(entityId, new AnimationComponent(animationSet));
     scene.addComponent(entityId, new PeriodicAttackComponent(enemy.damage(), KNOCKBACK, DAMAGE_DELAY));
-    scene.addComponent(entityId, new FractionComponent(Fraction.ENEMY));
+    scene.addComponent(entityId, new FactionComponent(Faction.ENEMY));
     EnemyScript enemyScript = switch (enemy.id()) {
       case "spider" -> new SpiderScript(player, enemy, floor, home, dialogues);
       case "skeleton" -> new SkeletonScript(player, enemy, floor, home, dialogues);

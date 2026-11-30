@@ -89,8 +89,8 @@ public class AdaptationOverlay extends Table {
   }
 
   static String heading(AdaptiveSession session) {
-    return "[#FFD966]ADAPTACJA - piętro " + session.floor() + "[]\n"
-        + "[#AAAAAA]profil, z którego powstało piętro; [#88CCFF]niebieski[] = gra na nim[]";
+    return "[#FFD966]ADAPTATION - floor " + session.floor() + "[]\n"
+        + "[#AAAAAA]profile this floor was generated from; [#88CCFF]blue[] = play on it so far[]";
   }
 
   static String[] cells(PlayStyle style, PlayerProfile current, PlayerProfile live) {
@@ -104,12 +104,12 @@ public class AdaptationOverlay extends Table {
     StringBuilder out = new StringBuilder();
 
     out.append("[#FFD966]Generator[]\n");
-    String roomsLine = "pokoje %d-%d, pętle/pokój %.2f, ścieżka %.2f\n";
+    String roomsLine = "rooms %d-%d, loops/room %.2f, critical path %.2f\n";
     out.append(String.format(Locale.ROOT, roomsLine, current.floor().minRooms(), current.floor().maxRooms(),
         current.floor().loops().loopsPerRoom(), current.floor().criticalShare()));
-    out.append(String.format(Locale.ROOT, "trudność x%.2f, mikstury %.0f%%\n", current.content().difficulty(),
+    out.append(String.format(Locale.ROOT, "difficulty x%.2f, potions %.0f%%\n", current.content().difficulty(),
         current.content().potionChance() * 100));
-    out.append("questy:");
+    out.append("quests:");
     for (GoalType type : GoalType.values()) {
       double weight = current.quests().of(type);
       if (weight > 0) {
@@ -120,18 +120,18 @@ public class AdaptationOverlay extends Table {
     current.reasons().forEach(reason -> out.append("[#AAAAAA]").append(reason).append("[]\n"));
 
     if (metrics != null) {
-      out.append("\n[#FFD966]To piętro[]\n");
-      out.append(String.format(Locale.ROOT, "pokoje %d/%d, wrogowie %d/%d, przedmioty %d/%d\n", metrics.roomsVisited(),
+      out.append("\n[#FFD966]This floor[]\n");
+      out.append(String.format(Locale.ROOT, "rooms %d/%d, enemies %d/%d, items %d/%d\n", metrics.roomsVisited(),
           metrics.roomsTotal(), metrics.enemiesKilled(), metrics.enemiesTotal(), metrics.itemsPicked(),
           metrics.itemsTotal()));
-      out.append(String.format(Locale.ROOT, "zagadki %d/%d, rozmowy %d dobrze / %d źle\n", metrics.puzzlesSolved(),
+      out.append(String.format(Locale.ROOT, "puzzles %d/%d, talks %d right / %d wrong\n", metrics.puzzlesSolved(),
           metrics.puzzlesTotal(), metrics.talkCorrect(), metrics.talkWrong()));
-      out.append(String.format(Locale.ROOT, "obrażenia %.0f, mikstury %d, questy %d/%d przyjęte, %d ukończone\n",
+      out.append(String.format(Locale.ROOT, "damage %.0f, potions %d, quests %d/%d accepted, %d completed\n",
           metrics.damageTaken(), metrics.potionsUsed(), metrics.accepted(), metrics.questsOffered(),
           metrics.questsCompleted()));
     }
 
-    out.append("\n[#AAAAAA]F5 - następne piętro z adaptacją, F3 - ukryj[]");
+    out.append("\n[#AAAAAA]F5 - next floor with adaptation, F3 - hide[]");
     return out.toString();
   }
 

@@ -48,7 +48,7 @@ public class HatchScript extends EntityScript implements GameEventListener {
 
     if (now && !inside) {
       Engine.eventBus.publish(GameMessageEvent.class,
-          e -> e.text = lastFloor ? "[E] Wyjdź z lochów" : "[E] Zejdź na następne piętro");
+          e -> e.text = lastFloor ? "[E] Leave the dungeon" : "[E] Go down to the next floor");
     }
     inside = now;
   }

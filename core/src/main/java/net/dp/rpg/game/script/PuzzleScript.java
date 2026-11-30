@@ -281,7 +281,7 @@ public class PuzzleScript extends EntityScript implements GameEventListener {
           case CORRECT -> flash(GOOD, 0.25f);
           case WRONG -> {
             flash(WRONG, 0.8f);
-            message("Zła kolejność. Stań na złotej płytce, aby zobaczyć nową sekwencję.");
+            message("Wrong order. Stand on the golden plate to see a new sequence.");
           }
           case SOLVED -> solve();
           default -> {
@@ -316,7 +316,7 @@ public class PuzzleScript extends EntityScript implements GameEventListener {
   private void solve() {
     solved = true;
     flash(GOOD, 1f);
-    message("Zagadka rozwiązana!");
+    message("Puzzle solved!");
     Engine.eventBus.publish(PuzzleSolvedEvent.class, e -> {
       e.kind = spec.kind();
       e.questId = spec.questId();
@@ -382,9 +382,9 @@ public class PuzzleScript extends EntityScript implements GameEventListener {
 
   private String hint() {
     return switch (spec.kind()) {
-      case CIRCUIT -> "Stań na elemencie i naciśnij E, aby go obrócić. Połącz kryształy mocą.";
-      case TOGGLE -> "Każdy krok przełącza płytkę. Zapal wszystkie. Czerwona płytka resetuje.";
-      case SEQUENCE -> "Stań na złotej płytce, zapamiętaj kolejność i powtórz ją.";
+      case CIRCUIT -> "Stand on a piece and press E to rotate it. Connect the crystals with power.";
+      case TOGGLE -> "Every step flips a plate. Light them all. The red plate resets the board.";
+      case SEQUENCE -> "Stand on the golden plate, remember the order and repeat it.";
     };
   }
 

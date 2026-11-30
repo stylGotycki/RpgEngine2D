@@ -1,11 +1,11 @@
 package net.dp.rpg.engine.adaptation;
 
 public enum PlayStyle {
-  COMBAT("Walka"),
-  EXPLORATION("Eksploracja"),
-  CAUTION("Ostrożność"),
-  PUZZLES("Zagadki"),
-  SKILL("Umiejętność");
+  COMBAT("Combat"),
+  EXPLORATION("Exploration"),
+  CAUTION("Caution"),
+  PUZZLES("Puzzles"),
+  SKILL("Skill");
 
   private final String label;
 

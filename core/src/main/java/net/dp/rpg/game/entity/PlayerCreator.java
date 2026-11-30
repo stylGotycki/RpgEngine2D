@@ -14,7 +14,7 @@ import com.badlogic.gdx.physics.box2d.PolygonShape;
 import com.badlogic.gdx.utils.Disposable;
 import net.dp.rpg.engine.animation.AnimationSet;
 import net.dp.rpg.engine.component.AttackComponent;
-import net.dp.rpg.engine.component.FractionComponent;
+import net.dp.rpg.engine.component.FactionComponent;
 import net.dp.rpg.engine.component.HealthComponent;
 import net.dp.rpg.engine.component.MultiAnimationComponent;
 import net.dp.rpg.engine.component.MultiSpriteComponent;
@@ -127,7 +127,7 @@ public class PlayerCreator extends EntityCreator implements Disposable {
 
     scene.addComponent(entityId, new HealthComponent(health, health, afterDamageInvincibility));
     scene.addComponent(entityId, new AttackComponent(damage, knockback));
-    scene.addComponent(entityId, new FractionComponent(Fraction.PLAYER));
+    scene.addComponent(entityId, new FactionComponent(Faction.PLAYER));
     scene.addComponent(entityId, spriteComponent);
 
     MultiAnimationComponent animationComponent = new MultiAnimationComponent();

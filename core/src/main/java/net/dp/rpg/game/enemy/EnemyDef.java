@@ -1,9 +1,9 @@
 package net.dp.rpg.game.enemy;
 
-public record EnemyDef(String id, String name, String few, String many, float health, float damage, float acceleration,
+public record EnemyDef(String id, String name, String plural, float health, float damage, float acceleration,
     float size, String sprite, float frameTime, float spriteScale, boolean boss) {
   public String countOf(int count) {
-    return count + " " + PolishPlural.choose(count, name.toLowerCase(), few, many);
+    return count + " " + (count == 1 ? name.toLowerCase() : plural);
   }
 
   public EnemyDef {
