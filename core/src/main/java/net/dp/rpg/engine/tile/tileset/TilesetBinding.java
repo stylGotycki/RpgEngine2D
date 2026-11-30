@@ -5,12 +5,11 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import net.dp.rpg.engine.tile.exception.InvalidTilesetException;
 
 public record TilesetBinding(Map<String, List<Integer>> localIdsByTypeId) {
   public TilesetBinding {
     if (localIdsByTypeId == null || localIdsByTypeId.isEmpty()) {
-      throw new InvalidTilesetException("Tileset binding must not be empty");
+      throw new IllegalArgumentException("Tileset binding must not be empty");
     }
 
     localIdsByTypeId = deepCopy(localIdsByTypeId);
@@ -64,7 +63,7 @@ public record TilesetBinding(Map<String, List<Integer>> localIdsByTypeId) {
     List<Integer> variants = localIdsByTypeId.get(tileTypeId);
 
     if (variants == null) {
-      throw new InvalidTilesetException("Tileset binding has no entry for tile type: " + tileTypeId);
+      throw new IllegalArgumentException("Tileset binding has no entry for tile type: " + tileTypeId);
     }
 
     return variants;
@@ -86,11 +85,11 @@ public record TilesetBinding(Map<String, List<Integer>> localIdsByTypeId) {
 
     source.forEach((typeId, localIds) -> {
       if (typeId == null || typeId.isBlank()) {
-        throw InvalidTilesetException.blankField("Bound tile type id");
+        throw new IllegalArgumentException("Bound tile type id must not be blank");
       }
 
       if (localIds == null || localIds.isEmpty()) {
-        throw new InvalidTilesetException("Tile type '%s' has no local ids bound".formatted(typeId));
+        throw new IllegalArgumentException("Tile type '%s' has no local ids bound".formatted(typeId));
       }
 
       result.put(typeId, List.copyOf(localIds));

@@ -3,7 +3,6 @@ package net.dp.rpg.engine.tile.tileset;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import net.dp.rpg.engine.tile.exception.InvalidTilesetException;
 
 public record TilesetDefinition(String id, String sourcePath, String imagePath, int tileWidth, int tileHeight,
     int columns, int tileCount, int spacing, int margin, TilesetBinding binding, Map<String, Object> properties) {
@@ -19,7 +18,7 @@ public record TilesetDefinition(String id, String sourcePath, String imagePath, 
     requireNonNegative("Tileset margin", margin);
 
     if (binding == null) {
-      throw new InvalidTilesetException("Tileset binding must not be null: " + id);
+      throw new IllegalArgumentException("Tileset binding must not be null: " + id);
     }
 
     validateBindingRange(id, tileCount, binding);
@@ -59,7 +58,8 @@ public record TilesetDefinition(String id, String sourcePath, String imagePath, 
   private static void validateBindingRange(String id, int tileCount, TilesetBinding binding) {
     binding.localIdsByTypeId().forEach((typeId, localIds) -> localIds.forEach(localId -> {
       if (localId >= tileCount) {
-        throw InvalidTilesetException.localIdOutOfRange(id, typeId, localId, tileCount);
+        throw new IllegalArgumentException("Tileset '%s' binds type '%s' to local id %d, but holds only %d tiles"
+            .formatted(id, typeId, localId, tileCount));
       }
     }));
   }
@@ -74,19 +74,19 @@ public record TilesetDefinition(String id, String sourcePath, String imagePath, 
 
   private static void requireText(String field, String value) {
     if (value == null || value.isBlank()) {
-      throw InvalidTilesetException.blankField(field);
+      throw new IllegalArgumentException(field + " must not be blank");
     }
   }
 
   private static void requirePositive(String field, int value) {
     if (value <= 0) {
-      throw InvalidTilesetException.nonPositive(field, value);
+      throw new IllegalArgumentException("%s must be greater than zero, got %d".formatted(field, value));
     }
   }
 
   private static void requireNonNegative(String field, int value) {
     if (value < 0) {
-      throw new InvalidTilesetException("%s must not be negative, got %d".formatted(field, value));
+      throw new IllegalArgumentException("%s must not be negative, got %d".formatted(field, value));
     }
   }
 }

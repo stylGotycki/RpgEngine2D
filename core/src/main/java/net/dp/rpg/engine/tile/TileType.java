@@ -2,25 +2,24 @@ package net.dp.rpg.engine.tile;
 
 import java.util.Map;
 import java.util.Set;
-import net.dp.rpg.engine.tile.exception.InvalidTileDefinitionException;
 
 public record TileType(String id, TileRole role, TileLayerKind layer, boolean walkable, boolean blocksSight,
     double defaultWeight, Set<String> tags, Map<String, Object> properties) {
   public TileType {
     if (id == null || id.isBlank()) {
-      throw InvalidTileDefinitionException.blankField("Tile type id");
+      throw new IllegalArgumentException("Tile type id must not be blank");
     }
 
     if (role == null) {
-      throw InvalidTileDefinitionException.blankField("Tile role of " + id);
+      throw new IllegalArgumentException("Tile role of " + id + " must not be blank");
     }
 
     if (layer == null) {
-      throw InvalidTileDefinitionException.blankField("Tile layer of " + id);
+      throw new IllegalArgumentException("Tile layer of " + id + " must not be blank");
     }
 
     if (!Double.isFinite(defaultWeight) || defaultWeight <= 0.0) {
-      throw new InvalidTileDefinitionException(
+      throw new IllegalArgumentException(
           "Tile weight must be finite and greater than zero: %s = %s".formatted(id, defaultWeight));
     }
 

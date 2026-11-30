@@ -1,7 +1,6 @@
 package net.dp.rpg.engine.tile;
 
 import java.util.Locale;
-import net.dp.rpg.engine.tile.exception.InvalidTileDefinitionException;
 
 public enum TileRole {
   FLOOR(true),
@@ -31,7 +30,7 @@ public enum TileRole {
     try {
       return valueOf(value.trim().toUpperCase(Locale.ROOT));
     } catch (IllegalArgumentException exception) {
-      throw InvalidTileDefinitionException.unknownEnumValue("tile role", value, exception);
+      throw new IllegalArgumentException("Unknown tile role: '%s'".formatted(value), exception);
     }
   }
 }

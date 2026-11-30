@@ -5,7 +5,6 @@ import java.util.Collection;
 import java.util.List;
 import java.util.function.Function;
 import net.dp.rpg.engine.floor.type.RoomType;
-import net.dp.rpg.engine.interior.exception.InvalidCorpusException;
 import net.dp.rpg.engine.tile.TileMapData;
 import net.dp.rpg.engine.tile.TileTypeRegistry;
 
@@ -65,7 +64,7 @@ public final class RoomCorpus {
     }
 
     if (issues.stream().anyMatch(CorpusIssue::isError)) {
-      throw new InvalidCorpusException(motif, issues);
+      throw new IllegalArgumentException(CorpusIssue.describeErrors(motif, issues));
     }
 
     return new RoomCorpus(motif, samples, issues);

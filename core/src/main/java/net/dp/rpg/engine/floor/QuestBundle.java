@@ -2,6 +2,7 @@ package net.dp.rpg.engine.floor;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.NoSuchElementException;
 import net.dp.rpg.engine.floor.graph.RoomNode;
 
 public record QuestBundle(String id, List<RoomNode> rooms) {
@@ -18,7 +19,8 @@ public record QuestBundle(String id, List<RoomNode> rooms) {
   }
 
   public RoomNode entrance() {
-    return rooms.stream().min(Comparator.comparingInt(RoomNode::depth)).orElseThrow();
+    return rooms.stream().min(Comparator.comparingInt(RoomNode::depth))
+        .orElseThrow(() -> new NoSuchElementException("Quest bundle has no rooms"));
   }
 
   public boolean contains(RoomNode room) {

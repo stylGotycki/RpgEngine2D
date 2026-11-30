@@ -27,7 +27,6 @@ import net.dp.rpg.engine.tile.TileMapData;
 import net.dp.rpg.engine.tile.TileSystem;
 import net.dp.rpg.engine.tile.debug.GdxTileLogger;
 import net.dp.rpg.engine.tile.debug.TileLogger;
-import net.dp.rpg.engine.tile.exception.TileException;
 import net.dp.rpg.engine.tile.render.TileMapRenderer;
 
 public final class FloorInteriorDemoApp extends ApplicationAdapter {
@@ -321,7 +320,7 @@ public final class FloorInteriorDemoApp extends ApplicationAdapter {
     try {
       tiles.exportMap(map, PlaceholderMotif.TILESET_ID, path);
       logger.log("Exported TMX to " + path);
-    } catch (TileException exception) {
+    } catch (RuntimeException exception) {
       logger.log("Export failed: " + exception.getMessage());
     }
   }

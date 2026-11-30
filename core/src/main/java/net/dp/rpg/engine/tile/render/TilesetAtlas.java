@@ -5,7 +5,6 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.utils.Disposable;
 import lombok.Getter;
-import net.dp.rpg.engine.tile.exception.InvalidTilesetException;
 import net.dp.rpg.engine.tile.tileset.TilesetDefinition;
 
 public final class TilesetAtlas implements Disposable {
@@ -45,7 +44,7 @@ public final class TilesetAtlas implements Disposable {
 
   public TextureRegion region(int localId) {
     if (localId < 0 || localId >= regionsByLocalId.length) {
-      throw new InvalidTilesetException("Local tile id %d is outside tileset '%s' holding %d tiles".formatted(localId,
+      throw new IllegalArgumentException("Local tile id %d is outside tileset '%s' holding %d tiles".formatted(localId,
           definition.id(), regionsByLocalId.length));
     }
 
@@ -71,7 +70,7 @@ public final class TilesetAtlas implements Disposable {
     int expectedHeight = definition.expectedImageHeight();
 
     if (texture.getWidth() != expectedWidth || texture.getHeight() != expectedHeight) {
-      throw new InvalidTilesetException(
+      throw new IllegalArgumentException(
           "Tileset '%s' image is %dx%d, expected %dx%d for %d tiles of %dx%d in %d columns".formatted(definition.id(),
               texture.getWidth(), texture.getHeight(), expectedWidth, expectedHeight, definition.tileCount(),
               definition.tileWidth(), definition.tileHeight(), definition.columns()));

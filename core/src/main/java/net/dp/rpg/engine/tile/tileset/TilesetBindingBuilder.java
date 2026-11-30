@@ -6,7 +6,6 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import net.dp.rpg.engine.tile.exception.InvalidTilesetException;
 
 public final class TilesetBindingBuilder {
   private final Map<String, List<Integer>> localIdsByTypeId = new LinkedHashMap<>();
@@ -15,15 +14,15 @@ public final class TilesetBindingBuilder {
 
   public TilesetBindingBuilder bind(String tileTypeId, int localId) {
     if (tileTypeId == null || tileTypeId.isBlank()) {
-      throw InvalidTilesetException.blankField("Bound tile type id");
+      throw new IllegalArgumentException("Bound tile type id must not be blank");
     }
 
     if (localId < 0) {
-      throw new InvalidTilesetException("Local tile id must not be negative: " + localId);
+      throw new IllegalArgumentException("Local tile id must not be negative: " + localId);
     }
 
     if (!usedLocalIds.add(localId)) {
-      throw new InvalidTilesetException("Local tile id %d is bound twice".formatted(localId));
+      throw new IllegalArgumentException("Local tile id %d is bound twice".formatted(localId));
     }
 
     localIdsByTypeId.computeIfAbsent(tileTypeId, key -> new ArrayList<>()).add(localId);

@@ -9,7 +9,6 @@ import net.dp.rpg.engine.tile.TileLayerKind;
 import net.dp.rpg.engine.tile.TileMapData;
 import net.dp.rpg.engine.tile.TileMapObject;
 import net.dp.rpg.engine.tile.TileTypeRegistry;
-import net.dp.rpg.engine.tile.exception.InvalidTiledFormatException;
 import net.dp.rpg.engine.tile.tileset.TilesetDefinition;
 import net.dp.rpg.engine.tile.tileset.TilesetManager;
 
@@ -37,17 +36,18 @@ public final class TmxMapParser {
 
   public TileMapData parse(Element root, String sourcePath) {
     if (root == null) {
-      throw new InvalidTiledFormatException("Map document must not be null: " + sourcePath);
+      throw new IllegalArgumentException("Map document must not be null: " + sourcePath);
     }
 
     if (!ROOT_ELEMENT.equals(root.getName())) {
-      throw InvalidTiledFormatException.unexpectedRoot(ROOT_ELEMENT, root.getName(), sourcePath);
+      throw new IllegalArgumentException(
+          "Expected <%s> root element but found <%s> in %s".formatted(ROOT_ELEMENT, root.getName(), sourcePath));
     }
 
     String orientation = root.getAttribute("orientation", "orthogonal");
 
     if (!"orthogonal".equals(orientation)) {
-      throw new InvalidTiledFormatException(
+      throw new IllegalArgumentException(
           "Only orthogonal maps are supported, got '%s' in %s".formatted(orientation, sourcePath));
     }
 
@@ -65,7 +65,7 @@ public final class TmxMapParser {
     }
 
     if (layers.isEmpty()) {
-      throw new InvalidTiledFormatException("Map has no tile layers: " + sourcePath);
+      throw new IllegalArgumentException("Map has no tile layers: " + sourcePath);
     }
 
     List<TileMapObject> objects = parseObjects(root, tileWidth, tileHeight, height);
@@ -81,8 +81,7 @@ public final class TmxMapParser {
       String source = reference.getAttribute("source", null);
 
       if (source == null || source.isBlank()) {
-        throw new InvalidTiledFormatException(
-            "Embedded tilesets are not supported, use an external TSX in " + sourcePath);
+        throw new IllegalArgumentException("Embedded tilesets are not supported, use an external TSX in " + sourcePath);
       }
 
       TilesetDefinition tileset = tilesetManager.load(TiledPaths.resolveSibling(sourcePath, source));
@@ -101,7 +100,7 @@ public final class TmxMapParser {
     Element data = source.getChildByName("data");
 
     if (data == null) {
-      throw InvalidTiledFormatException.missingElement("data", sourcePath);
+      throw new IllegalArgumentException("Missing <data> element in %s".formatted(sourcePath));
     }
 
     int[] gids = TiledGids.decode(data.getAttribute("encoding", null), data.getAttribute("compression", null),

@@ -4,7 +4,6 @@ import java.util.Arrays;
 import java.util.Map;
 import java.util.TreeMap;
 import net.dp.rpg.engine.tile.TileTypeRegistry;
-import net.dp.rpg.engine.tile.exception.InvalidTiledFormatException;
 import net.dp.rpg.engine.tile.tileset.TilesetDefinition;
 
 public final class GidResolverBuilder {
@@ -27,7 +26,7 @@ public final class GidResolverBuilder {
 
   public GidResolver build() {
     if (runtimeIdByGid.isEmpty()) {
-      throw new InvalidTiledFormatException("Map references no usable tileset");
+      throw new IllegalArgumentException("Map references no usable tileset");
     }
 
     int maxGid = ((TreeMap<Integer, Integer>) runtimeIdByGid).lastKey();

@@ -27,7 +27,6 @@ import net.dp.rpg.engine.tile.TileMapData;
 import net.dp.rpg.engine.tile.TileSystem;
 import net.dp.rpg.engine.tile.debug.GdxTileLogger;
 import net.dp.rpg.engine.tile.debug.TileLogger;
-import net.dp.rpg.engine.tile.exception.TileException;
 import net.dp.rpg.engine.tile.render.TileMapRenderer;
 import net.dp.rpg.engine.tile.room.RoomGeometry;
 
@@ -377,7 +376,7 @@ public final class FloorDemoApp extends ApplicationAdapter {
       tiles.exportMap(map, tilesetIds.get(0), "export/floor-%s-%d.tmx".formatted(archetype.id(), seed));
 
       logger.log("Exported TMX for seed " + seed);
-    } catch (TileException exception) {
+    } catch (RuntimeException exception) {
       logger.log("Export failed: " + exception.getMessage());
     }
   }

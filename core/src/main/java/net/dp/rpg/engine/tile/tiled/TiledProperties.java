@@ -7,7 +7,6 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
-import net.dp.rpg.engine.tile.exception.InvalidTiledFormatException;
 
 public final class TiledProperties {
   public static final String TILE_ID = "tileId";
@@ -48,11 +47,11 @@ public final class TiledProperties {
       String name = property.getAttribute("name", null);
 
       if (name == null || name.isBlank()) {
-        throw new InvalidTiledFormatException("Tiled property without a name");
+        throw new IllegalArgumentException("Tiled property without a name");
       }
 
       if (values.containsKey(name)) {
-        throw new InvalidTiledFormatException("Duplicate Tiled property: " + name);
+        throw new IllegalArgumentException("Duplicate Tiled property: " + name);
       }
 
       values.put(name, parseValue(name, property));
@@ -73,7 +72,7 @@ public final class TiledProperties {
     }
 
     if (!(value instanceof String text)) {
-      throw InvalidTiledFormatException.wrongPropertyType(name, "a string", value);
+      throw wrongPropertyType(name, "a string", value);
     }
 
     return text;
@@ -83,7 +82,7 @@ public final class TiledProperties {
     String value = getString(name);
 
     if (value == null || value.isBlank()) {
-      throw new InvalidTiledFormatException("%s has no required '%s' property".formatted(context, name));
+      throw new IllegalArgumentException("%s has no required '%s' property".formatted(context, name));
     }
 
     return value;
@@ -97,7 +96,7 @@ public final class TiledProperties {
     }
 
     if (!(value instanceof Boolean flag)) {
-      throw InvalidTiledFormatException.wrongPropertyType(name, "a boolean", value);
+      throw wrongPropertyType(name, "a boolean", value);
     }
 
     return flag;
@@ -111,7 +110,7 @@ public final class TiledProperties {
     }
 
     if (!(value instanceof Number number)) {
-      throw InvalidTiledFormatException.wrongPropertyType(name, "a number", value);
+      throw wrongPropertyType(name, "a number", value);
     }
 
     return number.doubleValue();
@@ -147,7 +146,7 @@ public final class TiledProperties {
         default -> raw;
       };
     } catch (NumberFormatException exception) {
-      throw new InvalidTiledFormatException("Invalid value of property '%s': %s".formatted(name, raw), exception);
+      throw new IllegalArgumentException("Invalid value of property '%s': %s".formatted(name, raw), exception);
     }
   }
 
@@ -184,6 +183,11 @@ public final class TiledProperties {
       return false;
     }
 
-    throw new InvalidTiledFormatException("Invalid boolean value of property '%s': %s".formatted(name, raw));
+    throw new IllegalArgumentException("Invalid boolean value of property '%s': %s".formatted(name, raw));
+  }
+
+  private static IllegalArgumentException wrongPropertyType(String name, String expected, Object value) {
+    return new IllegalArgumentException("Property '%s' must be %s, got %s".formatted(name, expected,
+        value == null ? "nothing" : value.getClass().getSimpleName()));
   }
 }

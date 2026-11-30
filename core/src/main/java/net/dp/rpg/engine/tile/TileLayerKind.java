@@ -1,7 +1,6 @@
 package net.dp.rpg.engine.tile;
 
 import java.util.Locale;
-import net.dp.rpg.engine.tile.exception.InvalidTileDefinitionException;
 
 public enum TileLayerKind {
   GROUND,
@@ -16,7 +15,7 @@ public enum TileLayerKind {
     try {
       return valueOf(value.trim().toUpperCase(Locale.ROOT));
     } catch (IllegalArgumentException exception) {
-      throw InvalidTileDefinitionException.unknownEnumValue("tile layer kind", value, exception);
+      throw new IllegalArgumentException("Unknown tile layer kind: '%s'".formatted(value), exception);
     }
   }
 }

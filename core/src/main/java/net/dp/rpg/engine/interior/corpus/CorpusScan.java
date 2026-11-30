@@ -18,7 +18,6 @@ import net.dp.rpg.engine.tile.TileMapObject;
 import net.dp.rpg.engine.tile.TileRole;
 import net.dp.rpg.engine.tile.TileType;
 import net.dp.rpg.engine.tile.TileTypeRegistry;
-import net.dp.rpg.engine.tile.exception.InvalidRoomShapeException;
 import net.dp.rpg.engine.tile.room.RoomEdge;
 import net.dp.rpg.engine.tile.room.RoomShape;
 import net.dp.rpg.engine.tile.tiled.TiledAxis;
@@ -84,7 +83,7 @@ final class CorpusScan {
 
     try {
       shape = RoomShapes.of(map);
-    } catch (InvalidRoomShapeException exception) {
+    } catch (IllegalArgumentException exception) {
       issues.add(CorpusIssue.error(source, exception.getMessage()));
 
       return null;

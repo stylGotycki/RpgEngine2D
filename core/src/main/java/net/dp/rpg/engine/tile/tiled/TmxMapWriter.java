@@ -8,7 +8,6 @@ import net.dp.rpg.engine.tile.TileLayer;
 import net.dp.rpg.engine.tile.TileMapData;
 import net.dp.rpg.engine.tile.TileMapObject;
 import net.dp.rpg.engine.tile.TileTypeRegistry;
-import net.dp.rpg.engine.tile.exception.TilesetCoverageException;
 import net.dp.rpg.engine.tile.tileset.TilesetBinding;
 import net.dp.rpg.engine.tile.tileset.TilesetDefinition;
 
@@ -71,7 +70,8 @@ public final class TmxMapWriter {
     }
 
     if (!missing.isEmpty()) {
-      throw new TilesetCoverageException(tileset.id(), missing);
+      throw new IllegalStateException(
+          "Tileset '%s' does not cover %d tile type(s): %s".formatted(tileset.id(), missing.size(), missing));
     }
   }
 

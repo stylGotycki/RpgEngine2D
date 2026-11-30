@@ -4,11 +4,13 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
+import java.util.Objects;
 import java.util.Optional;
-import net.dp.rpg.engine.tile.exception.TileTypeConflictException;
-import net.dp.rpg.engine.tile.exception.UnknownTileTypeException;
+import java.util.Set;
 
 public final class TileTypeRegistry {
   public static final int UNKNOWN_RUNTIME_ID = -1;
@@ -29,10 +31,12 @@ public final class TileTypeRegistry {
 
       if (!existingType.equals(type)) {
         if (existingType.properties().equals(type.properties())) {
-          throw new TileTypeConflictException(type.id(), existingType, type);
+          throw new IllegalStateException(
+              "Tile type '%s' is already registered with different data.%n  existing: %s%n  new:      %s"
+                  .formatted(type.id(), existingType, type));
         }
 
-        throw TileTypeConflictException.ofProperties(type.id(), existingType.properties(), type.properties());
+        throw new IllegalStateException(describeConflict(type.id(), existingType.properties(), type.properties()));
       }
 
       return existingRuntimeId;
@@ -56,7 +60,8 @@ public final class TileTypeRegistry {
 
   public TileType require(int runtimeId) {
     if (runtimeId < 0 || runtimeId >= types.size()) {
-      throw UnknownTileTypeException.byRuntimeId(runtimeId, types.size());
+      throw new NoSuchElementException(
+          "Unknown tile runtime id %d, registry holds %d types".formatted(runtimeId, types.size()));
     }
 
     return types.get(runtimeId);
@@ -70,7 +75,8 @@ public final class TileTypeRegistry {
     Integer runtimeId = runtimeIdById.get(id);
 
     if (runtimeId == null) {
-      throw UnknownTileTypeException.byId(id, runtimeIdById.keySet());
+      throw new NoSuchElementException(
+          "Unknown tile type id '%s', registered: %s".formatted(id, runtimeIdById.keySet()));
     }
 
     return runtimeId;
@@ -112,5 +118,26 @@ public final class TileTypeRegistry {
 
   public int size() {
     return types.size();
+  }
+
+  private static String describeConflict(String id, Map<String, Object> existing, Map<String, Object> candidate) {
+    Set<String> keys = new LinkedHashSet<>(existing.keySet());
+    keys.addAll(candidate.keySet());
+    StringBuilder differences = new StringBuilder();
+
+    for (String key : keys) {
+      Object left = existing.get(key);
+      Object right = candidate.get(key);
+
+      if (!Objects.equals(left, right)) {
+        differences.append("%n  %s: %s vs %s".formatted(key, describeValue(left), describeValue(right)));
+      }
+    }
+
+    return "Tile type '%s' is declared differently by two tilesets:%s".formatted(id, differences);
+  }
+
+  private static String describeValue(Object value) {
+    return value == null ? "<absent>" : value.toString();
   }
 }

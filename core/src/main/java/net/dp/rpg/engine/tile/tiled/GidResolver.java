@@ -2,7 +2,6 @@ package net.dp.rpg.engine.tile.tiled;
 
 import net.dp.rpg.engine.tile.TileGrid;
 import net.dp.rpg.engine.tile.TileTypeRegistry;
-import net.dp.rpg.engine.tile.exception.InvalidTiledFormatException;
 
 public final class GidResolver {
   static final int UNMAPPED = Integer.MIN_VALUE;
@@ -23,7 +22,7 @@ public final class GidResolver {
     }
 
     if (gid < 0 || gid >= runtimeIdByGid.length || runtimeIdByGid[gid] == UNMAPPED) {
-      throw new InvalidTiledFormatException(
+      throw new IllegalArgumentException(
           "%s uses global tile id %d, which no loaded tileset binds".formatted(context, gid));
     }
 

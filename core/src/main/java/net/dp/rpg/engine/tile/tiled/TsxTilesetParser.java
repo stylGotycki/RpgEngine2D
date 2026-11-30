@@ -6,7 +6,6 @@ import java.util.List;
 import net.dp.rpg.engine.tile.TileLayerKind;
 import net.dp.rpg.engine.tile.TileRole;
 import net.dp.rpg.engine.tile.TileType;
-import net.dp.rpg.engine.tile.exception.InvalidTiledFormatException;
 import net.dp.rpg.engine.tile.tileset.LoadedTileset;
 import net.dp.rpg.engine.tile.tileset.TilesetBinding;
 import net.dp.rpg.engine.tile.tileset.TilesetBindingBuilder;
@@ -17,11 +16,12 @@ public final class TsxTilesetParser {
 
   public LoadedTileset parse(Element root, String sourcePath) {
     if (root == null) {
-      throw new InvalidTiledFormatException("Tileset document must not be null: " + sourcePath);
+      throw new IllegalArgumentException("Tileset document must not be null: " + sourcePath);
     }
 
     if (!ROOT_ELEMENT.equals(root.getName())) {
-      throw InvalidTiledFormatException.unexpectedRoot(ROOT_ELEMENT, root.getName(), sourcePath);
+      throw new IllegalArgumentException(
+          "Expected <%s> root element but found <%s> in %s".formatted(ROOT_ELEMENT, root.getName(), sourcePath));
     }
 
     String id = requireAttribute(root, "name", sourcePath);
@@ -35,7 +35,7 @@ public final class TsxTilesetParser {
     Element image = root.getChildByName("image");
 
     if (image == null) {
-      throw InvalidTiledFormatException.missingElement("image", sourcePath);
+      throw new IllegalArgumentException("Missing <image> element in %s".formatted(sourcePath));
     }
 
     String imagePath = TiledPaths.resolveSibling(sourcePath, requireAttribute(image, "source", sourcePath));
@@ -48,7 +48,7 @@ public final class TsxTilesetParser {
     }
 
     if (types.isEmpty()) {
-      throw new InvalidTiledFormatException("Tileset '%s' defines no usable tiles in %s".formatted(id, sourcePath));
+      throw new IllegalArgumentException("Tileset '%s' defines no usable tiles in %s".formatted(id, sourcePath));
     }
 
     TilesetDefinition definition = new TilesetDefinition(id, sourcePath, imagePath, tileWidth, tileHeight, columns,
@@ -84,7 +84,7 @@ public final class TsxTilesetParser {
     String value = element.getAttribute(name, null);
 
     if (value == null || value.isBlank()) {
-      throw new InvalidTiledFormatException(
+      throw new IllegalArgumentException(
           "<%s> has no '%s' attribute in %s".formatted(element.getName(), name, sourcePath));
     }
 

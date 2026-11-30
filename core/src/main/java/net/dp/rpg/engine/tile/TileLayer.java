@@ -1,20 +1,19 @@
 package net.dp.rpg.engine.tile;
 
 import java.util.Locale;
-import net.dp.rpg.engine.tile.exception.InvalidTileMapException;
 
 public record TileLayer(String name, TileLayerKind kind, TileGrid grid) {
   public TileLayer {
     if (name == null || name.isBlank()) {
-      throw new InvalidTileMapException("Layer name must not be blank");
+      throw new IllegalArgumentException("Layer name must not be blank");
     }
 
     if (kind == null) {
-      throw new InvalidTileMapException("Layer kind must not be null: " + name);
+      throw new IllegalArgumentException("Layer kind must not be null: " + name);
     }
 
     if (grid == null) {
-      throw new InvalidTileMapException("Layer grid must not be null: " + name);
+      throw new IllegalArgumentException("Layer grid must not be null: " + name);
     }
   }
 
@@ -32,7 +31,7 @@ public record TileLayer(String name, TileLayerKind kind, TileGrid grid) {
 
   private static String defaultName(TileLayerKind kind) {
     if (kind == null) {
-      throw new InvalidTileMapException("Layer kind must not be null");
+      throw new IllegalArgumentException("Layer kind must not be null");
     }
 
     String lowerCase = kind.name().toLowerCase(Locale.ROOT);

@@ -54,7 +54,7 @@ final class PlaceholderMotif {
 
       return paths;
     } catch (IOException exception) {
-      throw new UncheckedIOException(exception);
+      throw new UncheckedIOException("Cannot list the room corpus samples of the placeholder motif", exception);
     }
   }
 }

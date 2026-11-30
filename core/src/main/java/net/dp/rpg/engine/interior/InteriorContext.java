@@ -10,7 +10,6 @@ import net.dp.rpg.engine.interior.corpus.CorpusIssue;
 import net.dp.rpg.engine.interior.corpus.RoomCorpus;
 import net.dp.rpg.engine.interior.detail.DetailLearner;
 import net.dp.rpg.engine.interior.detail.DetailStatistics;
-import net.dp.rpg.engine.interior.exception.InvalidCorpusException;
 import net.dp.rpg.engine.interior.model.AdjacencyLearner;
 import net.dp.rpg.engine.interior.model.DoorPalette;
 import net.dp.rpg.engine.interior.model.InteriorModel;
@@ -33,7 +32,7 @@ public record InteriorContext(RoomCorpus corpus, TileClasses classes, InteriorMo
     PrefabLibrary prefabs = PrefabLibrary.extractFrom(corpus.samples(), prefabIssues);
 
     if (prefabIssues.stream().anyMatch(CorpusIssue::isError)) {
-      throw new InvalidCorpusException(motif, prefabIssues);
+      throw new IllegalArgumentException(CorpusIssue.describeErrors(motif, prefabIssues));
     }
 
     Map<Integer, DetailStatistics> details = DetailLearner.learn(corpus.samples(), classes);

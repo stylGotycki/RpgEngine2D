@@ -3,7 +3,6 @@ package net.dp.rpg.engine.tile;
 import java.util.Arrays;
 import java.util.function.IntFunction;
 import lombok.Getter;
-import net.dp.rpg.engine.tile.exception.TileGridBoundsException;
 
 public final class TileGrid {
   public static final int EMPTY = -1;
@@ -156,7 +155,7 @@ public final class TileGrid {
 
   private int index(int x, int y) {
     if (!isInside(x, y)) {
-      throw new TileGridBoundsException(x, y, width, height);
+      throw new IndexOutOfBoundsException("Cell (%d, %d) is outside grid %dx%d".formatted(x, y, width, height));
     }
 
     return x + y * width;

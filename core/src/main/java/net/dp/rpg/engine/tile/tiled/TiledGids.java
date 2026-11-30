@@ -8,7 +8,6 @@ import java.util.Base64;
 import java.util.zip.DataFormatException;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.Inflater;
-import net.dp.rpg.engine.tile.exception.InvalidTiledFormatException;
 
 public final class TiledGids {
   private static final long FLAG_MASK = 0x1FFFFFFFL;
@@ -24,11 +23,11 @@ public final class TiledGids {
     int[] gids = switch (encoding == null ? "xml" : encoding) {
       case "csv" -> decodeCsv(payload, expectedCount);
       case "base64" -> decodeBase64(payload, compression, expectedCount);
-      default -> throw new InvalidTiledFormatException("Unsupported tile layer encoding: " + encoding);
+      default -> throw new IllegalArgumentException("Unsupported tile layer encoding: " + encoding);
     };
 
     if (gids.length != expectedCount) {
-      throw new InvalidTiledFormatException("Layer holds %d cells, expected %d".formatted(gids.length, expectedCount));
+      throw new IllegalArgumentException("Layer holds %d cells, expected %d".formatted(gids.length, expectedCount));
     }
 
     return gids;
@@ -46,14 +45,14 @@ public final class TiledGids {
       }
 
       if (index >= expectedCount) {
-        throw new InvalidTiledFormatException("Layer holds more than the expected %d cells".formatted(expectedCount));
+        throw new IllegalArgumentException("Layer holds more than the expected %d cells".formatted(expectedCount));
       }
 
       gids[index++] = stripFlags(Long.parseLong(trimmed));
     }
 
     if (index != expectedCount) {
-      throw new InvalidTiledFormatException("Layer holds %d cells, expected %d".formatted(index, expectedCount));
+      throw new IllegalArgumentException("Layer holds %d cells, expected %d".formatted(index, expectedCount));
     }
 
     return gids;
@@ -64,7 +63,7 @@ public final class TiledGids {
     byte[] bytes = decompress(raw, compression);
 
     if (bytes.length != expectedCount * 4) {
-      throw new InvalidTiledFormatException(
+      throw new IllegalArgumentException(
           "Layer payload is %d bytes, expected %d".formatted(bytes.length, expectedCount * 4));
     }
 
@@ -89,10 +88,10 @@ public final class TiledGids {
       return switch (compression) {
         case "gzip" -> readAll(new GZIPInputStream(new ByteArrayInputStream(raw)));
         case "zlib" -> inflate(raw);
-        default -> throw new InvalidTiledFormatException("Unsupported tile layer compression: " + compression);
+        default -> throw new IllegalArgumentException("Unsupported tile layer compression: " + compression);
       };
     } catch (IOException exception) {
-      throw new InvalidTiledFormatException("Could not decompress tile layer data: " + compression, exception);
+      throw new IllegalArgumentException("Could not decompress tile layer data: " + compression, exception);
     }
   }
 
@@ -117,7 +116,7 @@ public final class TiledGids {
 
       return output.toByteArray();
     } catch (DataFormatException exception) {
-      throw new InvalidTiledFormatException("Corrupt zlib tile layer data", exception);
+      throw new IllegalArgumentException("Corrupt zlib tile layer data", exception);
     } finally {
       inflater.end();
     }

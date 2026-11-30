@@ -5,14 +5,12 @@ import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.Set;
 import lombok.Getter;
 import net.dp.rpg.engine.tile.TileType;
 import net.dp.rpg.engine.tile.TileTypeRegistry;
-import net.dp.rpg.engine.tile.exception.InvalidTilesetException;
-import net.dp.rpg.engine.tile.exception.TilesetCoverageException;
-import net.dp.rpg.engine.tile.exception.UnknownTilesetException;
 
 public final class TilesetManager {
   private final TilesetSource source;
@@ -53,7 +51,7 @@ public final class TilesetManager {
     TilesetDefinition conflicting = tilesetsById.get(definition.id());
 
     if (conflicting != null) {
-      throw new InvalidTilesetException(
+      throw new IllegalArgumentException(
           "Tileset id '%s' is already loaded from '%s'".formatted(definition.id(), conflicting.sourcePath()));
     }
 
@@ -75,7 +73,8 @@ public final class TilesetManager {
     TilesetDefinition definition = tilesetsById.get(tilesetId);
 
     if (definition == null) {
-      throw UnknownTilesetException.byId(tilesetId, tilesetsById.keySet());
+      throw new NoSuchElementException(
+          "Tileset '%s' is not loaded, available: %s".formatted(tilesetId, tilesetsById.keySet()));
     }
 
     return definition;
@@ -87,7 +86,7 @@ public final class TilesetManager {
 
   public TilesetDefinition requireActive() {
     if (activeTilesetId == null) {
-      throw UnknownTilesetException.noActive();
+      throw new IllegalStateException("No active tileset has been selected");
     }
 
     return require(activeTilesetId);
@@ -141,13 +140,14 @@ public final class TilesetManager {
     List<String> missing = definition.binding().findMissing(requiredTypeIds);
 
     if (!missing.isEmpty()) {
-      throw new TilesetCoverageException(definition.id(), missing);
+      throw new IllegalStateException(
+          "Tileset '%s' does not cover %d tile type(s): %s".formatted(definition.id(), missing.size(), missing));
     }
   }
 
   private static String normalizePath(String internalPath) {
     if (internalPath == null || internalPath.isBlank()) {
-      throw InvalidTilesetException.blankField("Tileset path");
+      throw new IllegalArgumentException("Tileset path must not be blank");
     }
 
     String path = internalPath.trim().replace('\\', '/');

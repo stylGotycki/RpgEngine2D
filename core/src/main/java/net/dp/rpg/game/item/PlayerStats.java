@@ -138,7 +138,8 @@ public final class PlayerStats {
       case WEAPON -> weapon = item;
       case ARMOR -> armor = item;
       case RING -> ring = item;
-      default -> throw new IllegalStateException();
+      default -> throw new IllegalStateException(
+          "Item '%s' of category %s cannot be equipped".formatted(item.id(), item.category()));
     }
 
     return Optional.ofNullable(previous);

@@ -101,7 +101,7 @@ public class PuzzleScript extends EntityScript implements GameEventListener {
       case CIRCUIT -> buildCircuit(board);
       case TOGGLE -> buildToggle(board);
       case SEQUENCE -> buildSequence();
-      default -> throw new IllegalStateException();
+      default -> throw new IllegalStateException("Unsupported puzzle kind: " + spec.kind());
     }
     refresh();
   }

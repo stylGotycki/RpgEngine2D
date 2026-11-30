@@ -5,6 +5,7 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 import net.dp.rpg.engine.tile.room.RoomCell;
 
 final class FloorDocumentMigration {
@@ -36,7 +37,8 @@ final class FloorDocumentMigration {
 
       Cells.read(room.cells()).forEach(cell -> cells.add(mirror.apply(cell)));
 
-      String anchor = Cells.write(cells.stream().min(Cells.ROW_ORDER).orElseThrow());
+      String anchor = Cells.write(cells.stream().min(Cells.ROW_ORDER)
+          .orElseThrow(() -> new NoSuchElementException("Room document lists no cells")));
 
       anchors.put(room.at(), anchor);
       rooms.add(

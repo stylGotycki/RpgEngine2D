@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 import net.dp.rpg.engine.floor.GridBounds;
 import net.dp.rpg.engine.floor.QuestBundle;
 import net.dp.rpg.engine.floor.Shapes;
@@ -145,8 +146,10 @@ public final class FloorRestore {
   }
 
   private static RoomCell originOf(List<RoomCell> cells) {
-    int minX = cells.stream().mapToInt(RoomCell::x).min().orElseThrow();
-    int minY = cells.stream().mapToInt(RoomCell::y).min().orElseThrow();
+    int minX = cells.stream().mapToInt(RoomCell::x).min()
+        .orElseThrow(() -> new NoSuchElementException("Room document lists no cells"));
+    int minY = cells.stream().mapToInt(RoomCell::y).min()
+        .orElseThrow(() -> new NoSuchElementException("Room document lists no cells"));
 
     return new RoomCell(minX, minY);
   }

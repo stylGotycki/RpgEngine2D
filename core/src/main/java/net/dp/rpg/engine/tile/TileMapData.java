@@ -3,15 +3,14 @@ package net.dp.rpg.engine.tile;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.Set;
-import net.dp.rpg.engine.tile.exception.InvalidTileMapException;
-import net.dp.rpg.engine.tile.exception.UnknownTileLayerException;
 
 public record TileMapData(List<TileLayer> layers, List<TileMapObject> objects, Map<String, Object> properties) {
   public TileMapData {
     if (layers == null || layers.isEmpty()) {
-      throw new InvalidTileMapException("Tile map must contain at least one layer");
+      throw new IllegalArgumentException("Tile map must contain at least one layer");
     }
 
     layers = List.copyOf(layers);
@@ -33,7 +32,8 @@ public record TileMapData(List<TileLayer> layers, List<TileMapObject> objects, M
   }
 
   public TileLayer requireLayer(TileLayerKind kind) {
-    return findLayer(kind).orElseThrow(() -> UnknownTileLayerException.byKind(kind, layerNames()));
+    return findLayer(kind).orElseThrow(
+        () -> new NoSuchElementException("Map has no %s layer, available: %s".formatted(kind, layerNames())));
   }
 
   public Optional<TileLayer> findLayer(TileLayerKind kind) {
@@ -91,11 +91,12 @@ public record TileMapData(List<TileLayer> layers, List<TileMapObject> objects, M
 
     for (TileLayer layer : layers) {
       if (layer.width() != width || layer.height() != height) {
-        throw InvalidTileMapException.sizeMismatch(layer.name(), layer.width(), layer.height(), width, height);
+        throw new IllegalArgumentException("Layer '%s' is %dx%d, expected %dx%d".formatted(layer.name(), layer.width(),
+            layer.height(), width, height));
       }
 
       if (!seenNames.add(layer.name())) {
-        throw InvalidTileMapException.duplicateLayer(layer.name());
+        throw new IllegalArgumentException("Duplicate tile layer: " + layer.name());
       }
     }
   }

@@ -8,13 +8,13 @@ import java.util.Comparator;
 import java.util.Deque;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Set;
-import net.dp.rpg.engine.tile.exception.InvalidRoomShapeException;
 
 public record RoomShape(Set<RoomCell> cells, int cellsAcross, int cellsHigh) {
   public RoomShape {
     if (cells == null || cells.isEmpty()) {
-      throw new InvalidRoomShapeException("Room shape must contain at least one cell");
+      throw new IllegalArgumentException("Room shape must contain at least one cell");
     }
 
     cells = Collections.unmodifiableSet(new LinkedHashSet<>(cells));
@@ -22,15 +22,15 @@ public record RoomShape(Set<RoomCell> cells, int cellsAcross, int cellsHigh) {
 
   public static RoomShape of(Collection<RoomCell> cells) {
     if (cells == null || cells.isEmpty()) {
-      throw new InvalidRoomShapeException("Room shape must contain at least one cell");
+      throw new IllegalArgumentException("Room shape must contain at least one cell");
     }
 
     Set<RoomCell> normalised = normalise(cells);
 
     requireConnected(normalised);
 
-    int across = normalised.stream().mapToInt(RoomCell::x).max().orElseThrow() + 1;
-    int high = normalised.stream().mapToInt(RoomCell::y).max().orElseThrow() + 1;
+    int across = normalised.stream().mapToInt(RoomCell::x).max().orElseThrow(RoomShape::noCells) + 1;
+    int high = normalised.stream().mapToInt(RoomCell::y).max().orElseThrow(RoomShape::noCells) + 1;
 
     return new RoomShape(normalised, across, high);
   }
@@ -75,7 +75,8 @@ public record RoomShape(Set<RoomCell> cells, int cellsAcross, int cellsHigh) {
   }
 
   public RoomCell anchorCell() {
-    return cells.stream().min(Comparator.comparingInt(RoomCell::y).thenComparingInt(RoomCell::x)).orElseThrow();
+    return cells.stream().min(Comparator.comparingInt(RoomCell::y).thenComparingInt(RoomCell::x))
+        .orElseThrow(RoomShape::noCells);
   }
 
   public List<String> toRows() {
@@ -108,9 +109,13 @@ public record RoomShape(Set<RoomCell> cells, int cellsAcross, int cellsHigh) {
     return edges;
   }
 
+  private static NoSuchElementException noCells() {
+    return new NoSuchElementException("Room shape has no cells");
+  }
+
   private static Set<RoomCell> normalise(Collection<RoomCell> cells) {
-    int minX = cells.stream().mapToInt(RoomCell::x).min().orElseThrow();
-    int minY = cells.stream().mapToInt(RoomCell::y).min().orElseThrow();
+    int minX = cells.stream().mapToInt(RoomCell::x).min().orElseThrow(RoomShape::noCells);
+    int minY = cells.stream().mapToInt(RoomCell::y).min().orElseThrow(RoomShape::noCells);
 
     Set<RoomCell> normalised = new LinkedHashSet<>();
 
@@ -141,7 +146,7 @@ public record RoomShape(Set<RoomCell> cells, int cellsAcross, int cellsHigh) {
     }
 
     if (seen.size() != cells.size()) {
-      throw new InvalidRoomShapeException("Room shape is not connected: %d of %d cells are unreachable"
+      throw new IllegalArgumentException("Room shape is not connected: %d of %d cells are unreachable"
           .formatted(cells.size() - seen.size(), cells.size()));
     }
   }

@@ -2,6 +2,7 @@ package net.dp.rpg.engine.floor.shape;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 public final class ShapePool {
   private final String id;
@@ -36,7 +37,7 @@ public final class ShapePool {
 
   public ShapeEntry smallest() {
     return entries.stream().min((first, second) -> Integer.compare(first.shape().size(), second.shape().size()))
-        .orElseThrow();
+        .orElseThrow(() -> new NoSuchElementException("Shape pool has no entries"));
   }
 
   public ShapePool restrictedTo(Collection<String> allowedShapeIds) {

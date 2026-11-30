@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import net.dp.rpg.engine.tile.TileGrid;
 import net.dp.rpg.engine.tile.TileMapData;
-import net.dp.rpg.engine.tile.exception.InvalidRoomShapeException;
 import net.dp.rpg.engine.tile.room.RoomCell;
 import net.dp.rpg.engine.tile.room.RoomGeometry;
 import net.dp.rpg.engine.tile.room.RoomShape;
@@ -37,7 +36,7 @@ public final class RoomShapes {
 
     if (across < 1 || down < 1 || map.width() % RoomGeometry.CELL_WIDTH != 0
         || map.height() % RoomGeometry.CELL_HEIGHT != 0) {
-      throw new InvalidRoomShapeException("Map is %dx%d tiles, which is not a whole number of %dx%d cells"
+      throw new IllegalArgumentException("Map is %dx%d tiles, which is not a whole number of %dx%d cells"
           .formatted(map.width(), map.height(), RoomGeometry.CELL_WIDTH, RoomGeometry.CELL_HEIGHT));
     }
 
@@ -52,7 +51,7 @@ public final class RoomShapes {
     }
 
     if (cells.isEmpty()) {
-      throw new InvalidRoomShapeException("Map holds no tiles, so it has no room shape");
+      throw new IllegalArgumentException("Map holds no tiles, so it has no room shape");
     }
 
     return RoomShape.of(cells);
