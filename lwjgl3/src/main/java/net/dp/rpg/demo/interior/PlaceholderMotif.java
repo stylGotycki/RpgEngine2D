@@ -12,6 +12,7 @@ import net.dp.rpg.engine.floor.graph.DoorType;
 import net.dp.rpg.engine.interior.InteriorContext;
 import net.dp.rpg.engine.interior.InteriorGenerator;
 import net.dp.rpg.engine.interior.InteriorSettings;
+import net.dp.rpg.engine.interior.model.DoorPalette;
 import net.dp.rpg.engine.interior.prefab.DefaultInteriorTypes;
 import net.dp.rpg.engine.tile.TileSystem;
 
@@ -28,7 +29,7 @@ final class PlaceholderMotif {
   static InteriorContext load(TileSystem tiles) {
     return InteriorContext.load(MOTIF, discoverAssets(), tiles::loadMap, tiles.types(),
         Map.of("floor.stone_any", List.of("floor.stone", "floor.stone_cracked")),
-        Map.of(DoorType.NORMAL, "door.wood", DoorType.LOCKED, "door.locked"));
+        Map.of(DoorType.NORMAL, DoorPalette.uniform("door.wood"), DoorType.LOCKED, DoorPalette.uniform("door.locked")));
   }
 
   static InteriorGenerator generator(InteriorContext context, TileSystem tiles) {

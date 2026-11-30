@@ -225,8 +225,8 @@ public final class RoomCanvas {
   }
 
   private static void fixDoors(RoomBlueprint blueprint, DoorPalette doors, WfcGrid ground) {
-    blueprint.doors()
-        .forEach((edge, doorType) -> ground.fix(edge.doorTileX(), edge.doorTileY(), doors.tokenOf(doorType)));
+    blueprint.doors().forEach((edge, doorType) -> ground.fix(edge.doorTileX(), edge.doorTileY(),
+        doors.tokenOf(doorType, edge.direction())));
   }
 
   private static List<WeightTable> weightTables(RoomBlueprint blueprint, InteriorModel model) {

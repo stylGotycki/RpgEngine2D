@@ -17,6 +17,8 @@ public final class PrefabExtractor {
 
   public static final String FLIPPABLE_PROPERTY = "flippable";
 
+  public static final String ROTATABLE_PROPERTY = "rotatable";
+
   public static final String WEIGHT_PROPERTY = "weight";
 
   private static final double DEFAULT_WEIGHT = 1.0;
@@ -33,12 +35,13 @@ public final class PrefabExtractor {
     TileGrid details = sample.details().map(TileLayer::grid).map(grid -> cut(grid, region))
         .orElse(new TileGrid(region.width(), region.height()));
     AnchorAndFacing anchor = readAnchor(sample, region, issues);
-    boolean flippable = readFlippable(region);
+    boolean flippable = readFlag(region, FLIPPABLE_PROPERTY);
+    boolean rotatable = readFlag(region, ROTATABLE_PROPERTY);
     double weight = readWeight(sample, region, issues);
     List<TileMapObject> localObjects = translate(region);
 
     return new Prefab(region.group(), sample.source(), region.width(), region.height(), ground, details,
-        anchor.anchor(), anchor.facing(), flippable, weight, localObjects);
+        anchor.anchor(), anchor.facing(), flippable, rotatable, weight, localObjects);
   }
 
   private static TileGrid cut(TileGrid source, PrefabRegion region) {
@@ -133,8 +136,8 @@ public final class PrefabExtractor {
     return TiledAxis.flipRow(region.y() + region.height() - 1, sample.height());
   }
 
-  private static boolean readFlippable(PrefabRegion region) {
-    Object declared = region.properties().get(FLIPPABLE_PROPERTY);
+  private static boolean readFlag(PrefabRegion region, String property) {
+    Object declared = region.properties().get(property);
 
     return !Boolean.FALSE.equals(declared);
   }

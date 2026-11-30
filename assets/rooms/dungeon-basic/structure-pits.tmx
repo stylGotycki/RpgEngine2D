@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="19" height="13" tilewidth="16" tileheight="16" infinite="0" nextlayerid="4" nextobjectid="10">
+ <tileset firstgid="1" source="../../tiles/dungeon-basic.tsx"/>
+ <layer id="1" name="ground" width="19" height="13">
+  <data encoding="csv">
+9,1,1,1,5,1,1,1,1,1,1,1,1,1,5,1,1,1,10,
+4,21,21,17,17,17,17,17,21,21,17,17,17,17,17,17,21,21,2,
+4,21,22,17,17,17,17,17,21,22,17,17,17,17,17,17,21,22,2,
+8,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,6,
+4,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,2,
+4,21,21,17,17,17,17,17,21,21,17,17,17,17,17,17,21,21,2,
+4,21,22,17,17,17,17,17,21,22,17,17,17,17,19,17,21,22,2,
+4,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,2,
+4,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,2,
+8,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,6,
+4,21,21,17,17,17,17,17,21,21,17,17,17,17,17,17,21,21,2,
+4,21,22,17,17,17,17,17,21,22,17,17,17,17,17,17,21,22,2,
+12,3,3,3,7,3,3,3,3,3,3,3,3,3,7,3,3,3,11
+</data>
+ </layer>
+ <layer id="2" name="details" width="19" height="13">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup id="3" name="objects">
+ <object id="1" name="PREFAB" type="PREFAB" class="PREFAB" x="16" y="16" width="32" height="32">
+  <properties>
+   <property name="prefab" value="structure.pit"/>
+   <property name="anchor" value="ANY"/>
+  </properties>
+ </object>
+ <object id="2" name="PREFAB" type="PREFAB" class="PREFAB" x="256" y="16" width="32" height="32">
+  <properties>
+   <property name="prefab" value="structure.pit"/>
+   <property name="anchor" value="ANY"/>
+  </properties>
+ </object>
+ <object id="3" name="PREFAB" type="PREFAB" class="PREFAB" x="16" y="160" width="32" height="32">
+  <properties>
+   <property name="prefab" value="structure.pit"/>
+   <property name="anchor" value="ANY"/>
+  </properties>
+ </object>
+ <object id="4" name="PREFAB" type="PREFAB" class="PREFAB" x="256" y="160" width="32" height="32">
+  <properties>
+   <property name="prefab" value="structure.pit"/>
+   <property name="anchor" value="ANY"/>
+  </properties>
+ </object>
+ <object id="5" name="PREFAB" type="PREFAB" class="PREFAB" x="128" y="16" width="32" height="32">
+  <properties>
+   <property name="prefab" value="structure.pit"/>
+   <property name="anchor" value="ANY"/>
+  </properties>
+ </object>
+ <object id="6" name="PREFAB" type="PREFAB" class="PREFAB" x="128" y="160" width="32" height="32">
+  <properties>
+   <property name="prefab" value="structure.pit"/>
+   <property name="anchor" value="ANY"/>
+  </properties>
+ </object>
+ <object id="7" name="PREFAB" type="PREFAB" class="PREFAB" x="16" y="80" width="32" height="32">
+  <properties>
+   <property name="prefab" value="structure.pit"/>
+   <property name="anchor" value="ANY"/>
+  </properties>
+ </object>
+ <object id="8" name="PREFAB" type="PREFAB" class="PREFAB" x="256" y="80" width="32" height="32">
+  <properties>
+   <property name="prefab" value="structure.pit"/>
+   <property name="anchor" value="ANY"/>
+  </properties>
+ </object>
+ <object id="9" name="PREFAB" type="PREFAB" class="PREFAB" x="128" y="80" width="32" height="32">
+  <properties>
+   <property name="prefab" value="structure.pit"/>
+   <property name="anchor" value="ANY"/>
+  </properties>
+ </object>
+ </objectgroup>
+</map>

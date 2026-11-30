@@ -55,7 +55,9 @@ public final class PrefabPlacer {
     List<PlacementCandidate> candidates = new ArrayList<>();
     Direction drawnFacing = prefab.drawnFacing();
 
-    for (Direction facing : Direction.values()) {
+    List<Direction> facings = prefab.rotatable() ? List.of(Direction.values()) : List.of(drawnFacing);
+
+    for (Direction facing : facings) {
       PrefabOrientation.allFacing(prefab, drawnFacing, facing)
           .forEach(orientation -> addWallRunCandidates(canvas, orientation, facing, candidates));
     }
@@ -234,6 +236,10 @@ public final class PrefabPlacer {
 
     if (!prefab.flippable()) {
       properties.put(PrefabExtractor.FLIPPABLE_PROPERTY, false);
+    }
+
+    if (!prefab.rotatable()) {
+      properties.put(PrefabExtractor.ROTATABLE_PROPERTY, false);
     }
 
     return new TileMapObject(0, prefab.group(), CorpusScanner.PREFAB_TYPE, candidate.originX(), candidate.originY(),

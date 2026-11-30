@@ -12,11 +12,12 @@ import net.dp.rpg.engine.interior.InteriorGenerator;
 import net.dp.rpg.engine.interior.InteriorSettings;
 import net.dp.rpg.engine.interior.prefab.DefaultInteriorTypes;
 import net.dp.rpg.engine.tile.TileSystem;
+import net.dp.rpg.engine.tile.room.Direction;
 
 public final class PlaceholderInterior {
-  public static final String MOTIF = "placeholder";
+  public static final String MOTIF = "dungeon-basic";
 
-  public static final String TILESET = "tiles/interior-placeholder.tsx";
+  public static final String TILESET = "tiles/dungeon-basic.tsx";
 
   private static final String ASSET_LIST = "assets.txt";
 
@@ -27,8 +28,13 @@ public final class PlaceholderInterior {
 
   public static InteriorContext load(TileSystem tiles) {
     return InteriorContext.load(MOTIF, assetPaths(), tiles::loadMap, tiles.types(),
-        Map.of("floor.stone_any", List.of("floor.stone", "floor.stone_cracked")),
-        Map.of(DoorType.NORMAL, "door.wood", DoorType.LOCKED, "door.locked"));
+        Map.of("floor.stone_any", List.of("floor.stone", "floor.mossy", "floor.cracked")),
+        Map.of(DoorType.NORMAL, facings("door.open"), DoorType.LOCKED, facings("door.closed")));
+  }
+
+  private static Map<Direction, String> facings(String prefix) {
+    return Map.of(Direction.NORTH, prefix + "_n", Direction.EAST, prefix + "_e", Direction.SOUTH, prefix + "_s",
+        Direction.WEST, prefix + "_w");
   }
 
   public static InteriorGenerator generator(InteriorContext context, TileSystem tiles) {

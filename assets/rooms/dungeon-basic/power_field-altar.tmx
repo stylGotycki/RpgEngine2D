@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="19" height="13" tilewidth="16" tileheight="16" infinite="0" nextlayerid="4" nextobjectid="4">
+ <properties>
+   <property name="roomType" value="POWER_FIELD"/>
+ </properties>
+ <tileset firstgid="1" source="../../tiles/dungeon-basic.tsx"/>
+ <layer id="1" name="ground" width="19" height="13">
+  <data encoding="csv">
+9,1,1,1,5,1,1,1,1,25,1,1,1,1,5,1,1,1,10,
+4,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,2,
+4,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,2,
+8,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,6,
+4,17,17,17,17,17,17,58,62,62,62,59,17,17,17,17,17,17,2,
+4,17,17,17,17,17,17,65,49,50,51,63,17,17,17,17,17,17,2,
+28,17,17,17,17,17,17,65,52,53,54,63,17,17,19,17,17,17,26,
+4,17,17,17,17,17,17,65,55,56,57,63,17,17,17,17,17,17,2,
+4,17,17,17,17,17,17,61,64,64,64,60,17,17,17,17,17,17,2,
+8,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,6,
+4,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,2,
+4,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,2,
+12,3,3,3,7,3,3,3,3,31,3,3,3,3,7,3,3,3,11
+</data>
+ </layer>
+ <layer id="2" name="details" width="19" height="13">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup id="3" name="objects">
+ <object id="1" name="PREFAB" type="PREFAB" class="PREFAB" x="112" y="64" width="80" height="80">
+  <properties>
+   <property name="prefab" value="power.core"/>
+   <property name="anchor" value="CELL_CENTER"/>
+   <property name="flippable" type="bool" value="false"/>
+   <property name="rotatable" type="bool" value="false"/>
+  </properties>
+ </object>
+ <object id="2" name="AMULET_SLOT" type="AMULET_SLOT" class="AMULET_SLOT" x="152.0" y="104.0">
+  <point/>
+ </object>
+ <object id="3" name="ACCESS" type="ACCESS" class="ACCESS" x="152.0" y="136.0">
+  <point/>
+ </object>
+ </objectgroup>
+</map>

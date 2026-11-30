@@ -8,7 +8,8 @@ import net.dp.rpg.engine.tile.TileMapObject;
 import net.dp.rpg.engine.tile.room.Direction;
 
 public record Prefab(String group, String source, int width, int height, TileGrid ground, TileGrid details,
-    PrefabAnchor anchor, Direction drawnFacing, boolean flippable, double weight, List<TileMapObject> objects) {
+    PrefabAnchor anchor, Direction drawnFacing, boolean flippable, boolean rotatable, double weight,
+    List<TileMapObject> objects) {
   public Prefab {
     objects = List.copyOf(objects);
 

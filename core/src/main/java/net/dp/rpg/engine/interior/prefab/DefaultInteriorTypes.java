@@ -10,10 +10,12 @@ public final class DefaultInteriorTypes {
 
   public static Map<RoomType, List<PrefabRequirement>> catalog() {
     List<PrefabRequirement> structures = List.of(PrefabRequirement.optional("structure.pillar", 4, 0.3),
-        PrefabRequirement.optional("structure.hut", 1, 0.1));
+        PrefabRequirement.optional("structure.hut", 1, 0.1), PrefabRequirement.optional("structure.stall", 1, 0.1),
+        PrefabRequirement.optional("structure.pit", 2, 0.25), PrefabRequirement.optional("structure.stream", 1, 0.2));
 
     return Map.of(RoomType.SHOP, List.of(PrefabRequirement.required("shop.counter")), RoomType.POWER_FIELD,
         List.of(PrefabRequirement.required("power.core")), RoomType.NORMAL, structures, RoomType.EMPTY,
-        List.of(PrefabRequirement.optional("structure.pillar", 4, 0.3)));
+        List.of(PrefabRequirement.optional("structure.pillar", 4, 0.3),
+            PrefabRequirement.optional("structure.stream", 1, 0.2)));
   }
 }
