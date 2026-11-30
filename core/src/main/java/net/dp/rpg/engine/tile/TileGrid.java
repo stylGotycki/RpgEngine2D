@@ -119,15 +119,7 @@ public final class TileGrid {
   }
 
   public int countNonEmpty() {
-    int count = 0;
-
-    for (int cell : cells) {
-      if (cell != EMPTY) {
-        count++;
-      }
-    }
-
-    return count;
+    return (int) Arrays.stream(cells).filter(cell -> cell != EMPTY).count();
   }
 
   public String toDebugString(IntFunction<String> symbols) {

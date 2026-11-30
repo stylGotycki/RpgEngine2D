@@ -20,9 +20,8 @@ public final class PrefabLibrary {
 
     for (CorpusSample sample : samples) {
       try {
-        for (Prefab prefab : PrefabExtractor.extract(sample, issues)) {
-          byGroup.computeIfAbsent(prefab.group(), ignored -> new ArrayList<>()).add(prefab);
-        }
+        PrefabExtractor.extract(sample, issues)
+            .forEach(prefab -> byGroup.computeIfAbsent(prefab.group(), ignored -> new ArrayList<>()).add(prefab));
       } catch (IllegalArgumentException exception) {
         issues.add(CorpusIssue.error(sample.source(), exception.getMessage()));
       }

@@ -150,10 +150,9 @@ public final class FloorInterior {
       ground.blit(roomGround, offsetX, offsetY, true);
       details.blit(room.map().requireLayer(TileLayerKind.DETAILS).grid(), offsetX, offsetY, true);
 
-      for (TileMapObject object : room.map().objects()) {
-        objects.add(new TileMapObject(objects.size() + 1, object.name(), object.type(), object.x() + offsetX,
-            object.y() + offsetY, object.width(), object.height(), object.properties()));
-      }
+      room.map().objects()
+          .forEach(object -> objects.add(new TileMapObject(objects.size() + 1, object.name(), object.type(),
+              object.x() + offsetX, object.y() + offsetY, object.width(), object.height(), object.properties())));
     }
 
     List<TileLayer> layers = List.of(new TileLayer("Ground", TileLayerKind.GROUND, ground),

@@ -56,9 +56,8 @@ public final class PrefabPlacer {
     Direction drawnFacing = prefab.drawnFacing();
 
     for (Direction facing : Direction.values()) {
-      for (PrefabOrientation orientation : PrefabOrientation.allFacing(prefab, drawnFacing, facing)) {
-        addWallRunCandidates(canvas, orientation, facing, candidates);
-      }
+      PrefabOrientation.allFacing(prefab, drawnFacing, facing)
+          .forEach(orientation -> addWallRunCandidates(canvas, orientation, facing, candidates));
     }
 
     return candidates;
@@ -215,10 +214,10 @@ public final class PrefabPlacer {
       }
     }
 
-    for (TileMapObject object : orientation.objects()) {
-      canvas.addObject(new TileMapObject(object.id(), object.name(), object.type(), object.x() + candidate.originX(),
-          object.y() + candidate.originY(), object.width(), object.height(), object.properties()));
-    }
+    orientation.objects()
+        .forEach(object -> canvas
+            .addObject(new TileMapObject(object.id(), object.name(), object.type(), object.x() + candidate.originX(),
+                object.y() + candidate.originY(), object.width(), object.height(), object.properties())));
 
     canvas.addObject(regionOf(candidate));
   }

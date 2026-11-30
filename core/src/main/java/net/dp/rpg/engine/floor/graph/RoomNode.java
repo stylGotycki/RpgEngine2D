@@ -1,12 +1,14 @@
 package net.dp.rpg.engine.floor.graph;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 import lombok.Setter;
 import net.dp.rpg.engine.floor.shape.ShapeVariant;
 import net.dp.rpg.engine.floor.type.RoomType;
@@ -87,27 +89,16 @@ public final class RoomNode {
   }
 
   public List<RoomEdge> outerEdges() {
-    List<RoomEdge> edges = new ArrayList<>();
-
-    for (RoomCell cell : cells) {
-      for (Direction direction : Direction.values()) {
-        if (!cells.contains(cell.neighbour(direction))) {
-          edges.add(new RoomEdge(cell, direction));
-        }
-      }
-    }
-
-    return edges;
+    return cells.stream()
+        .flatMap(
+            cell -> Arrays.stream(Direction.values()).filter(direction -> !cells.contains(cell.neighbour(direction)))
+                .map(direction -> new RoomEdge(cell, direction)))
+        .toList();
   }
 
   public Map<RoomEdge, DoorType> localDoors() {
-    Map<RoomEdge, DoorType> doors = new LinkedHashMap<>();
-
-    for (RoomLink link : links) {
-      doors.put(toLocalEdge(link.edge()), link.doorType());
-    }
-
-    return doors;
+    return links.stream().collect(Collectors.toMap(link -> toLocalEdge(link.edge()), RoomLink::doorType,
+        (first, second) -> second, LinkedHashMap::new));
   }
 
   public List<RoomLink> links() {

@@ -41,9 +41,7 @@ public class GameEventBus {
     T event = poolManager.obtain(eventClass);
     init.accept(event);
     if (listeners.containsKey(event.getClass())) {
-      for (GameEventListener listener : listeners.get(event.getClass())) {
-        listener.onEvent(event);
-      }
+      listeners.get(event.getClass()).forEach(listener -> listener.onEvent(event));
     }
     Engine.poolManager.free(event);
   }

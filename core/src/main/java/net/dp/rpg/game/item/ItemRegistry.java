@@ -43,9 +43,7 @@ public final class ItemRegistry {
     Map<Stat, Integer> stats = new EnumMap<>(Stat.class);
 
     if (value != null) {
-      for (JsonValue stat : value) {
-        stats.put(Stat.valueOf(stat.name()), stat.asInt());
-      }
+      value.forEach(stat -> stats.put(Stat.valueOf(stat.name()), stat.asInt()));
     }
 
     return stats;

@@ -1,5 +1,6 @@
 package net.dp.rpg.engine.interior.corpus;
 
+import java.util.Arrays;
 import java.util.function.Predicate;
 import net.dp.rpg.engine.tile.room.Direction;
 import net.dp.rpg.engine.tile.room.RoomCell;
@@ -55,15 +56,7 @@ public final class ZoneMap {
   }
 
   public int count(Zone zone) {
-    int count = 0;
-
-    for (Zone candidate : zones) {
-      if (candidate == zone) {
-        count++;
-      }
-    }
-
-    return count;
+    return (int) Arrays.stream(zones).filter(candidate -> candidate == zone).count();
   }
 
   public String toDebugString() {

@@ -6,6 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 import net.dp.rpg.engine.core.Engine;
 import net.dp.rpg.engine.event.GameEvent;
 import net.dp.rpg.engine.event.GameEventListener;
@@ -106,11 +107,7 @@ public class QuestTracker implements GameEventListener {
     } else if (event instanceof PlayerDamagedEvent damaged) {
       int room = indexOf(damaged.room);
 
-      for (QuestState state : states.values()) {
-        if (challengeRoom(state) == room) {
-          state.damaged = true;
-        }
-      }
+      states.values().stream().filter(state -> challengeRoom(state) == room).forEach(state -> state.damaged = true);
     } else if (event instanceof PuzzleSolvedEvent puzzle && puzzle.questId != null) {
       QuestState state = states.get(puzzle.questId);
 
@@ -262,14 +259,11 @@ public class QuestTracker implements GameEventListener {
     for (QuestState state : states.values()) {
       switch (state.status) {
         case ACTIVE -> {
-          List<String> goals = new ArrayList<>();
-
-          for (QuestGoal goal : state.quest.goals()) {
-            if (!state.done.contains(goal.id()) && state.available(goal)) {
-              goals.add(texts.goal(goal) + texts.progress(goal, state.progress.getOrDefault(goal.id(), 0)));
-            }
-          }
-          lines.add("[[!] " + String.join(", ", goals));
+          String goals =
+              state.quest.goals().stream().filter(goal -> !state.done.contains(goal.id()) && state.available(goal))
+                  .map(goal -> texts.goal(goal) + texts.progress(goal, state.progress.getOrDefault(goal.id(), 0)))
+                  .collect(Collectors.joining(", "));
+          lines.add("[[!] " + goals);
         }
         case COMPLETED ->
           lines.add("[#7FD36B][[X] " + texts.summary(state.quest) + " - return to: " + state.giverName() + "[]");
@@ -289,11 +283,8 @@ public class QuestTracker implements GameEventListener {
       switch (state.status) {
         case OFFERED, COMPLETED -> rooms.add(state.quest.giverRoom());
         case ACTIVE -> {
-          for (QuestGoal goal : state.quest.goals()) {
-            if (!state.done.contains(goal.id()) && state.available(goal)) {
-              rooms.addAll(goal.rooms());
-            }
-          }
+          state.quest.goals().stream().filter(goal -> !state.done.contains(goal.id()) && state.available(goal))
+              .forEach(goal -> rooms.addAll(goal.rooms()));
         }
         default -> {
         }

@@ -149,13 +149,7 @@ public final class RetrospectivePass {
   }
 
   private RoomNode firstFiller(FloorGraph graph, FloorContext context, RoomTypeDefinition definition) {
-    for (RoomNode room : graph.rooms()) {
-      if (accepts(context, definition, room)) {
-        return room;
-      }
-    }
-
-    return null;
+    return graph.rooms().stream().filter(room -> accepts(context, definition, room)).findFirst().orElse(null);
   }
 
   private boolean relocate(FloorGraph graph, FloorContext context, RoomTypeDefinition definition,

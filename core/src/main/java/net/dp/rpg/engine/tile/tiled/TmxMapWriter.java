@@ -143,9 +143,7 @@ public final class TmxMapWriter {
 
     xml.open("objectgroup").attr("id", layerId).attr("name", "Markers");
 
-    for (TileMapObject object : map.objects()) {
-      writeObject(xml, object, tileset, map.height());
-    }
+    map.objects().forEach(object -> writeObject(xml, object, tileset, map.height()));
 
     xml.close();
   }

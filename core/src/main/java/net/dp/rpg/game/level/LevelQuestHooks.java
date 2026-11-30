@@ -6,7 +6,6 @@ import java.util.Random;
 import net.dp.rpg.engine.component.HealthComponent;
 import net.dp.rpg.engine.component.TransformComponent;
 import net.dp.rpg.engine.content.ContentKind;
-import net.dp.rpg.engine.content.ContentSpot;
 import net.dp.rpg.engine.content.ContentTags;
 import net.dp.rpg.engine.core.Engine;
 import net.dp.rpg.engine.core.Scene;
@@ -84,10 +83,8 @@ final class LevelQuestHooks implements QuestHooks {
   public void respawnChallenge(Quest quest, QuestGoal goal) {
     TileRoom room = floor.getRooms().get(goal.rooms().get(0));
     EnemyEntityCreator creator = new EnemyEntityCreator(scene, atlas, player, dialogues);
-    for (ContentSpot spot : room.content().ofKind(ContentKind.ENEMY)) {
-      creator.create(enemies.get(spot.tag()), LevelBuilder.worldX(room, spot.x()), LevelBuilder.worldY(room, spot.y()),
-          floor, room);
-    }
+    room.content().ofKind(ContentKind.ENEMY).forEach(spot -> creator.create(enemies.get(spot.tag()),
+        LevelBuilder.worldX(room, spot.x()), LevelBuilder.worldY(room, spot.y()), floor, room));
     creator.dispose();
     Engine.eventBus.publish(GameMessageEvent.class, e -> e.text = "The enemies are back. Try again!");
   }

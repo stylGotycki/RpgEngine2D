@@ -8,7 +8,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import java.util.EnumMap;
 import java.util.Map;
-import net.dp.rpg.game.item.ActiveEffect;
 import net.dp.rpg.game.item.PlayerStats;
 import net.dp.rpg.game.item.PotionEffect;
 import net.dp.rpg.game.item.Stat;
@@ -72,9 +71,8 @@ public class StatBarsWidget extends Table {
     attack.setText("ATK %d   Speed %.2f".formatted(stats.damage(), stats.attackSpeed()));
 
     StringBuilder text = new StringBuilder();
-    for (ActiveEffect active : stats.effects()) {
-      text.append(name(active.effect())).append(' ').append((int) Math.ceil(active.remaining())).append("s  ");
-    }
+    stats.effects().forEach(active -> text.append(name(active.effect())).append(' ')
+        .append((int) Math.ceil(active.remaining())).append("s  "));
     effects.setText(text.toString().trim());
   }
 

@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 import net.dp.rpg.engine.content.ContentKind;
-import net.dp.rpg.engine.content.ContentSpot;
 import net.dp.rpg.engine.content.ContentTags;
 import net.dp.rpg.engine.content.FloorContent;
 import net.dp.rpg.engine.floor.FloorLayout;
@@ -51,31 +51,19 @@ public final class QuestContent {
   }
 
   public static List<TalkerRequest> talkers(List<Quest> quests, int room) {
-    List<TalkerRequest> talkers = new ArrayList<>();
-
-    for (Quest quest : quests) {
-      for (QuestGoal goal : quest.goals()) {
-        if (goal.type() == GoalType.TALK && goal.rooms().contains(room)) {
-          talkers.add(new TalkerRequest(quest.id(), goal.target()));
-        }
-      }
-    }
-
-    return talkers;
+    return quests.stream()
+        .flatMap(
+            quest -> quest.goals().stream().filter(goal -> goal.type() == GoalType.TALK && goal.rooms().contains(room))
+                .map(goal -> new TalkerRequest(quest.id(), goal.target())))
+        .collect(Collectors.toCollection(ArrayList::new));
   }
 
   public static List<PuzzleRequest> puzzles(List<Quest> quests, int room) {
-    List<PuzzleRequest> puzzles = new ArrayList<>();
-
-    for (Quest quest : quests) {
-      for (QuestGoal goal : quest.goals()) {
-        if (goal.type() == GoalType.PUZZLE && goal.rooms().contains(room)) {
-          puzzles.add(new PuzzleRequest(quest.id(), PuzzleKind.valueOf(goal.target())));
-        }
-      }
-    }
-
-    return puzzles;
+    return quests.stream()
+        .flatMap(quest -> quest.goals().stream()
+            .filter(goal -> goal.type() == GoalType.PUZZLE && goal.rooms().contains(room))
+            .map(goal -> new PuzzleRequest(quest.id(), PuzzleKind.valueOf(goal.target()))))
+        .collect(Collectors.toCollection(ArrayList::new));
   }
 
   private static int share(QuestGoal goal, int room) {
@@ -102,15 +90,13 @@ public final class QuestContent {
         for (int index : goal.rooms()) {
           RoomNode room = layout.graph().rooms().get(index);
 
-          for (ContentSpot spot : content.of(room).spots()) {
-            placed += switch (goal.type()) {
-              case KILL -> spot.kind() == ContentKind.ENEMY && spot.tag().equals(goal.target()) ? 1 : 0;
-              case CHALLENGE -> spot.kind() == ContentKind.ENEMY ? 1 : 0;
-              case COLLECT -> spot.kind() == ContentKind.ITEM && spot.tag().equals(ContentTags.questItem(goal.target()))
-                  && quest.id().equals(spot.questId()) ? 1 : 0;
-              default -> 0;
-            };
-          }
+          placed += content.of(room).spots().stream().mapToInt(spot -> switch (goal.type()) {
+            case KILL -> spot.kind() == ContentKind.ENEMY && spot.tag().equals(goal.target()) ? 1 : 0;
+            case CHALLENGE -> spot.kind() == ContentKind.ENEMY ? 1 : 0;
+            case COLLECT -> spot.kind() == ContentKind.ITEM && spot.tag().equals(ContentTags.questItem(goal.target()))
+                && quest.id().equals(spot.questId()) ? 1 : 0;
+            default -> 0;
+          }).sum();
         }
 
         boolean counted =

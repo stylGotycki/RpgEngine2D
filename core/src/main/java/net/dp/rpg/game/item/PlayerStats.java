@@ -4,8 +4,11 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Random;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public final class PlayerStats {
   public static final int POTION_SLOTS = 3;
@@ -65,15 +68,11 @@ public final class PlayerStats {
   public int get(Stat stat) {
     int value = base(stat);
 
-    for (ItemDef item : equipment()) {
-      value += item.bonus(stat);
-    }
-    for (ActiveEffect active : effects) {
-      if (active.effect == PotionEffect.STRENGTH && stat == Stat.STRENGTH
-          || active.effect == PotionEffect.WISDOM && stat == Stat.WISDOM) {
-        value += active.big ? 4 : 2;
-      }
-    }
+    value += equipment().stream().mapToInt(item -> item.bonus(stat)).sum();
+    value += effects.stream()
+        .filter(active -> active.effect == PotionEffect.STRENGTH && stat == Stat.STRENGTH
+            || active.effect == PotionEffect.WISDOM && stat == Stat.WISDOM)
+        .mapToInt(active -> active.big ? 4 : 2).sum();
 
     return Math.max(0, value);
   }
@@ -115,13 +114,9 @@ public final class PlayerStats {
   }
 
   public Optional<String> missingRequirement(ItemDef item) {
-    for (Map.Entry<Stat, Integer> requirement : item.requires().entrySet()) {
-      if (base(requirement.getKey()) < requirement.getValue()) {
-        return Optional.of(requirement.getKey().shortName() + " " + requirement.getValue());
-      }
-    }
-
-    return Optional.empty();
+    return item.requires().entrySet().stream()
+        .filter(requirement -> base(requirement.getKey()) < requirement.getValue()).findFirst()
+        .map(requirement -> requirement.getKey().shortName() + " " + requirement.getValue());
   }
 
   public Optional<ItemDef> equip(ItemDef item) {
@@ -175,15 +170,7 @@ public final class PlayerStats {
   }
 
   public List<ItemDef> equipment() {
-    List<ItemDef> items = new ArrayList<>();
-
-    for (ItemDef item : new ItemDef[] {weapon, armor, ring}) {
-      if (item != null) {
-        items.add(item);
-      }
-    }
-
-    return items;
+    return Stream.of(weapon, armor, ring).filter(Objects::nonNull).collect(Collectors.toCollection(ArrayList::new));
   }
 
   public int addPotion(ItemDef potion) {

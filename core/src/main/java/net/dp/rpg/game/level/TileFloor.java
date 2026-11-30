@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 import lombok.Getter;
 import net.dp.rpg.engine.content.ContentGenerator;
 import net.dp.rpg.engine.content.ContentSettings;
@@ -74,19 +75,15 @@ public class TileFloor implements GameEventListener {
 
     layout = new FloorGenerator().generate(archetype, settings, seed);
 
-    Map<RoomNode, GeneratedRoom> generated = new IdentityHashMap<>();
-
-    for (RoomNode node : layout.graph().rooms()) {
-      generated.put(node, interiors.generate(layout.blueprintOf(node)));
-    }
+    Map<RoomNode, GeneratedRoom> generated = layout.graph().rooms().stream().collect(Collectors.toMap(node -> node,
+        node -> interiors.generate(layout.blueprintOf(node)), (first, second) -> first, IdentityHashMap::new));
 
     List<Quest> planned = new QuestPlanner(questWeights).plan(layout);
     content = new ContentGenerator(tileSystem.types(), contentSettings).generate(layout, generated::get, planned);
     quests = QuestContent.reconcile(planned, layout, content);
 
-    for (RoomNode node : layout.graph().rooms()) {
-      rooms.add(new TileRoom(node.index(), node, generated.get(node), content.of(node)));
-    }
+    layout.graph().rooms().stream().map(node -> new TileRoom(node.index(), node, generated.get(node), content.of(node)))
+        .forEach(rooms::add);
 
     activeRoom = layout.graph().start().index();
     logSummary(seed);

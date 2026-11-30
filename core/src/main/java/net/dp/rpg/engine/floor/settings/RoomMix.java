@@ -1,6 +1,5 @@
 package net.dp.rpg.engine.floor.settings;
 
-import java.util.ArrayList;
 import java.util.List;
 import net.dp.rpg.engine.floor.type.AbilityPhase;
 import net.dp.rpg.engine.floor.type.DefaultRoomTypes;
@@ -56,24 +55,18 @@ public record RoomMix(double shops, double minibosses, double normal, double puz
       return catalog;
     }
 
-    List<RoomTypeDefinition> result = new ArrayList<>();
-
-    for (RoomTypeDefinition definition : catalog) {
-      result.add(switch (definition.type()) {
-        case SHOP -> inlineShops
-            ? new RoomTypeDefinition(RoomType.SHOP, counted(shops), definition.shapes(), AbilityPhase.TRUNK,
-                SlotPreference.ANY, false)
-            : with(definition, counted(shops));
-        case MINIBOSS -> with(definition, counted(minibosses));
-        case NORMAL -> with(definition, new FillerWeight(normal));
-        case PUZZLE -> with(definition, new FillerWeight(puzzle));
-        case EMPTY -> with(definition, new FillerWeight(empty));
-        case COLLECTIBLE -> with(definition, new FillerWeight(collectible));
-        default -> definition;
-      });
-    }
-
-    return result;
+    return catalog.stream().map(definition -> switch (definition.type()) {
+      case SHOP -> inlineShops
+          ? new RoomTypeDefinition(RoomType.SHOP, counted(shops), definition.shapes(), AbilityPhase.TRUNK,
+              SlotPreference.ANY, false)
+          : with(definition, counted(shops));
+      case MINIBOSS -> with(definition, counted(minibosses));
+      case NORMAL -> with(definition, new FillerWeight(normal));
+      case PUZZLE -> with(definition, new FillerWeight(puzzle));
+      case EMPTY -> with(definition, new FillerWeight(empty));
+      case COLLECTIBLE -> with(definition, new FillerWeight(collectible));
+      default -> definition;
+    }).toList();
   }
 
   public RoomMix withShops(double value) {

@@ -1,8 +1,10 @@
 package net.dp.rpg.engine.content;
 
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.IdentityHashMap;
 import java.util.Map;
+import java.util.stream.Collectors;
 import net.dp.rpg.engine.floor.graph.RoomNode;
 
 public final class FloorContent {
@@ -21,12 +23,7 @@ public final class FloorContent {
   }
 
   public Map<ContentKind, Integer> totals() {
-    Map<ContentKind, Integer> totals = new EnumMap<>(ContentKind.class);
-
-    for (ContentKind kind : ContentKind.values()) {
-      totals.put(kind, total(kind));
-    }
-
-    return totals;
+    return Arrays.stream(ContentKind.values()).collect(
+        Collectors.toMap(kind -> kind, this::total, (first, second) -> first, () -> new EnumMap<>(ContentKind.class)));
   }
 }

@@ -38,14 +38,9 @@ public final class RoomReachability {
 
     boolean[] reached = flood(map, connectors.getFirst());
 
-    for (int[] tile : connectors) {
-      if (!reached[tile[0] + tile[1] * map.width()]) {
-        return Optional.of("tile %d,%d cannot be reached from %d,%d".formatted(tile[0], tile[1],
-            connectors.getFirst()[0], connectors.getFirst()[1]));
-      }
-    }
-
-    return Optional.empty();
+    return connectors.stream().filter(tile -> !reached[tile[0] + tile[1] * map.width()]).findFirst()
+        .map(tile -> "tile %d,%d cannot be reached from %d,%d".formatted(tile[0], tile[1], connectors.getFirst()[0],
+            connectors.getFirst()[1]));
   }
 
   private boolean[] flood(TileMapData map, int[] start) {

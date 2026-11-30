@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 import net.dp.rpg.engine.floor.FloorLayout;
 import net.dp.rpg.engine.floor.QuestBundle;
 import net.dp.rpg.engine.floor.graph.RoomNode;
@@ -16,11 +17,9 @@ import net.dp.rpg.engine.interior.GeneratedRoom;
 import net.dp.rpg.engine.interior.pass.RoomReachability;
 import net.dp.rpg.engine.puzzle.PuzzleKind;
 import net.dp.rpg.engine.puzzle.PuzzleSpec;
-import net.dp.rpg.engine.quest.ItemRequest;
 import net.dp.rpg.engine.quest.PuzzleRequest;
 import net.dp.rpg.engine.quest.Quest;
 import net.dp.rpg.engine.quest.QuestContent;
-import net.dp.rpg.engine.quest.TalkerRequest;
 import net.dp.rpg.engine.tile.TileTypeRegistry;
 import net.dp.rpg.engine.tile.room.RoomEdge;
 import net.dp.rpg.engine.util.RandomSource;
@@ -44,11 +43,9 @@ public final class ContentGenerator {
 
   public FloorContent generate(FloorLayout layout, Function<RoomNode, GeneratedRoom> interiors, List<Quest> quests) {
     int maxDepth = layout.graph().rooms().stream().mapToInt(RoomNode::depth).max().orElse(0);
-    Map<RoomNode, RoomContent> rooms = new IdentityHashMap<>();
-
-    for (RoomNode room : layout.graph().rooms()) {
-      rooms.put(room, place(layout, room, interiors.apply(room), maxDepth, quests));
-    }
+    Map<RoomNode, RoomContent> rooms = layout.graph().rooms().stream()
+        .collect(Collectors.toMap(room -> room, room -> place(layout, room, interiors.apply(room), maxDepth, quests),
+            (first, second) -> first, IdentityHashMap::new));
 
     return new FloorContent(rooms);
   }
@@ -67,9 +64,7 @@ public final class ContentGenerator {
     List<PuzzleRequest> questPuzzles = QuestContent.puzzles(quests, room.index());
     PuzzleKind ownKind = PuzzleKind.values()[puzzleRandom.nextInt(PuzzleKind.values().length)];
 
-    for (PuzzleRequest request : questPuzzles) {
-      placePuzzle(tiles, request.kind(), request.questId(), puzzleRandom, puzzles);
-    }
+    questPuzzles.forEach(request -> placePuzzle(tiles, request.kind(), request.questId(), puzzleRandom, puzzles));
     if (room.type() == RoomType.PUZZLE && questPuzzles.isEmpty()) {
       placePuzzle(tiles, ownKind, null, puzzleRandom, puzzles);
     }
@@ -78,16 +73,14 @@ public final class ContentGenerator {
       placeQuestGiver(tiles, entryDoors(layout, room, generated), quest.id(), random, spots);
     }
 
-    for (TalkerRequest talker : QuestContent.talkers(quests, room.index())) {
-      placeNpc(tiles, tiles.floor(settings.npcDoorClearance(), random), ContentTags.talker(talker.dialogueId()),
-          talker.questId(), spots);
-    }
+    QuestContent.talkers(quests, room.index())
+        .forEach(talker -> placeNpc(tiles, tiles.floor(settings.npcDoorClearance(), random),
+            ContentTags.talker(talker.dialogueId()), talker.questId(), spots));
 
     placeItems(room, quest != null, tiles, random, spots);
 
-    for (ItemRequest item : QuestContent.items(quests, room.index())) {
-      place(ContentKind.ITEM, ContentTags.questItem(item.itemId()), item.questId(), tiles.floor(2, random), spots);
-    }
+    QuestContent.items(quests, room.index()).forEach(item -> place(ContentKind.ITEM,
+        ContentTags.questItem(item.itemId()), item.questId(), tiles.floor(2, random), spots));
 
     if (!questGiver) {
       placeEnemies(room.type(), depth, tiles, random, spots, QuestContent.enemies(quests, room.index()));
@@ -279,13 +272,8 @@ public final class ContentGenerator {
   }
 
   private static boolean farFromAll(int[] tile, List<ContentSpot> spots, int spacing) {
-    for (ContentSpot spot : spots) {
-      if (Math.max(Math.abs(spot.x() - tile[0]), Math.abs(spot.y() - tile[1])) < spacing) {
-        return false;
-      }
-    }
-
-    return true;
+    return spots.stream()
+        .noneMatch(spot -> Math.max(Math.abs(spot.x() - tile[0]), Math.abs(spot.y() - tile[1])) < spacing);
   }
 
 }

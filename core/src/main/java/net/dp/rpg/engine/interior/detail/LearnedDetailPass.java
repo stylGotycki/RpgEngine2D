@@ -28,9 +28,7 @@ public final class LearnedDetailPass {
   public void apply(RoomCanvas canvas, WfcState groundState, Random random) {
     int[][] wallDistance = WallDistance.of(canvas.zones());
 
-    for (DetailStatistics detail : statistics.values()) {
-      scatterOne(canvas, groundState, wallDistance, detail, random);
-    }
+    statistics.values().forEach(detail -> scatterOne(canvas, groundState, wallDistance, detail, random));
   }
 
   private void scatterOne(RoomCanvas canvas, WfcState groundState, int[][] wallDistance, DetailStatistics detail,
@@ -80,12 +78,6 @@ public final class LearnedDetailPass {
       return false;
     }
 
-    for (int[] other : placed) {
-      if (Math.max(Math.abs(other[0] - x), Math.abs(other[1] - y)) < minSpacing) {
-        return true;
-      }
-    }
-
-    return false;
+    return placed.stream().anyMatch(other -> Math.max(Math.abs(other[0] - x), Math.abs(other[1] - y)) < minSpacing);
   }
 }

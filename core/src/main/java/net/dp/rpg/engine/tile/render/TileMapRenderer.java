@@ -70,9 +70,7 @@ public final class TileMapRenderer implements Disposable {
     int minY = clamp((int) Math.floor(camera.position.y - halfHeight), map.height());
     int maxY = clamp((int) Math.ceil(camera.position.y + halfHeight), map.height());
 
-    for (TileLayer layer : map.layers()) {
-      renderLayer(layer, minX, maxX, minY, maxY);
-    }
+    map.layers().forEach(layer -> renderLayer(layer, minX, maxX, minY, maxY));
   }
 
   private void renderLayer(TileLayer layer, int minX, int maxX, int minY, int maxY) {

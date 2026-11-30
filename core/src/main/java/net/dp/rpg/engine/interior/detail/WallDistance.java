@@ -19,9 +19,7 @@ final class WallDistance {
     int[][] distance = new int[width][height];
     ArrayDeque<int[]> queue = new ArrayDeque<>();
 
-    for (int[] row : distance) {
-      Arrays.fill(row, -1);
-    }
+    Arrays.stream(distance).forEach(row -> Arrays.fill(row, -1));
 
     for (int y = 0; y < height; y++) {
       for (int x = 0; x < width; x++) {

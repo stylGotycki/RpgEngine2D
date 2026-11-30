@@ -1,7 +1,9 @@
 package net.dp.rpg.engine.quest;
 
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public record QuestWeights(Map<GoalType, Double> weights) {
   public static final QuestWeights DEFAULTS = new QuestWeights(Map.of(GoalType.KILL, 1.0, GoalType.COLLECT, 0.0,
@@ -25,12 +27,7 @@ public record QuestWeights(Map<GoalType, Double> weights) {
   }
 
   public static QuestWeights only(GoalType type) {
-    Map<GoalType, Double> single = new EnumMap<>(GoalType.class);
-
-    for (GoalType each : GoalType.values()) {
-      single.put(each, each == type ? 1.0 : 0.0);
-    }
-
-    return new QuestWeights(single);
+    return new QuestWeights(Arrays.stream(GoalType.values()).collect(Collectors.toMap(each -> each,
+        each -> each == type ? 1.0 : 0.0, (first, second) -> first, () -> new EnumMap<>(GoalType.class))));
   }
 }

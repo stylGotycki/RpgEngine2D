@@ -87,11 +87,8 @@ public final class TileClasses {
       return members.getFirst();
     }
 
-    double total = 0.0;
-
-    for (int runtimeId : members) {
-      total += types.require(runtimeId).defaultWeight();
-    }
+    double total =
+        members.stream().mapToDouble(runtimeId -> types.require(runtimeId).defaultWeight()).reduce(0.0, Double::sum);
 
     double target = random.nextDouble() * total;
 

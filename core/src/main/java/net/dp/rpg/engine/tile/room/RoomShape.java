@@ -2,6 +2,7 @@ package net.dp.rpg.engine.tile.room;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
@@ -10,6 +11,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public record RoomShape(Set<RoomCell> cells, int cellsAcross, int cellsHigh) {
   public RoomShape {
@@ -96,17 +98,10 @@ public record RoomShape(Set<RoomCell> cells, int cellsAcross, int cellsHigh) {
   }
 
   public List<RoomEdge> outerEdges() {
-    List<RoomEdge> edges = new ArrayList<>();
-
-    for (RoomCell cell : cells) {
-      for (Direction direction : Direction.values()) {
-        if (!contains(cell.neighbour(direction))) {
-          edges.add(new RoomEdge(cell, direction));
-        }
-      }
-    }
-
-    return edges;
+    return cells
+        .stream().flatMap(cell -> Arrays.stream(Direction.values())
+            .filter(direction -> !contains(cell.neighbour(direction))).map(direction -> new RoomEdge(cell, direction)))
+        .collect(Collectors.toCollection(ArrayList::new));
   }
 
   private static NoSuchElementException noCells() {

@@ -64,9 +64,7 @@ public class DoorManager implements GameEventListener {
       bossDead = true;
       Array<DoorScript> doors = roomDoors.get(killed.room.id());
       if (doors != null) {
-        for (DoorScript door : doors) {
-          door.unseal();
-        }
+        doors.forEach(DoorScript::unseal);
       }
       bossDefeated.onBossDefeated(killed.room);
     }

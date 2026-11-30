@@ -82,9 +82,7 @@ public class Engine extends ApplicationAdapter implements EngineServices {
     Array<Texture> textures = new Array<>();
 
     assetManager.getAll(Texture.class, textures);
-    for (Texture texture : textures) {
-      texture.setFilter(minFilter, magFilter);
-    }
+    textures.forEach(texture -> texture.setFilter(minFilter, magFilter));
   }
 
   @Override

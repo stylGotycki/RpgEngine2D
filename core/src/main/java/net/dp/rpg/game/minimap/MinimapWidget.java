@@ -102,13 +102,10 @@ public class MinimapWidget extends Actor implements GameEventListener {
 
     fill(batch, parentAlpha, BACKGROUND, getX(), getY(), getWidth(), getHeight());
 
-    for (RoomLink door : model.knownDoors()) {
-      drawDoor(batch, parentAlpha, door);
-    }
+    model.knownDoors().forEach(door -> drawDoor(batch, parentAlpha, door));
 
-    for (RoomNode room : model.revealedRooms()) {
-      drawRoom(batch, parentAlpha, room, model.isVisited(room) ? VISITED : UNVISITED);
-    }
+    model.revealedRooms()
+        .forEach(room -> drawRoom(batch, parentAlpha, room, model.isVisited(room) ? VISITED : UNVISITED));
 
     drawFrame(batch, parentAlpha, model.current());
 

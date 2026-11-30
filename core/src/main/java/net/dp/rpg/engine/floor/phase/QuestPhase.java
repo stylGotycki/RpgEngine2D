@@ -8,6 +8,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
+import java.util.stream.Collectors;
 import net.dp.rpg.engine.floor.FloorContext;
 import net.dp.rpg.engine.floor.QuestBundle;
 import net.dp.rpg.engine.floor.graph.FloorGraph;
@@ -99,14 +100,8 @@ public final class QuestPhase {
   }
 
   private Set<RoomNode> eligible(FloorGraph graph, FloorContext context) {
-    Set<RoomNode> free = new LinkedHashSet<>();
-
-    for (RoomNode room : graph.rooms()) {
-      if (room.questId() == null && context.types().definition(room.type()).isFiller()) {
-        free.add(room);
-      }
-    }
-
-    return free;
+    return graph.rooms().stream()
+        .filter(room -> room.questId() == null && context.types().definition(room.type()).isFiller())
+        .collect(Collectors.toCollection(LinkedHashSet::new));
   }
 }

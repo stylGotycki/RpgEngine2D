@@ -4,6 +4,7 @@ import java.util.EnumMap;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 import net.dp.rpg.engine.content.ContentGenerator;
 import net.dp.rpg.engine.content.ContentKind;
 import net.dp.rpg.engine.content.ContentSpot;
@@ -37,11 +38,8 @@ public record FloorSample(int rooms, int criticalLength, int deadEnds, int loops
   public static FloorSample generate(FloorArchetype archetype, Adaptation adaptation, long seed,
       InteriorGenerator interiors, TileTypeRegistry types) {
     FloorLayout layout = new FloorGenerator().generate(archetype, adaptation.floor(), seed);
-    Map<RoomNode, GeneratedRoom> generated = new IdentityHashMap<>();
-
-    for (RoomNode node : layout.graph().rooms()) {
-      generated.put(node, interiors.generate(layout.blueprintOf(node)));
-    }
+    Map<RoomNode, GeneratedRoom> generated = layout.graph().rooms().stream().collect(Collectors.toMap(node -> node,
+        node -> interiors.generate(layout.blueprintOf(node)), (first, second) -> first, IdentityHashMap::new));
 
     List<Quest> planned = new QuestPlanner(adaptation.quests()).plan(layout);
     FloorContent content = new ContentGenerator(types, adaptation.content()).generate(layout, generated::get, planned);

@@ -1,7 +1,9 @@
 package net.dp.rpg.engine.adaptation;
 
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public record PlayerProfile(Map<PlayStyle, Double> values) {
   public static final double NEUTRAL_VALUE = 0;
@@ -13,22 +15,14 @@ public record PlayerProfile(Map<PlayStyle, Double> values) {
   public static final PlayerProfile NEUTRAL = uniform(NEUTRAL_VALUE);
 
   public PlayerProfile {
-    Map<PlayStyle, Double> copy = new EnumMap<>(PlayStyle.class);
-
-    for (PlayStyle style : PlayStyle.values()) {
-      copy.put(style, clamp(values.getOrDefault(style, NEUTRAL_VALUE)));
-    }
-    values = Map.copyOf(copy);
+    Map<PlayStyle, Double> given = values;
+    values = Arrays.stream(PlayStyle.values()).collect(
+        Collectors.toUnmodifiableMap(style -> style, style -> clamp(given.getOrDefault(style, NEUTRAL_VALUE))));
   }
 
   public static PlayerProfile uniform(double value) {
-    Map<PlayStyle, Double> values = new EnumMap<>(PlayStyle.class);
-
-    for (PlayStyle style : PlayStyle.values()) {
-      values.put(style, value);
-    }
-
-    return new PlayerProfile(values);
+    return new PlayerProfile(
+        Arrays.stream(PlayStyle.values()).collect(Collectors.toMap(style -> style, style -> value)));
   }
 
   public double get(PlayStyle style) {
@@ -42,13 +36,8 @@ public record PlayerProfile(Map<PlayStyle, Double> values) {
   }
 
   public PlayerProfile blend(PlayerProfile measured, double weight) {
-    Map<PlayStyle, Double> blended = new EnumMap<>(PlayStyle.class);
-
-    for (PlayStyle style : PlayStyle.values()) {
-      blended.put(style, get(style) * (1 - weight) + measured.get(style) * weight);
-    }
-
-    return new PlayerProfile(blended);
+    return new PlayerProfile(Arrays.stream(PlayStyle.values())
+        .collect(Collectors.toMap(style -> style, style -> get(style) * (1 - weight) + measured.get(style) * weight)));
   }
 
   static double clamp(double value) {

@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 import net.dp.rpg.engine.floor.FloorLayout;
 import net.dp.rpg.engine.floor.graph.DoorType;
 import net.dp.rpg.engine.floor.graph.RoomLink;
@@ -48,25 +49,12 @@ public final class MinimapModel {
       return true;
     }
 
-    for (RoomLink link : room.links()) {
-      if (visited.contains(link.other(room)) && link.doorType() != DoorType.SECRET) {
-        return true;
-      }
-    }
-
-    return false;
+    return room.links().stream()
+        .anyMatch(link -> visited.contains(link.other(room)) && link.doorType() != DoorType.SECRET);
   }
 
   public List<RoomNode> revealedRooms() {
-    List<RoomNode> rooms = new ArrayList<>();
-
-    for (RoomNode room : layout.graph().rooms()) {
-      if (isRevealed(room)) {
-        rooms.add(room);
-      }
-    }
-
-    return rooms;
+    return layout.graph().rooms().stream().filter(this::isRevealed).collect(Collectors.toCollection(ArrayList::new));
   }
 
   public List<RoomLink> knownDoors() {

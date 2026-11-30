@@ -47,19 +47,11 @@ final class FloorDocumentMigration {
 
     rooms.sort(Comparator.comparing(RoomDoc::at, FloorMirror::compareCells));
 
-    List<DoorDoc> doors = new ArrayList<>();
-
-    for (DoorDoc door : document.doors()) {
-      doors.add(new DoorDoc(Cells.write(mirror.apply(Cells.read(door.at()))), door.dir(), door.type()));
-    }
-
-    doors.sort(Comparator.comparing(DoorDoc::at, FloorMirror::compareCells).thenComparing(DoorDoc::dir));
-
-    List<QuestDoc> quests = new ArrayList<>();
-
-    for (QuestDoc quest : document.quests()) {
-      quests.add(new QuestDoc(quest.id(), renamed(quest.rooms(), anchors)));
-    }
+    List<DoorDoc> doors = document.doors().stream()
+        .map(door -> new DoorDoc(Cells.write(mirror.apply(Cells.read(door.at()))), door.dir(), door.type()))
+        .sorted(Comparator.comparing(DoorDoc::at, FloorMirror::compareCells).thenComparing(DoorDoc::dir)).toList();
+    List<QuestDoc> quests =
+        document.quests().stream().map(quest -> new QuestDoc(quest.id(), renamed(quest.rooms(), anchors))).toList();
 
     StateDoc state = document.state() == null ? StateDoc.empty()
         : new StateDoc(renamed(document.state().visited(), anchors), renamed(document.state().cleared(), anchors),

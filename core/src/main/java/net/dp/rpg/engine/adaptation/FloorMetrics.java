@@ -1,5 +1,6 @@
 package net.dp.rpg.engine.adaptation;
 
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.Map;
 import net.dp.rpg.engine.quest.GoalType;
@@ -19,12 +20,6 @@ public record FloorMetrics(int roomsTotal, int roomsVisited, int enemiesTotal, i
   }
 
   public int accepted(GoalType... types) {
-    int total = 0;
-
-    for (GoalType type : types) {
-      total += questsAccepted.getOrDefault(type, 0);
-    }
-
-    return total;
+    return Arrays.stream(types).mapToInt(type -> questsAccepted.getOrDefault(type, 0)).sum();
   }
 }

@@ -92,9 +92,7 @@ public final class DemoFloorPainter {
       }
     }
 
-    for (RoomEdge edge : room.outerEdges()) {
-      paintWall(ground, edge, wallId, wornId);
-    }
+    room.outerEdges().forEach(edge -> paintWall(ground, edge, wallId, wornId));
   }
 
   private void paintCross(TileGrid details, RoomCell cell, int tileId, int arm) {

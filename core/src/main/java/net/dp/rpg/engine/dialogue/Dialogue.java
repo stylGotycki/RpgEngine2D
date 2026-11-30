@@ -47,19 +47,14 @@ public record Dialogue(String id, String start, Map<String, DialogueNode> nodes)
       if (node.next() != null && !nodes.containsKey(node.next())) {
         problems.add(where + ": next '" + node.next() + "' does not exist");
       }
-      for (DialogueChoice choice : node.choices()) {
-        if (choice.next() != null && !nodes.containsKey(choice.next())) {
-          problems.add(where + ": choice '" + choice.text() + "' leads to missing '" + choice.next() + "'");
-        }
-      }
+      node.choices().stream().filter(choice -> choice.next() != null && !nodes.containsKey(choice.next()))
+          .map(choice -> where + ": choice '" + choice.text() + "' leads to missing '" + choice.next() + "'")
+          .forEach(problems::add);
     }
 
     Set<String> reached = reachable();
-    for (String nodeId : nodes.keySet()) {
-      if (!reached.contains(nodeId)) {
-        problems.add(id + "/" + nodeId + ": unreachable from '" + start + "'");
-      }
-    }
+    nodes.keySet().stream().filter(nodeId -> !reached.contains(nodeId))
+        .map(nodeId -> id + "/" + nodeId + ": unreachable from '" + start + "'").forEach(problems::add);
 
     return problems;
   }

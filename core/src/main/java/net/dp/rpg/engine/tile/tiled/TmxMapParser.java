@@ -60,9 +60,8 @@ public final class TmxMapParser {
 
     List<TileLayer> layers = new ArrayList<>();
 
-    for (Element layer : root.getChildrenByName("layer")) {
-      layers.add(parseLayer(layer, width, height, resolver, sourcePath));
-    }
+    root.getChildrenByName("layer")
+        .forEach(layer -> layers.add(parseLayer(layer, width, height, resolver, sourcePath)));
 
     if (layers.isEmpty()) {
       throw new IllegalArgumentException("Map has no tile layers: " + sourcePath);
@@ -143,9 +142,8 @@ public final class TmxMapParser {
     List<TileMapObject> objects = new ArrayList<>();
 
     for (Element group : root.getChildrenByName("objectgroup")) {
-      for (Element object : group.getChildrenByName("object")) {
-        objects.add(parseObject(object, tileWidth, tileHeight, mapHeight));
-      }
+      group.getChildrenByName("object")
+          .forEach(object -> objects.add(parseObject(object, tileWidth, tileHeight, mapHeight)));
     }
 
     return objects;

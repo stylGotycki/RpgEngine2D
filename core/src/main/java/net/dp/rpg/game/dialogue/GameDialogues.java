@@ -17,9 +17,7 @@ public final class GameDialogues {
     if (library == null) {
       DialogueLibrary loaded = new DialogueLibrary();
 
-      for (String file : FILES) {
-        loaded.add(Gdx.files.internal(file).readString("UTF-8"));
-      }
+      FILES.stream().map(file -> Gdx.files.internal(file).readString("UTF-8")).forEach(loaded::add);
       if (!loaded.problems().isEmpty()) {
         throw new IllegalStateException("Broken dialogues: " + loaded.problems());
       }

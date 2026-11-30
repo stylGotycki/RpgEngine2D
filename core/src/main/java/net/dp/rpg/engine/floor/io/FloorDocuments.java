@@ -12,8 +12,6 @@ import net.dp.rpg.engine.floor.graph.RoomLink;
 import net.dp.rpg.engine.floor.graph.RoomNode;
 import net.dp.rpg.engine.floor.settings.FloorSettings;
 import net.dp.rpg.engine.floor.shape.RoomShapeDef;
-import net.dp.rpg.engine.floor.shape.ShapeEntry;
-import net.dp.rpg.engine.floor.type.RoomTypeDefinition;
 import net.dp.rpg.engine.tile.room.Direction;
 import net.dp.rpg.engine.tile.room.RoomCell;
 import net.dp.rpg.engine.tile.room.RoomEdge;
@@ -38,13 +36,10 @@ public final class FloorDocuments {
   public static String contentHash(FloorArchetype archetype) {
     StringBuilder builder = new StringBuilder(archetype.id());
 
-    for (ShapeEntry entry : archetype.defaultShapes().entries()) {
-      builder.append('|').append(entry.shape().id()).append('=').append(entry.weight());
-    }
-
-    for (RoomTypeDefinition definition : archetype.roomTypes()) {
-      builder.append('|').append(definition.type()).append('=').append(definition.policy());
-    }
+    archetype.defaultShapes().entries().stream().map(entry -> "|" + entry.shape().id() + "=" + entry.weight())
+        .forEach(builder::append);
+    archetype.roomTypes().stream().map(definition -> "|" + definition.type() + "=" + definition.policy())
+        .forEach(builder::append);
 
     builder.append('|').append(archetype.quests().roomRatio()).append('|').append(archetype.trunkRatio()).append('|')
         .append(archetype.cellsPerRoom()).append('|').append(archetype.density()).append('|').append(archetype.aspect())
@@ -80,18 +75,10 @@ public final class FloorDocuments {
   }
 
   private static List<RoomDoc> rooms(FloorLayout floor) {
-    List<RoomNode> sorted = new ArrayList<>(floor.graph().rooms());
-
-    sorted.sort(Comparator.comparing(RoomNode::anchor, Cells.ROW_ORDER));
-
-    List<RoomDoc> docs = new ArrayList<>();
-
-    for (RoomNode room : sorted) {
-      docs.add(new RoomDoc(Cells.write(room.anchor()), Cells.write(room.cells()), room.variant().id(), rotationOf(room),
-          room.type().name(), room.phase().name(), room.questId()));
-    }
-
-    return docs;
+    return floor.graph().rooms().stream().sorted(Comparator.comparing(RoomNode::anchor, Cells.ROW_ORDER))
+        .map(room -> new RoomDoc(Cells.write(room.anchor()), Cells.write(room.cells()), room.variant().id(),
+            rotationOf(room), room.type().name(), room.phase().name(), room.questId()))
+        .toList();
   }
 
   private static int rotationOf(RoomNode room) {

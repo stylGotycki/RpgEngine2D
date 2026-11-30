@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.files.FileHandle;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 import java.util.Locale;
 import java.util.Map;
 import net.dp.rpg.engine.adaptation.Adaptation;
@@ -114,9 +115,7 @@ public class SessionLog {
 
   private static void profile(StringBuilder json, String name, PlayerProfile profile) {
     json.append('"').append(name).append("\":{");
-    for (PlayStyle style : PlayStyle.values()) {
-      field(json, style.name(), profile.get(style));
-    }
+    Arrays.stream(PlayStyle.values()).forEach(style -> field(json, style.name(), profile.get(style)));
     close(json);
     json.append(',');
   }

@@ -1,6 +1,5 @@
 package net.dp.rpg.engine.interior.prefab;
 
-import java.util.ArrayList;
 import java.util.List;
 import net.dp.rpg.engine.interior.corpus.CorpusIssue;
 import net.dp.rpg.engine.interior.corpus.CorpusSample;
@@ -26,13 +25,7 @@ public final class PrefabExtractor {
   }
 
   public static List<Prefab> extract(CorpusSample sample, List<CorpusIssue> issues) {
-    List<Prefab> prefabs = new ArrayList<>();
-
-    for (PrefabRegion region : sample.prefabs()) {
-      prefabs.add(extractOne(sample, region, issues));
-    }
-
-    return prefabs;
+    return sample.prefabs().stream().map(region -> extractOne(sample, region, issues)).toList();
   }
 
   private static Prefab extractOne(CorpusSample sample, PrefabRegion region, List<CorpusIssue> issues) {

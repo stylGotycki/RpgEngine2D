@@ -1,9 +1,11 @@
 package net.dp.rpg.engine.adaptation;
 
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.ToDoubleFunction;
+import java.util.stream.Collectors;
 import net.dp.rpg.engine.quest.GoalType;
 
 public record FloorStatistics(int floors, double rooms, double criticalLength, double criticalShare, double deadEnds,
@@ -16,11 +18,9 @@ public record FloorStatistics(int floors, double rooms, double criticalLength, d
   }
 
   public static FloorStatistics of(List<FloorSample> samples) {
-    Map<GoalType, Double> quests = new EnumMap<>(GoalType.class);
-
-    for (GoalType type : GoalType.values()) {
-      quests.put(type, mean(samples, sample -> sample.quests().getOrDefault(type, 0)));
-    }
+    Map<GoalType, Double> quests = Arrays.stream(GoalType.values())
+        .collect(Collectors.toMap(type -> type, type -> mean(samples, sample -> sample.quests().getOrDefault(type, 0)),
+            (first, second) -> first, () -> new EnumMap<>(GoalType.class)));
 
     return new FloorStatistics(samples.size(), mean(samples, FloorSample::rooms),
         mean(samples, FloorSample::criticalLength),
@@ -32,13 +32,7 @@ public record FloorStatistics(int floors, double rooms, double criticalLength, d
   }
 
   public double quests(GoalType... types) {
-    double total = 0;
-
-    for (GoalType type : types) {
-      total += quests.getOrDefault(type, 0.0);
-    }
-
-    return total;
+    return Arrays.stream(types).mapToDouble(type -> quests.getOrDefault(type, 0.0)).sum();
   }
 
   public double allQuests() {

@@ -43,9 +43,7 @@ public final class TsxTilesetParser {
     TilesetBindingBuilder binding = TilesetBinding.builder();
     List<TileType> types = new ArrayList<>();
 
-    for (Element tile : root.getChildrenByName("tile")) {
-      readTile(tile, sourcePath, binding, types);
-    }
+    root.getChildrenByName("tile").forEach(tile -> readTile(tile, sourcePath, binding, types));
 
     if (types.isEmpty()) {
       throw new IllegalArgumentException("Tileset '%s' defines no usable tiles in %s".formatted(id, sourcePath));

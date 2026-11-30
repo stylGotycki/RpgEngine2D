@@ -107,13 +107,7 @@ public final class HolePhase {
   }
 
   private boolean fitsInside(ShapeVariant variant, RoomCell origin, Set<RoomCell> allowed) {
-    for (RoomCell cell : variant.shape().cells()) {
-      if (!allowed.contains(cell.translated(origin.x(), origin.y()))) {
-        return false;
-      }
-    }
-
-    return true;
+    return variant.shape().cells().stream().allMatch(cell -> allowed.contains(cell.translated(origin.x(), origin.y())));
   }
 
   private RoomEdge hostEdgeTo(RoomNode host, RoomNode inner) {

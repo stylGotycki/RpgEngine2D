@@ -99,9 +99,7 @@ public final class FloorDebug {
   private static char[][] blank(int width, int height) {
     char[][] canvas = new char[height][width];
 
-    for (char[] row : canvas) {
-      Arrays.fill(row, GAP);
-    }
+    Arrays.stream(canvas).forEach(row -> Arrays.fill(row, GAP));
 
     return canvas;
   }

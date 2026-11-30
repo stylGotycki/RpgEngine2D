@@ -40,13 +40,9 @@ public final class FloorRestore {
     FloorGraph graph = new FloorGraph();
     Map<RoomCell, RoomNode> byAnchor = new LinkedHashMap<>();
 
-    for (RoomDoc room : startFirst(document.rooms())) {
-      byAnchor.put(Cells.read(room.at()), place(graph, room, warnings));
-    }
+    startFirst(document.rooms()).forEach(room -> byAnchor.put(Cells.read(room.at()), place(graph, room, warnings)));
 
-    for (DoorDoc door : document.doors()) {
-      connect(graph, door);
-    }
+    document.doors().forEach(door -> connect(graph, door));
 
     graph.computeDepths();
 

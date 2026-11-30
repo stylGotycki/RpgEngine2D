@@ -3,6 +3,7 @@ package net.dp.rpg.game.victory;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import java.util.Arrays;
 import java.util.List;
 import net.dp.rpg.engine.adaptation.FloorReport;
 import net.dp.rpg.engine.core.EngineServices;
@@ -34,15 +35,12 @@ public class VictoryBuilder {
   private static Table floors(List<FloorReport> reports, Skin skin) {
     Table table = new Table();
 
-    for (String header : VictorySummary.HEADER) {
-      table.add(label("[#AAAAAA]" + header + "[]", skin)).padRight(PAD).padBottom(6);
-    }
+    Arrays.stream(VictorySummary.HEADER)
+        .forEach(header -> table.add(label("[#AAAAAA]" + header + "[]", skin)).padRight(PAD).padBottom(6));
     table.row();
 
     for (String[] row : VictorySummary.rows(reports)) {
-      for (String cell : row) {
-        table.add(label(cell, skin)).padRight(PAD).padBottom(4);
-      }
+      Arrays.stream(row).forEach(cell -> table.add(label(cell, skin)).padRight(PAD).padBottom(4));
       table.row();
     }
 

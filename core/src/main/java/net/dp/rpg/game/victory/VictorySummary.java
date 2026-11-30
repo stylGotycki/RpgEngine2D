@@ -1,8 +1,10 @@
 package net.dp.rpg.game.victory;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.stream.Collectors;
 import net.dp.rpg.engine.adaptation.FloorMetrics;
 import net.dp.rpg.engine.adaptation.FloorReport;
 import net.dp.rpg.engine.adaptation.PlayStyle;
@@ -64,14 +66,9 @@ public final class VictorySummary {
   }
 
   public static String profile(PlayerProfile profile) {
-    StringBuilder text = new StringBuilder("[#FFD966]Your play style[]");
-
-    for (PlayStyle style : PlayStyle.values()) {
-      text.append('\n').append(style.label()).append(": ")
-          .append(String.format(Locale.ROOT, "%+.2f", profile.get(style)));
-    }
-
-    return text.toString();
+    return "[#FFD966]Your play style[]" + Arrays.stream(PlayStyle.values())
+        .map(style -> "\n" + style.label() + ": " + String.format(Locale.ROOT, "%+.2f", profile.get(style)))
+        .collect(Collectors.joining());
   }
 
   public static String logLine(String path) {

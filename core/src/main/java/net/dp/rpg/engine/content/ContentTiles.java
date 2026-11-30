@@ -8,6 +8,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
 import java.util.Set;
+import java.util.stream.Collectors;
 import net.dp.rpg.engine.interior.GeneratedRoom;
 import net.dp.rpg.engine.interior.pass.RoomReachability;
 import net.dp.rpg.engine.tile.TileGrid;
@@ -15,7 +16,6 @@ import net.dp.rpg.engine.tile.TileLayerKind;
 import net.dp.rpg.engine.tile.TileMapData;
 import net.dp.rpg.engine.tile.TileRole;
 import net.dp.rpg.engine.tile.TileTypeRegistry;
-import net.dp.rpg.engine.tile.room.RoomEdge;
 
 final class ContentTiles {
   private final TileTypeRegistry types;
@@ -35,9 +35,8 @@ final class ContentTiles {
     this.reachability = reachability;
     this.map = generated.map();
 
-    for (RoomEdge door : generated.blueprint().doors().keySet()) {
-      doors.add(new int[] {door.doorTileX(), door.doorTileY()});
-    }
+    generated.blueprint().doors().keySet().stream().map(door -> new int[] {door.doorTileX(), door.doorTileY()})
+        .forEach(doors::add);
 
     for (int y = 0; y < map.height(); y++) {
       for (int x = 0; x < map.width(); x++) {
@@ -51,13 +50,9 @@ final class ContentTiles {
   }
 
   List<int[]> floor(int clearance, Random random) {
-    List<int[]> pool = new ArrayList<>();
-
-    for (int[] tile : floor) {
-      if (doorDistance(tile) >= clearance && !blocked.contains(key(tile[0], tile[1]))) {
-        pool.add(tile);
-      }
-    }
+    List<int[]> pool =
+        floor.stream().filter(tile -> doorDistance(tile) >= clearance && !blocked.contains(key(tile[0], tile[1])))
+            .collect(Collectors.toCollection(ArrayList::new));
 
     Collections.shuffle(pool, random);
 

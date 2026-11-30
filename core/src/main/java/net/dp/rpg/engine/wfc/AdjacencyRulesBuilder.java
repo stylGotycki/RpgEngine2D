@@ -1,5 +1,6 @@
 package net.dp.rpg.engine.wfc;
 
+import java.util.Arrays;
 import net.dp.rpg.engine.tile.room.Direction;
 
 public final class AdjacencyRulesBuilder {
@@ -30,9 +31,7 @@ public final class AdjacencyRulesBuilder {
   }
 
   public AdjacencyRulesBuilder allowEverywhere(int token, int neighbour) {
-    for (Direction direction : Direction.values()) {
-      allow(token, direction, neighbour);
-    }
+    Arrays.stream(Direction.values()).forEach(direction -> allow(token, direction, neighbour));
 
     return this;
   }

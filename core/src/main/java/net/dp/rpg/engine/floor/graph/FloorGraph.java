@@ -50,13 +50,7 @@ public final class FloorGraph {
       }
     }
 
-    for (RoomCell hole : variant.holeCellsAt(origin)) {
-      if (!bounds.contains(hole) || !isFree(hole)) {
-        return false;
-      }
-    }
-
-    return true;
+    return variant.holeCellsAt(origin).stream().allMatch(hole -> bounds.contains(hole) && isFree(hole));
   }
 
   public RoomNode place(ShapeVariant variant, RoomCell origin) {

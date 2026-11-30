@@ -9,7 +9,6 @@ import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.Set;
 import lombok.Getter;
-import net.dp.rpg.engine.tile.TileType;
 import net.dp.rpg.engine.tile.TileTypeRegistry;
 
 public final class TilesetManager {
@@ -55,9 +54,7 @@ public final class TilesetManager {
           "Tileset id '%s' is already loaded from '%s'".formatted(definition.id(), conflicting.sourcePath()));
     }
 
-    for (TileType type : loaded.types()) {
-      typeRegistry.register(type);
-    }
+    loaded.types().forEach(typeRegistry::register);
 
     tilesetsById.put(definition.id(), definition);
     tilesetsByPath.put(path, definition);

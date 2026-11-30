@@ -7,7 +7,6 @@ import java.util.function.IntFunction;
 import net.dp.rpg.engine.tile.TileGrid;
 import net.dp.rpg.engine.tile.TileLayer;
 import net.dp.rpg.engine.tile.TileMapData;
-import net.dp.rpg.engine.tile.TileMapObject;
 import net.dp.rpg.engine.tile.TileRole;
 import net.dp.rpg.engine.tile.TileType;
 import net.dp.rpg.engine.tile.TileTypeRegistry;
@@ -85,11 +84,11 @@ public final class TileDebug {
           100.0 * filled / cells)).append(NEW_LINE);
     }
 
-    for (TileMapObject object : map.objects()) {
-      out.append("  object #%d %s '%s' at (%.1f, %.1f)%s".formatted(object.id(), object.type(), object.name(),
-          object.x(), object.y(), object.isPoint() ? "" : " size %.1fx%.1f".formatted(object.width(), object.height())))
-          .append(NEW_LINE);
-    }
+    map.objects().stream()
+        .map(object -> "  object #%d %s '%s' at (%.1f, %.1f)%s".formatted(object.id(), object.type(), object.name(),
+            object.x(), object.y(),
+            object.isPoint() ? "" : " size %.1fx%.1f".formatted(object.width(), object.height())))
+        .forEach(line -> out.append(line).append(NEW_LINE));
 
     return out.toString();
   }
@@ -124,10 +123,8 @@ public final class TileDebug {
   public String dump(TileMapData map) {
     StringBuilder out = new StringBuilder(2048);
 
-    for (TileLayer layer : map.layers()) {
-      out.append("Layer '").append(layer.name()).append("' (").append(layer.kind()).append(")").append(NEW_LINE)
-          .append(dump(layer.grid())).append(NEW_LINE);
-    }
+    map.layers().forEach(layer -> out.append("Layer '").append(layer.name()).append("' (").append(layer.kind())
+        .append(")").append(NEW_LINE).append(dump(layer.grid())).append(NEW_LINE));
 
     return out.toString();
   }

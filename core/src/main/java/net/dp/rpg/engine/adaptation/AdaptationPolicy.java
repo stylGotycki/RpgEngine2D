@@ -1,10 +1,12 @@
 package net.dp.rpg.engine.adaptation;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.stream.Collectors;
 import net.dp.rpg.engine.content.ContentSettings;
 import net.dp.rpg.engine.content.EnemyRange;
 import net.dp.rpg.engine.floor.archetype.FloorArchetype;
@@ -146,16 +148,9 @@ public final class AdaptationPolicy {
 
   private static String describe(QuestWeights quests) {
     double total = quests.weights().values().stream().mapToDouble(Double::doubleValue).sum();
-    StringBuilder text = new StringBuilder();
 
-    for (GoalType type : GoalType.values()) {
-      if (quests.of(type) > 0) {
-        text.append(text.isEmpty() ? "" : ", ").append(type).append(' ')
-            .append(Math.round(100 * quests.of(type) / total)).append('%');
-      }
-    }
-
-    return text.toString();
+    return Arrays.stream(GoalType.values()).filter(type -> quests.of(type) > 0)
+        .map(type -> type + " " + Math.round(100 * quests.of(type) / total) + "%").collect(Collectors.joining(", "));
   }
 
   private static String format(String pattern, Object... values) {

@@ -5,6 +5,8 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 public record TilesetBinding(Map<String, List<Integer>> localIdsByTypeId) {
   public TilesetBinding {
@@ -44,15 +46,8 @@ public record TilesetBinding(Map<String, List<Integer>> localIdsByTypeId) {
   }
 
   public List<String> findMissing(Iterable<String> requiredTypeIds) {
-    List<String> missing = new ArrayList<>();
-
-    for (String typeId : requiredTypeIds) {
-      if (!covers(typeId)) {
-        missing.add(typeId);
-      }
-    }
-
-    return missing;
+    return StreamSupport.stream(requiredTypeIds.spliterator(), false).filter(typeId -> !covers(typeId))
+        .collect(Collectors.toCollection(ArrayList::new));
   }
 
   public int size() {

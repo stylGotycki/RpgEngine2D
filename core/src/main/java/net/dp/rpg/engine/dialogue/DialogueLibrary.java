@@ -30,10 +30,8 @@ public final class DialogueLibrary {
       JsonValue choiceList = node.get("choices");
 
       if (choiceList != null) {
-        for (JsonValue choice : choiceList) {
-          choices.add(new DialogueChoice(choice.getString("text"), choice.getString("next", null),
-              choice.getString("action", null)));
-        }
+        choiceList.forEach(choice -> choices.add(new DialogueChoice(choice.getString("text"),
+            choice.getString("next", null), choice.getString("action", null))));
       }
 
       nodes.put(node.name(), new DialogueNode(node.name(), node.getString("speaker", null),

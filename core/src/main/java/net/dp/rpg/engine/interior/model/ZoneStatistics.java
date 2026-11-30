@@ -25,13 +25,7 @@ public final class ZoneStatistics {
   }
 
   double total() {
-    double total = 0.0;
-
-    for (double count : counts) {
-      total += count;
-    }
-
-    return total;
+    return Arrays.stream(counts).reduce(0.0, Double::sum);
   }
 
   WeightTable toWeightTable(ZoneStatistics zoneWide) {

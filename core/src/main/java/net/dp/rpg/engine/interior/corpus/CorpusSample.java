@@ -45,13 +45,7 @@ public record CorpusSample(String source, TileMapData map, RoomShape shape, Set<
   }
 
   public PrefabRegion prefabAt(int x, int y) {
-    for (PrefabRegion prefab : prefabs) {
-      if (prefab.contains(x, y)) {
-        return prefab;
-      }
-    }
-
-    return null;
+    return prefabs.stream().filter(prefab -> prefab.contains(x, y)).findFirst().orElse(null);
   }
 
   public boolean isInPrefab(int x, int y) {

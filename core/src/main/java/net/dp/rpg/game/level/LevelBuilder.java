@@ -34,7 +34,6 @@ import net.dp.rpg.engine.core.Scene;
 import net.dp.rpg.engine.core.Script;
 import net.dp.rpg.engine.dialogue.Dialogue;
 import net.dp.rpg.engine.dialogue.DialogueLibrary;
-import net.dp.rpg.engine.event.GameEvent;
 import net.dp.rpg.engine.floor.archetype.FloorArchetype;
 import net.dp.rpg.engine.floor.graph.DoorType;
 import net.dp.rpg.engine.physics.TileConverter;
@@ -254,9 +253,7 @@ public class LevelBuilder {
     QuestTracker quests =
         new QuestTracker(floor.getQuests(), floor.getLayout(), new QuestTexts(enemies, GameItems.registry()),
             new LevelQuestHooks(seed, scene, atlas, floor, player, dialogues, enemies, loot, stats));
-    for (Class<? extends GameEvent> event : QuestTracker.EVENTS) {
-      Engine.eventBus.subscribe(quests, event);
-    }
+    QuestTracker.EVENTS.forEach(event -> Engine.eventBus.subscribe(quests, event));
 
     for (TileRoom room : floor.getRooms()) {
       double depth = maxDepth == 0 ? 0 : (double) room.node().depth() / maxDepth;

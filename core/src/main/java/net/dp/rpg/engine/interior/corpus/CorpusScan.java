@@ -258,12 +258,8 @@ final class CorpusScan {
         continue;
       }
 
-      for (PrefabRegion other : regions) {
-        if (region.overlaps(other)) {
-          issues.add(CorpusIssue.errorAt(source, region.x(), tiledTop(region),
-              "PREFAB '%s' overlaps PREFAB '%s'".formatted(region.group(), other.group())));
-        }
-      }
+      regions.stream().filter(region::overlaps).map(other -> CorpusIssue.errorAt(source, region.x(), tiledTop(region),
+          "PREFAB '%s' overlaps PREFAB '%s'".formatted(region.group(), other.group()))).forEach(issues::add);
 
       regions.add(region);
     }

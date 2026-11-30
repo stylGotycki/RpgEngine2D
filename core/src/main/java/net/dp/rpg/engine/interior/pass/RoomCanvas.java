@@ -5,6 +5,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 import net.dp.rpg.engine.floor.RoomBlueprint;
 import net.dp.rpg.engine.floor.type.RoomType;
 import net.dp.rpg.engine.interior.corpus.RoomShapes;
@@ -204,14 +206,11 @@ public final class RoomCanvas {
   }
 
   private static List<TileMapObject> renumbered(List<TileMapObject> source) {
-    List<TileMapObject> numbered = new ArrayList<>(source.size());
-
-    for (TileMapObject object : source) {
-      numbered.add(new TileMapObject(numbered.size() + 1, object.name(), object.type(), object.x(), object.y(),
-          object.width(), object.height(), object.properties()));
-    }
-
-    return numbered;
+    return IntStream.range(0, source.size()).mapToObj(index -> {
+      TileMapObject object = source.get(index);
+      return new TileMapObject(index + 1, object.name(), object.type(), object.x(), object.y(), object.width(),
+          object.height(), object.properties());
+    }).collect(Collectors.toCollection(ArrayList::new));
   }
 
   public Map<String, Object> mapProperties() {

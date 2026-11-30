@@ -9,10 +9,10 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.stream.Collectors;
 import net.dp.rpg.engine.floor.FloorContext;
 import net.dp.rpg.engine.floor.graph.DoorType;
 import net.dp.rpg.engine.floor.graph.FloorGraph;
-import net.dp.rpg.engine.floor.graph.RoomLink;
 import net.dp.rpg.engine.floor.graph.RoomNode;
 import net.dp.rpg.engine.floor.graph.RoomPhase;
 import net.dp.rpg.engine.floor.settings.LoopSettings;
@@ -136,11 +136,8 @@ public final class LoopPhase {
 
     while (!pending.isEmpty()) {
       RoomNode current = pending.removeFirst();
-      List<RoomNode> next = new ArrayList<>();
-
-      for (RoomLink link : current.links()) {
-        next.add(link.other(current));
-      }
+      List<RoomNode> next =
+          current.links().stream().map(link -> link.other(current)).collect(Collectors.toCollection(ArrayList::new));
 
       if (current == extraA) {
         next.add(extraB);
@@ -160,14 +157,7 @@ public final class LoopPhase {
   }
 
   private static int maxDepthExcept(FloorGraph graph, RoomNode skip, int[] depths) {
-    int deepest = 0;
-
-    for (RoomNode room : graph.rooms()) {
-      if (room != skip) {
-        deepest = Math.max(deepest, depths == null ? room.depth() : depths[room.index()]);
-      }
-    }
-
-    return deepest;
+    return graph.rooms().stream().filter(room -> room != skip)
+        .mapToInt(room -> depths == null ? room.depth() : depths[room.index()]).reduce(0, Math::max);
   }
 }

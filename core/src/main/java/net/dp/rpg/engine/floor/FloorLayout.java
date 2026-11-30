@@ -1,6 +1,5 @@
 package net.dp.rpg.engine.floor;
 
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.List;
@@ -87,15 +86,9 @@ public record FloorLayout(String archetypeId, long seed, FloorGraph graph, RoomN
     int deltaX = -min.x();
     int deltaY = -min.y();
     FloorGraph moved = graph.translated(deltaX, deltaY);
-    List<RoomCell> movedPath = new ArrayList<>(walkerPath.size());
-
-    walkerPath.forEach(cell -> movedPath.add(cell.translated(deltaX, deltaY)));
-
-    List<QuestBundle> movedQuests = new ArrayList<>(quests.size());
-
-    for (QuestBundle bundle : quests) {
-      movedQuests.add(new QuestBundle(bundle.id(), sameRooms(moved, bundle.rooms())));
-    }
+    List<RoomCell> movedPath = walkerPath.stream().map(cell -> cell.translated(deltaX, deltaY)).toList();
+    List<QuestBundle> movedQuests =
+        quests.stream().map(bundle -> new QuestBundle(bundle.id(), sameRooms(moved, bundle.rooms()))).toList();
 
     return new FloorLayout(archetypeId, seed, moved, boss == null ? null : moved.rooms().get(boss.index()),
         sameRooms(moved, criticalPath), trunkRooms, appendixRooms, holeRooms, extraDoors, relocated, unspentAbilities,

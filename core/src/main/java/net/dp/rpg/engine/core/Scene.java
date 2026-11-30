@@ -217,12 +217,8 @@ public class Scene implements Disposable {
   }
 
   public <T extends Component> ComponentStorage<T> getComponentStorage(Class<T> componentClass) {
-    for (ComponentStorage<? extends Component> componentStorage : componentStorages) {
-      if (componentStorage.getComponentClass() == componentClass) {
-        return (ComponentStorage<T>) componentStorage;
-      }
-    }
-    return null;
+    return componentStorages.stream().filter(storage -> storage.getComponentClass() == componentClass)
+        .map(storage -> (ComponentStorage<T>) storage).findFirst().orElse(null);
   }
 
   public int createEntity() {
@@ -242,16 +238,12 @@ public class Scene implements Disposable {
   }
 
   private void deleteEntities() {
-    for (int entity : toDeleteEntities) {
-      deleteEntity(entity);
-    }
+    toDeleteEntities.forEach(this::deleteEntity);
     toDeleteEntities.clear();
   }
 
   private void deleteFixtures() {
-    for (Fixture fixture : toDeleteFixtures) {
-      fixture.getBody().destroyFixture(fixture);
-    }
+    toDeleteFixtures.forEach(fixture -> fixture.getBody().destroyFixture(fixture));
     toDeleteFixtures.clear();
   }
 
@@ -351,9 +343,7 @@ public class Scene implements Disposable {
     }
 
     if (!pendingScripts.isEmpty()) {
-      for (EntityScript script : pendingScripts) {
-        script.onStart();
-      }
+      pendingScripts.forEach(EntityScript::onStart);
       pendingScripts.clear();
     }
 

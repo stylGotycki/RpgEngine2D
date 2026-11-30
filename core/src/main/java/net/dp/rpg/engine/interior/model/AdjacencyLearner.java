@@ -1,5 +1,6 @@
 package net.dp.rpg.engine.interior.model;
 
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -124,11 +125,8 @@ public final class AdjacencyLearner {
   private Map<Zone, ZoneStatistics> freshZoneMap() {
     Map<Zone, ZoneStatistics> byZone = new EnumMap<>(Zone.class);
 
-    for (Zone zone : Zone.values()) {
-      if (zone != Zone.VOID) {
-        byZone.put(zone, ZoneStatistics.zero(classes.tokenCount()));
-      }
-    }
+    Arrays.stream(Zone.values()).filter(zone -> zone != Zone.VOID)
+        .forEach(zone -> byZone.put(zone, ZoneStatistics.zero(classes.tokenCount())));
 
     return byZone;
   }

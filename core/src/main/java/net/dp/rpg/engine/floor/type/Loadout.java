@@ -1,6 +1,7 @@
 package net.dp.rpg.engine.floor.type;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.List;
@@ -21,9 +22,7 @@ public final class Loadout {
   private Loadout(List<RoomTypeDefinition> fillers) {
     this.fillers = fillers;
 
-    for (AbilityPhase phase : AbilityPhase.values()) {
-      charges.put(phase, new ArrayList<>());
-    }
+    Arrays.stream(AbilityPhase.values()).forEach(phase -> charges.put(phase, new ArrayList<>()));
   }
 
   public static Loadout roll(RoomTypes types, Random random) {

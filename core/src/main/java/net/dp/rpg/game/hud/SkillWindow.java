@@ -66,9 +66,7 @@ public class SkillWindow extends WidgetGroup implements GameEventListener {
       this.setVisible(toggleEvent.show);
     }
     if (event instanceof SkillPointsAvailableEvent skillEvent) {
-      for (SkillField field : skillFields) {
-        field.updateState(skillEvent.skillPoints);
-      }
+      skillFields.forEach(field -> field.updateState(skillEvent.skillPoints));
     }
   }
 }

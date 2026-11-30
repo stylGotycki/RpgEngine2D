@@ -4,6 +4,8 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import net.dp.rpg.engine.interior.corpus.Zone;
 import net.dp.rpg.engine.interior.model.WalkableClasses;
 import net.dp.rpg.engine.tile.TileMapObject;
@@ -16,15 +18,10 @@ final class SpineTargets {
   }
 
   static List<int[]> of(RoomCanvas canvas, WalkableClasses walkable, List<TileMapObject> extraPoints) {
-    List<int[]> targets = new ArrayList<>();
-
-    for (RoomEdge edge : canvas.blueprint().doors().keySet()) {
-      targets.add(approachOf(edge));
-    }
-
-    for (TileMapObject point : extraPoints) {
-      targets.add(new int[] {point.tileX(), point.tileY()});
-    }
+    List<int[]> targets = Stream
+        .concat(canvas.blueprint().doors().keySet().stream().map(SpineTargets::approachOf),
+            extraPoints.stream().map(point -> new int[] {point.tileX(), point.tileY()}))
+        .collect(Collectors.toCollection(ArrayList::new));
 
     if (targets.size() == 1) {
       int[] hub = hubOf(canvas, walkable, targets.getFirst());
