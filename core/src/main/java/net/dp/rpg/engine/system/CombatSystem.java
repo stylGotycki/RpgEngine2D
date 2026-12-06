@@ -10,8 +10,9 @@ import net.dp.rpg.engine.component.HealthComponent;
 import net.dp.rpg.engine.component.PeriodicAttackComponent;
 import net.dp.rpg.engine.component.PhysicalBodyComponent;
 import net.dp.rpg.engine.component.ScriptComponent;
+import net.dp.rpg.engine.core.Scene;
 
-public class CombatSystem {
+public class CombatSystem implements System {
   private final ComponentStorage<HealthComponent> healthComponents;
   private final ComponentStorage<AttackComponent> attackComponents;
   private final ComponentStorage<PeriodicAttackComponent> periodicAttackComponents;
@@ -21,15 +22,31 @@ public class CombatSystem {
 
   private final Set<PeriodicDamageKey> periodicDamageContacts = new HashSet<>();
 
-  public CombatSystem(ComponentStorage<HealthComponent> healthComponents,
-      ComponentStorage<AttackComponent> attackComponents, ComponentStorage<PhysicalBodyComponent> bodyComponents,
-      ComponentStorage<PeriodicAttackComponent> periodicAttackComponents,
-      ComponentStorage<ScriptComponent> scriptComponents) {
-    this.healthComponents = healthComponents;
-    this.attackComponents = attackComponents;
-    this.periodicAttackComponents = periodicAttackComponents;
-    this.bodyComponents = bodyComponents;
-    this.scriptComponents = scriptComponents;
+  public CombatSystem(Scene scene) {
+    this.healthComponents = scene.getComponentStorage(HealthComponent.class);
+    this.attackComponents = scene.getComponentStorage(AttackComponent.class);
+    this.periodicAttackComponents = scene.getComponentStorage(PeriodicAttackComponent.class);
+    this.bodyComponents = scene.getComponentStorage(PhysicalBodyComponent.class);
+    this.scriptComponents = scene.getComponentStorage(ScriptComponent.class);
+  }
+
+  @Override
+  public void update(float deltaTime) {
+    int size = periodicAttackComponents.size();
+    for (int i = 0; i < size; i++) {
+      periodicAttackComponents.getByIndex(i).updateTimer(deltaTime);
+    }
+
+    for (PeriodicDamageKey contact : periodicDamageContacts) {
+      PeriodicAttackComponent periodicAttack = periodicAttackComponents.getByEntity(contact.attacker());
+      if (!periodicAttack.canAttack()) {
+        continue;
+      }
+      if (dealDamageIfPossible(contact.attacker(), contact.attacked(), periodicAttack.damage,
+        periodicAttack.knockback)) {
+        periodicAttack.resetTimer();
+      }
+    }
   }
 
   public void handleAttack(int attacker, int attacked) {
@@ -49,24 +66,6 @@ public class CombatSystem {
 
   public void stopAttack(int attacker, int attacked) {
     periodicDamageContacts.remove(new PeriodicDamageKey(attacker, attacked));
-  }
-
-  public void updatePeriodicAttack(float delta) {
-    int size = periodicAttackComponents.size();
-    for (int i = 0; i < size; i++) {
-      periodicAttackComponents.getByIndex(i).updateTimer(delta);
-    }
-
-    for (PeriodicDamageKey contact : periodicDamageContacts) {
-      PeriodicAttackComponent periodicAttack = periodicAttackComponents.getByEntity(contact.attacker());
-      if (!periodicAttack.canAttack()) {
-        continue;
-      }
-      if (dealDamageIfPossible(contact.attacker(), contact.attacked(), periodicAttack.damage,
-          periodicAttack.knockback)) {
-        periodicAttack.resetTimer();
-      }
-    }
   }
 
   private boolean dealDamageIfPossible(int attacker, int attacked, float damage, float knockback) {

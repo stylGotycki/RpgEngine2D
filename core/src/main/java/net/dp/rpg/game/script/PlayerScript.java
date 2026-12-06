@@ -19,6 +19,8 @@ import com.badlogic.gdx.physics.box2d.Fixture;
 import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.PolygonShape;
 import java.util.Optional;
+
+import com.badlogic.gdx.utils.Disposable;
 import net.dp.rpg.engine.component.AttackComponent;
 import net.dp.rpg.engine.component.ComponentStorage;
 import net.dp.rpg.engine.component.HealthComponent;
@@ -63,7 +65,7 @@ import net.dp.rpg.game.item.WeaponClass;
 import net.dp.rpg.game.level.DoorManager;
 import net.dp.rpg.game.level.TileRoom;
 
-public class PlayerScript extends EntityScript implements InputListener, GameEventListener {
+public class PlayerScript extends EntityScript implements InputListener, GameEventListener, Disposable {
   private Fixture attackFixture;
   private final FixtureDef attackFixtureDef;
   private final SpellCreator spellCreator;
@@ -551,5 +553,10 @@ public class PlayerScript extends EntityScript implements InputListener, GameEve
 
   private void message(String text) {
     Engine.eventBus.publish(GameMessageEvent.class, e -> e.text = text);
+  }
+
+  @Override
+  public void dispose() {
+    spellCreator.dispose();
   }
 }

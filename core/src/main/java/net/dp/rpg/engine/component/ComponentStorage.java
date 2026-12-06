@@ -1,27 +1,27 @@
 package net.dp.rpg.engine.component;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
+import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.utils.IntArray;
+import com.badlogic.gdx.utils.IntIntMap;
 import lombok.Getter;
 
 public class ComponentStorage<T extends Component> {
   @Getter
   private final Class<T> componentClass;
-  private final ArrayList<T> components = new ArrayList<>();
-  private final ArrayList<Integer> entities = new ArrayList<>();
-  private final Map<Integer, Integer> entityToComponentIndex = new HashMap<>();
+  private final Array<T> components = new Array<>();
+  private final IntArray entities = new IntArray();
+  private final IntIntMap entityToComponentIndex = new IntIntMap();
 
   public ComponentStorage(Class<T> componentClass) {
     this.componentClass = componentClass;
   }
 
   public int size() {
-    return components.size();
+    return components.size;
   }
 
   public T getByIndex(int index) {
-    if (components.size() > index) {
+    if (components.size > index) {
       return components.get(index);
     } else {
       return null;
@@ -29,8 +29,8 @@ public class ComponentStorage<T extends Component> {
   }
 
   public T getByEntity(int entityId) {
-    Integer index = entityToComponentIndex.get(entityId);
-    return index == null ? null : components.get(index);
+    int index = entityToComponentIndex.get(entityId, -1);
+    return index == -1 ? null : components.get(index);
   }
 
   public int getEntity(int index) {
@@ -48,26 +48,26 @@ public class ComponentStorage<T extends Component> {
 
     components.add(component);
     entities.add(entityId);
-    entityToComponentIndex.put(entityId, components.size() - 1);
+    entityToComponentIndex.put(entityId, components.size - 1);
   }
 
   public void remove(int entityId) {
-    Integer index = entityToComponentIndex.get(entityId);
+    int index = entityToComponentIndex.get(entityId, -1);
 
-    if (index == null) {
+    if (index == -1) {
       return;
     }
 
-    int last = components.size() - 1;
+    int last = components.size - 1;
 
     if (last != index) {
-      int lastEntity = entities.getLast();
+      int lastEntity = entities.peek();
       components.set(index, components.get(last));
       entities.set(index, lastEntity);
-      entityToComponentIndex.replace(lastEntity, index);
+      entityToComponentIndex.put(lastEntity, index);
     }
-    entityToComponentIndex.remove(entityId);
-    components.remove(last);
-    entities.remove(last);
+    entityToComponentIndex.remove(entityId, -1);
+    components.removeIndex(last);
+    entities.removeIndex(last);
   }
 }

@@ -10,18 +10,36 @@ import net.dp.rpg.engine.component.ComponentStorage;
 import net.dp.rpg.engine.component.MultiAnimationComponent;
 import net.dp.rpg.engine.component.MultiSpriteComponent;
 import net.dp.rpg.engine.component.SpriteComponent;
+import net.dp.rpg.engine.core.Scene;
 import net.dp.rpg.engine.sprite.SpriteId;
 
-public class AnimationSystem {
-  public void updateMultiAnimations(ComponentStorage<MultiSpriteComponent> spriteComponents,
-      ComponentStorage<MultiAnimationComponent> animationComponents, float delta) {
-    int aSize = animationComponents.size();
+public class AnimationSystem implements System {
+  private final ComponentStorage<MultiSpriteComponent> multiSpriteComponents;
+  private final ComponentStorage<MultiAnimationComponent> multiAnimationComponents;
+  private final ComponentStorage<SpriteComponent> spriteComponents;
+  private final ComponentStorage<AnimationComponent> animationComponents;
+
+  public AnimationSystem(Scene scene) {
+    multiSpriteComponents = scene.getComponentStorage(MultiSpriteComponent.class);
+    multiAnimationComponents = scene.getComponentStorage(MultiAnimationComponent.class);
+    spriteComponents = scene.getComponentStorage(SpriteComponent.class);
+    animationComponents = scene.getComponentStorage(AnimationComponent.class);
+  }
+
+  @Override
+  public void update(float deltaTime) {
+    updateAnimations(deltaTime);
+    updateMultiAnimations(deltaTime);
+  }
+
+  public void updateMultiAnimations(float delta) {
+    int aSize = multiAnimationComponents.size();
     for (int i = 0; i < aSize; i++) {
-      int entity = animationComponents.getEntity(i);
-      if (spriteComponents.hasComponent(entity)) {
+      int entity = multiAnimationComponents.getEntity(i);
+      if (multiSpriteComponents.hasComponent(entity)) {
         OrderedMap<SpriteId, AnimationSet<? extends AnimationId>> animations =
-            animationComponents.getByIndex(i).animationSets;
-        OrderedMap<SpriteId, SpriteComponent> sprites = spriteComponents.getByEntity(entity).sprites;
+            multiAnimationComponents.getByIndex(i).animationSets;
+        OrderedMap<SpriteId, SpriteComponent> sprites = multiSpriteComponents.getByEntity(entity).sprites;
         ObjectMap.Keys<SpriteId> keys = sprites.keys();
 
         for (SpriteId key : keys) {
@@ -34,8 +52,7 @@ public class AnimationSystem {
     }
   }
 
-  public void updateAnimations(ComponentStorage<SpriteComponent> spriteComponents,
-      ComponentStorage<AnimationComponent> animationComponents, float delta) {
+  public void updateAnimations(float delta) {
     int aSize = animationComponents.size();
     for (int i = 0; i < aSize; i++) {
       int entity = animationComponents.getEntity(i);

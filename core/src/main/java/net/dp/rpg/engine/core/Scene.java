@@ -14,9 +14,10 @@ import com.badlogic.gdx.physics.box2d.FixtureDef;
 import com.badlogic.gdx.physics.box2d.World;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.Disposable;
-import java.util.ArrayList;
 import java.util.BitSet;
 import java.util.concurrent.atomic.AtomicBoolean;
+
+import com.badlogic.gdx.utils.IntArray;
 import lombok.Getter;
 import net.dp.rpg.engine.component.AnimationComponent;
 import net.dp.rpg.engine.component.AttackComponent;
@@ -40,10 +41,8 @@ import net.dp.rpg.engine.input.EngineInputAdapter;
 import net.dp.rpg.engine.input.InputListener;
 import net.dp.rpg.engine.physics.CollisionDispatcher;
 import net.dp.rpg.engine.sprite.DefaultSpriteId;
-import net.dp.rpg.engine.system.AnimationSystem;
-import net.dp.rpg.engine.system.CombatSystem;
-import net.dp.rpg.engine.system.HealthSystem;
-import net.dp.rpg.engine.system.MovementSystem;
+import net.dp.rpg.engine.system.*;
+import net.dp.rpg.engine.system.System;
 import net.dp.rpg.engine.tile.TileMapData;
 import net.dp.rpg.engine.tile.TileSystem;
 import net.dp.rpg.engine.tile.room.RoomGeometry;
@@ -73,20 +72,23 @@ public class Scene implements Disposable {
       new OrthographicCamera(20, (float) Gdx.graphics.getHeight() / Gdx.graphics.getWidth() * 20);
 
   private int nextEntity = 0;
-  private final ArrayList<Integer> freeEntity = new ArrayList<>();
+  private final IntArray freeEntity = new IntArray();
   private final BitSet validEntities = new BitSet();
-  private final ArrayList<ComponentStorage<? extends Component>> componentStorages = new ArrayList<>();
-  private final ArrayList<Integer> toDeleteEntities = new ArrayList<>();
-  private final ArrayList<Fixture> toDeleteFixtures = new ArrayList<>();
+  private final Array<ComponentStorage<? extends Component>> componentStorages = new Array<>();
+  private final IntArray toDeleteEntities = new IntArray();
+  private final Array<Fixture> toDeleteFixtures = new Array<>();
 
   private SceneScript sceneScript;
   private Array<EntityScript> pendingScripts = new Array<>();
 
   private final EngineInputAdapter inputAdapter;
 
-  private final MovementSystem movementSystem = new MovementSystem();
-  private final AnimationSystem animationSystem = new AnimationSystem();
-  private final HealthSystem healthSystem = new HealthSystem();
+  private final Array<System> prePhysicsSystems = new Array<>();
+  private final Array<System> postPhysicsSystems = new Array<>();
+  private final BodySyncSystem bodySyncSystem;
+  private final MovementSystem movementSystem;
+  private final AnimationSystem animationSystem;
+  private final HealthSystem healthSystem;
   private final CombatSystem combatSystem;
 
   @Getter
@@ -113,13 +115,29 @@ public class Scene implements Disposable {
     componentStorages.add(new ComponentStorage<>(FactionComponent.class));
     componentStorages.add(new ComponentStorage<>(PeriodicAttackComponent.class));
 
-    combatSystem = new CombatSystem(getComponentStorage(HealthComponent.class),
-        getComponentStorage(AttackComponent.class), getComponentStorage(PhysicalBodyComponent.class),
-        getComponentStorage(PeriodicAttackComponent.class), getComponentStorage(ScriptComponent.class));
+    bodySyncSystem = new BodySyncSystem(this);
+    movementSystem = new MovementSystem(this);
+    animationSystem = new AnimationSystem(this);
+    healthSystem = new HealthSystem(this);
+    combatSystem = new CombatSystem(this);
+
     collisionDispatcher = new CollisionDispatcher(this, combatSystem);
     physicalWorld.setContactListener(collisionDispatcher);
 
     RayHandler.useDiffuseLight(true);
+  }
+
+  public void addComponentStorage(ComponentStorage<? extends Component> storage) {
+    if(getComponentStorage(storage.getComponentClass()) == null)
+      componentStorages.add(storage);
+  }
+
+  public void addPrePhysicsSystem(System system) {
+    prePhysicsSystems.add(system);
+  }
+
+  public void addPostPhysicsSystem(System system) {
+    postPhysicsSystems.add(system);
   }
 
   public <T extends Component> void addComponent(int entity, T component) {
@@ -179,6 +197,8 @@ public class Scene implements Disposable {
     if (component instanceof ScriptComponent scriptComp && scriptComp.script instanceof InputListener listener) {
       inputAdapter.removeListener(listener);
     }
+    if (component instanceof Disposable disposable)
+      disposable.dispose();
   }
 
   public <T extends Component> T getComponent(int entity, Class<T> componentClass) {
@@ -217,14 +237,18 @@ public class Scene implements Disposable {
   }
 
   public <T extends Component> ComponentStorage<T> getComponentStorage(Class<T> componentClass) {
-    return componentStorages.stream().filter(storage -> storage.getComponentClass() == componentClass)
-        .map(storage -> (ComponentStorage<T>) storage).findFirst().orElse(null);
+    for (int i = 0; i < componentStorages.size; i++) {
+      ComponentStorage<? extends Component> storage = componentStorages.get(i);
+      if (storage.getComponentClass() == componentClass)
+        return (ComponentStorage<T>) storage;
+    }
+    return null;
   }
 
   public int createEntity() {
     int entity;
     if (!freeEntity.isEmpty()) {
-      entity = freeEntity.removeFirst();
+      entity = freeEntity.pop();
     } else {
       entity = nextEntity++;
     }
@@ -238,7 +262,8 @@ public class Scene implements Disposable {
   }
 
   private void deleteEntities() {
-    toDeleteEntities.forEach(this::deleteEntity);
+    for (int i = 0; i < toDeleteEntities.size; i++)
+      this.deleteEntity(toDeleteEntities.get(i));
     toDeleteEntities.clear();
   }
 
@@ -352,31 +377,18 @@ public class Scene implements Disposable {
       scriptsStorage.getByIndex(i).script.update(delta);
     }
 
-    movementSystem.transformToBody(getComponentStorage(PhysicalBodyComponent.class),
-        getComponentStorage(TransformComponent.class));
+    prePhysicsSystems.forEach(s -> s.update(delta));
+
+    bodySyncSystem.update(delta);
     physicalWorld.step(delta, 6, 2);
-    healthSystem.updateInvincibility(getComponentStorage(HealthComponent.class), delta);
-    combatSystem.updatePeriodicAttack(delta);
 
-    movementSystem.updatePositions(getComponentStorage(TransformComponent.class),
-        getComponentStorage(MoveComponent.class), delta);
-    movementSystem.bodyToTransform(getComponentStorage(PhysicalBodyComponent.class),
-        getComponentStorage(TransformComponent.class));
-    movementSystem.follow(getComponentStorage(FollowComponent.class), getComponentStorage(TransformComponent.class),
-        getComponentStorage(BoundingComponent.class), delta);
-    movementSystem.boundPositions(getComponentStorage(BoundingComponent.class),
-        getComponentStorage(TransformComponent.class), delta);
-    movementSystem.transformToSprite(getComponentStorage(TransformComponent.class),
-        getComponentStorage(MultiSpriteComponent.class), getComponentStorage(SpriteComponent.class));
-    movementSystem.transformToCamera(getComponentStorage(TransformComponent.class),
-        getComponentStorage(CameraComponent.class));
-    movementSystem.transformToLight(getComponentStorage(TransformComponent.class),
-        getComponentStorage(LightComponent.class));
+    combatSystem.update(delta);
+    healthSystem.update(delta);
+    movementSystem.update(delta);
 
-    animationSystem.updateAnimations(getComponentStorage(SpriteComponent.class),
-        getComponentStorage(AnimationComponent.class), delta);
-    animationSystem.updateMultiAnimations(getComponentStorage(MultiSpriteComponent.class),
-        getComponentStorage(MultiAnimationComponent.class), delta);
+    postPhysicsSystems.forEach(s -> s.update(delta));
+
+    animationSystem.update(delta);
 
     gui.update(delta);
 

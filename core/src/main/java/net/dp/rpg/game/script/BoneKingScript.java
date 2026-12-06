@@ -3,6 +3,7 @@ package net.dp.rpg.game.script;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
+import com.badlogic.gdx.utils.Disposable;
 import net.dp.rpg.engine.component.AnimationComponent;
 import net.dp.rpg.engine.component.PhysicalBodyComponent;
 import net.dp.rpg.engine.component.TransformComponent;
@@ -15,7 +16,7 @@ import net.dp.rpg.game.entity.EnemyEntityCreator;
 import net.dp.rpg.game.level.TileFloor;
 import net.dp.rpg.game.level.TileRoom;
 
-public class BoneKingScript extends EnemyScript {
+public class BoneKingScript extends EnemyScript implements Disposable {
   private final EnemyEntityCreator enemyCreator;
   private final Vector2 targetDirection = new Vector2(1, 0);
   private final Vector2 currentDirection = new Vector2(1, 0);
@@ -71,5 +72,10 @@ public class BoneKingScript extends EnemyScript {
   public void onDamage() {
     super.onDamage();
     spawning = false;
+  }
+
+  @Override
+  public void dispose() {
+    enemyCreator.dispose();
   }
 }
