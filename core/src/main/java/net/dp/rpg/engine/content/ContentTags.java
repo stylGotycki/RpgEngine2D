@@ -19,6 +19,8 @@ public final class ContentTags {
 
   public static final String SHOP_OFFER = "shop-offer";
 
+  public static final String VAULT_KEY = "vault-key";
+
   public static final String QUEST_GIVER = "quest-giver";
 
   public static final String TALKER_PREFIX = "talker:";

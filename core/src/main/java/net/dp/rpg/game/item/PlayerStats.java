@@ -165,7 +165,7 @@ public final class PlayerStats {
       case WEAPON -> weapon;
       case ARMOR -> armor;
       case RING -> ring;
-      case POTION, QUEST -> null;
+      case POTION, KEY, QUEST -> null;
     };
   }
 
@@ -178,9 +178,67 @@ public final class PlayerStats {
       throw new IllegalArgumentException("Not a potion: " + potion.id());
     }
 
+    return occupySlot(potion);
+  }
+
+  public int addKey(ItemDef key) {
+    if (key.category() != ItemCategory.KEY) {
+      throw new IllegalArgumentException("Not a key: " + key.id());
+    }
+
+    return occupySlot(key);
+  }
+
+  public int addToSlot(ItemDef item) {
+    return switch (item.category()) {
+      case POTION -> addPotion(item);
+      case KEY -> addKey(item);
+      default -> throw new IllegalArgumentException("Item '%s' does not fit a potion slot".formatted(item.id()));
+    };
+  }
+
+  private int occupySlot(ItemDef item) {
     for (int slot = 0; slot < POTION_SLOTS; slot++) {
       if (potions[slot] == null) {
-        potions[slot] = potion;
+        potions[slot] = item;
+        return slot;
+      }
+    }
+
+    return -1;
+  }
+
+  public boolean hasKey() {
+    return keySlot() >= 0;
+  }
+
+  public boolean useKey() {
+    int slot = keySlot();
+
+    if (slot < 0) {
+      return false;
+    }
+
+    potions[slot] = null;
+    return true;
+  }
+
+  public int discardKeys() {
+    int discarded = 0;
+
+    for (int slot = 0; slot < POTION_SLOTS; slot++) {
+      if (potions[slot] != null && potions[slot].category() == ItemCategory.KEY) {
+        potions[slot] = null;
+        discarded++;
+      }
+    }
+
+    return discarded;
+  }
+
+  private int keySlot() {
+    for (int slot = 0; slot < POTION_SLOTS; slot++) {
+      if (potions[slot] != null && potions[slot].category() == ItemCategory.KEY) {
         return slot;
       }
     }
@@ -195,7 +253,7 @@ public final class PlayerStats {
   public float usePotion(int slot) {
     ItemDef potion = potions[slot];
 
-    if (potion == null) {
+    if (potion == null || potion.category() != ItemCategory.POTION) {
       return 0;
     }
 

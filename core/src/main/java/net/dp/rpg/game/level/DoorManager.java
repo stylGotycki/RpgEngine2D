@@ -15,6 +15,12 @@ import net.dp.rpg.game.script.DoorScript;
 public class DoorManager implements GameEventListener {
   public static final String SEALED_MESSAGE = "There is no way back!";
 
+  public static final String VAULT_LOCKED_MESSAGE = "The vault is locked. Look around the floor for its key.";
+
+  public static final String VAULT_OPENED_MESSAGE = "The key turns in the lock. The vault is open.";
+
+  private static final float TWIN_DISTANCE = 1.5f;
+
   private final IntMap<Array<DoorScript>> roomDoors = new IntMap<>();
   private final TileFloor floor;
   private final BossDefeatedListener bossDefeated;
@@ -35,6 +41,24 @@ public class DoorManager implements GameEventListener {
       roomDoors.put(roomId, new Array<>());
     }
     roomDoors.get(roomId).add(door);
+  }
+
+  public void linkTwins() {
+    for (IntMap.Entry<Array<DoorScript>> entry : roomDoors) {
+      for (DoorScript door : entry.value) {
+        Array<DoorScript> others = door.getBehind() == null ? null : roomDoors.get(door.getBehind().id());
+
+        if (others == null) {
+          continue;
+        }
+        for (DoorScript other : others) {
+          if (other.getRoomEdge() == door.getRoomEdge().opposite()
+              && other.getCenter().dst(door.getCenter()) <= TWIN_DISTANCE) {
+            door.setTwin(other);
+          }
+        }
+      }
+    }
   }
 
   @Override

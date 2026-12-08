@@ -23,6 +23,9 @@ public final class ItemDescriptions {
 
     if (item.category() == ItemCategory.QUEST) {
       lines.add(GREEN + "Needed for a quest" + END);
+    } else if (item.category() == ItemCategory.KEY) {
+      lines.add(GREEN + "Opens a vault on this floor" + END);
+      lines.add(GREY + "Uses a potion slot. Lost on the next floor." + END);
     } else if (item.category() == ItemCategory.POTION) {
       lines.add(GREEN + potion(item) + END);
     } else {
@@ -64,6 +67,7 @@ public final class ItemDescriptions {
       case ARMOR -> "Armor";
       case RING -> "Ring";
       case POTION -> item.big() ? "Large potion (50 s)" : "Small potion (20 s)";
+      case KEY -> "Key";
       case QUEST -> "Quest item";
     };
   }

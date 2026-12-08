@@ -5,5 +5,6 @@ public enum ItemCategory {
   ARMOR,
   RING,
   POTION,
+  KEY,
   QUEST
 }

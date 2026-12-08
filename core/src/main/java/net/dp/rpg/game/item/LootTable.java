@@ -6,6 +6,8 @@ import java.util.Random;
 import net.dp.rpg.engine.content.ContentTags;
 
 public final class LootTable {
+  public static final String VAULT_KEY_ID = "vault_key";
+
   private static final double UNIQUE_WEIGHT = 0.03;
 
   private final ItemRegistry items;
@@ -20,6 +22,7 @@ public final class LootTable {
       case ContentTags.POTION -> potion(random, depth);
       case ContentTags.HEALING_POTION -> potion(PotionEffect.HEAL, random, depth);
       case ContentTags.LOOT -> random.nextBoolean() ? equipment(random, depth, List.of()) : potion(random, depth);
+      case ContentTags.VAULT_KEY -> items.get(VAULT_KEY_ID);
       default -> throw new IllegalArgumentException("Not an item pool: " + tag);
     };
   }

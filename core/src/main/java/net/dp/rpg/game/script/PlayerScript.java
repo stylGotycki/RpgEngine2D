@@ -66,6 +66,8 @@ import net.dp.rpg.game.level.DoorManager;
 import net.dp.rpg.game.level.TileRoom;
 
 public class PlayerScript extends EntityScript implements InputListener, GameEventListener, Disposable {
+  public static final String KEY_HINT = "The key opens a vault. Use it at the vault door.";
+
   private Fixture attackFixture;
   private final FixtureDef attackFixtureDef;
   private final SpellCreator spellCreator;
@@ -306,13 +308,7 @@ public class PlayerScript extends EntityScript implements InputListener, GameEve
       } else if (npcReached != null) {
         npcReached.talk(dialogues, GameDialogues.library());
       } else if (doorReached != null) {
-        if (!doorReached.open()) {
-          if (doorReached.isSealed()) {
-            message(DoorManager.SEALED_MESSAGE);
-          } else {
-            Gdx.app.log("Door", "Locked. K unlocks it (debug, until keys exist).");
-          }
-        }
+        openDoor(doorReached);
       } else {
         Vector2 at = getComponent(TransformComponent.class).position;
         Engine.eventBus.publish(InteractEvent.class, e -> {
@@ -371,6 +367,21 @@ public class PlayerScript extends EntityScript implements InputListener, GameEve
     getComponent(MultiAnimationComponent.class).animationSets.get(PlayerSpriteId.BODY).play(PlayerAnimationId.DEATH);
     Engine.eventBus.publish(PlayerDeathEvent.class, e -> e.playerId = getEntity());
     isDead = true;
+  }
+
+  private void openDoor(DoorScript door) {
+    if (door.open()) {
+      return;
+    }
+    if (door.isSealed()) {
+      message(DoorManager.SEALED_MESSAGE);
+    } else if (stats.useKey()) {
+      door.unlock();
+      door.open();
+      message(DoorManager.VAULT_OPENED_MESSAGE);
+    } else {
+      message(DoorManager.VAULT_LOCKED_MESSAGE);
+    }
   }
 
   public void addSkillPoint() {
@@ -482,7 +493,7 @@ public class PlayerScript extends EntityScript implements InputListener, GameEve
         return;
       }
       stats.equip(item).ifPresent(this::drop);
-    } else if (stats.addPotion(item) < 0) {
+    } else if (stats.addToSlot(item) < 0) {
       message("No free potion slot (1, 2, 3)");
       return;
     }
@@ -525,6 +536,10 @@ public class PlayerScript extends EntityScript implements InputListener, GameEve
   private void usePotion(int slot) {
     ItemDef potion = stats.potion(slot);
     if (potion == null) {
+      return;
+    }
+    if (potion.category() == ItemCategory.KEY) {
+      message(KEY_HINT);
       return;
     }
     float heal = stats.usePotion(slot);

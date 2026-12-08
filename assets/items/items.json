@@ -53,6 +53,8 @@
     { "id": "potion_speed_big", "name": "Large Speed Potion", "category": "POTION", "potion": "SPEED", "big": true },
     { "id": "potion_wisdom_small", "name": "Small Intelligence Potion", "category": "POTION", "potion": "WISDOM", "big": false },
     { "id": "potion_wisdom_big", "name": "Large Intelligence Potion", "category": "POTION", "potion": "WISDOM", "big": true },
+    { "id": "vault_key", "name": "Vault Key", "category": "KEY" },
+
     { "id": "quest_relic", "name": "Relic", "category": "QUEST" },
     { "id": "quest_ore", "name": "Silver Nugget", "category": "QUEST" },
     { "id": "quest_herb", "name": "Herb of the Depths", "category": "QUEST" }

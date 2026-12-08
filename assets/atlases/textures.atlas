@@ -256,6 +256,13 @@ items/sword
   orig: 10, 10
   offset: 0, 0
   index: -1
+items/vault_key
+  rotate: false
+  xy: 242, 2
+  size: 10, 10
+  orig: 10, 10
+  offset: 0, 0
+  index: -1
 items/wand
   rotate: false
   xy: 216, 2

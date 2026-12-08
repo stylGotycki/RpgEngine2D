@@ -10,6 +10,10 @@
     { "id": "narrator.room.VAULT", "start": "a", "nodes": {
       "a": { "text": "A vault. Someone really did not want this to be found." }
     } },
+    { "id": "narrator.room.POWER_FIELD", "start": "a", "nodes": {
+      "a": { "text": "A place of power. The old altar still hums with magic.", "next": "b" },
+      "b": { "text": "Stand by the altar and press E to draw strength from it." }
+    } },
     { "id": "narrator.room.MINIBOSS", "start": "a", "nodes": {
       "a": { "text": "The cobwebs tremble. Something big has sensed your steps." }
     } },

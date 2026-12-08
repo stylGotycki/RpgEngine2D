@@ -36,6 +36,7 @@ import net.dp.rpg.engine.dialogue.Dialogue;
 import net.dp.rpg.engine.dialogue.DialogueLibrary;
 import net.dp.rpg.engine.floor.archetype.FloorArchetype;
 import net.dp.rpg.engine.floor.graph.DoorType;
+import net.dp.rpg.engine.floor.type.RoomType;
 import net.dp.rpg.engine.physics.TileConverter;
 import net.dp.rpg.engine.puzzle.PuzzleSpec;
 import net.dp.rpg.engine.tile.room.RoomEdge;
@@ -57,6 +58,7 @@ import net.dp.rpg.game.entity.HatchCreator;
 import net.dp.rpg.game.entity.ItemPickupCreator;
 import net.dp.rpg.game.entity.NpcCreator;
 import net.dp.rpg.game.entity.PlayerCreator;
+import net.dp.rpg.game.entity.PowerCoreCreator;
 import net.dp.rpg.game.event.EnemyKilledEvent;
 import net.dp.rpg.game.event.EnterRoomEvent;
 import net.dp.rpg.game.event.GameMessageEvent;
@@ -160,11 +162,12 @@ public class LevelBuilder {
         Fixture doorFixture = scene.createFixture(doorId, fixtureDef);
 
         DoorScript script = new DoorScript(room, door.direction(), doorFixture, room.doorType(door) == DoorType.LOCKED,
-            new Vector2(worldX(room, x), worldY(room, y)));
+            new Vector2(worldX(room, x), worldY(room, y)), floor.roomBehind(room, door));
         scene.addComponent(doorId, new ScriptComponent(script));
         doorManager.addDoor(room.id(), script);
       }
     }
+    doorManager.linkTwins();
 
     List<PuzzleScript> puzzles = new ArrayList<>();
     BodyDef puzzleBody = new BodyDef();
@@ -193,6 +196,9 @@ public class LevelBuilder {
     int player = playerCreator.create(worldX(start, spawn[0]), worldY(start, spawn[1]));
     playerEntity[0] = player;
     puzzles.forEach(puzzle -> puzzle.setPlayer(player));
+    PowerCoreCreator powerCoreCreator = new PowerCoreCreator(scene, floor);
+    floor.getRooms().stream().filter(room -> room.node().type() == RoomType.POWER_FIELD)
+        .forEach(room -> powerCoreCreator.create(room, player));
     HealthComponent playerHealth = scene.getComponentStorage(HealthComponent.class).getByEntity(player);
     playerHealth.health = carry.healthFor(playerHealth.maxHealth);
 

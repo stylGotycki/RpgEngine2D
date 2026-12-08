@@ -3,10 +3,12 @@ package net.dp.rpg.engine.content;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.EnumSet;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import net.dp.rpg.engine.floor.FloorLayout;
@@ -25,6 +27,9 @@ import net.dp.rpg.engine.tile.room.RoomEdge;
 import net.dp.rpg.engine.util.RandomSource;
 
 public final class ContentGenerator {
+  private static final Set<RoomType> NO_KEY_ROOMS =
+      EnumSet.of(RoomType.START, RoomType.BOSS, RoomType.SHOP, RoomType.VAULT);
+
   private final TileTypeRegistry types;
 
   private final RoomReachability reachability;
@@ -43,14 +48,36 @@ public final class ContentGenerator {
 
   public FloorContent generate(FloorLayout layout, Function<RoomNode, GeneratedRoom> interiors, List<Quest> quests) {
     int maxDepth = layout.graph().rooms().stream().mapToInt(RoomNode::depth).max().orElse(0);
+    Map<RoomNode, Integer> keys = vaultKeys(layout);
     Map<RoomNode, RoomContent> rooms = layout.graph().rooms().stream()
-        .collect(Collectors.toMap(room -> room, room -> place(layout, room, interiors.apply(room), maxDepth, quests),
+        .collect(Collectors.toMap(room -> room,
+            room -> place(layout, room, interiors.apply(room), maxDepth, quests, keys.getOrDefault(room, 0)),
             (first, second) -> first, IdentityHashMap::new));
 
     return new FloorContent(rooms);
   }
 
-  RoomContent place(FloorLayout layout, RoomNode room, GeneratedRoom generated, int maxDepth, List<Quest> quests) {
+  static Map<RoomNode, Integer> vaultKeys(FloorLayout layout) {
+    List<RoomNode> rooms = layout.graph().rooms();
+    List<RoomNode> holders = rooms.stream().filter(room -> !NO_KEY_ROOMS.contains(room.type())).toList();
+    List<RoomNode> pool =
+        holders.isEmpty() ? rooms.stream().filter(room -> room.type() != RoomType.VAULT).toList() : holders;
+    Map<RoomNode, Integer> keys = new IdentityHashMap<>();
+
+    if (pool.isEmpty()) {
+      return keys;
+    }
+
+    rooms.stream().filter(room -> room.type() == RoomType.VAULT).forEach(vault -> {
+      Random random = RandomSource.derive(layout.seed(), "vault-key:" + vault.index());
+      keys.merge(pool.get(random.nextInt(pool.size())), 1, Integer::sum);
+    });
+
+    return keys;
+  }
+
+  RoomContent place(FloorLayout layout, RoomNode room, GeneratedRoom generated, int maxDepth, List<Quest> quests,
+      int keys) {
     Random random = RandomSource.derive(layout.seed(), "content:" + room.index());
     ContentTiles tiles = new ContentTiles(generated, types, reachability);
     List<ContentSpot> spots = new ArrayList<>();
@@ -86,7 +113,17 @@ public final class ContentGenerator {
       placeEnemies(room.type(), depth, tiles, random, spots, QuestContent.enemies(quests, room.index()));
     }
 
+    placeKeys(keys, tiles, RandomSource.derive(layout.seed(), "vault-key-spot:" + room.index()), spots);
+
     return new RoomContent(spots, puzzles);
+  }
+
+  private void placeKeys(int keys, ContentTiles tiles, Random random, List<ContentSpot> spots) {
+    for (int i = 0; i < keys; i++) {
+      List<int[]> pool = tiles.floor(2, random);
+
+      place(ContentKind.ITEM, ContentTags.VAULT_KEY, pool.isEmpty() ? tiles.floor(1, random) : pool, spots);
+    }
   }
 
   private void placePuzzle(ContentTiles tiles, PuzzleKind kind, String questId, Random random,

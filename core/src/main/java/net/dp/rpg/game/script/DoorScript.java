@@ -3,6 +3,7 @@ package net.dp.rpg.game.script;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Fixture;
 import lombok.Getter;
+import lombok.Setter;
 import net.dp.rpg.engine.core.EntityScript;
 import net.dp.rpg.engine.tile.room.Direction;
 import net.dp.rpg.game.level.TileRoom;
@@ -25,8 +26,17 @@ public class DoorScript extends EntityScript {
   @Getter
   private final Vector2 center;
 
-  public DoorScript(TileRoom room, Direction roomEdge, Fixture fixture, boolean locked, Vector2 center) {
+  @Getter
+  private final TileRoom behind;
+
+  @Getter
+  @Setter
+  private DoorScript twin;
+
+  public DoorScript(TileRoom room, Direction roomEdge, Fixture fixture, boolean locked, Vector2 center,
+      TileRoom behind) {
     this.room = room;
+    this.behind = behind;
     this.center = new Vector2(center);
     this.roomEdge = roomEdge;
     this.fixture = fixture;
@@ -48,6 +58,9 @@ public class DoorScript extends EntityScript {
 
   public void unlock() {
     locked = false;
+    if (twin != null) {
+      twin.locked = false;
+    }
   }
 
   public void seal() {
