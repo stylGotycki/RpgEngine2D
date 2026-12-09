@@ -5,14 +5,17 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Body;
 import com.badlogic.gdx.utils.Disposable;
 import net.dp.rpg.engine.component.AnimationComponent;
+import net.dp.rpg.engine.component.HealthComponent;
 import net.dp.rpg.engine.component.PhysicalBodyComponent;
 import net.dp.rpg.engine.component.TransformComponent;
+import net.dp.rpg.engine.core.Engine;
 import net.dp.rpg.engine.util.Utils;
 import net.dp.rpg.game.appearance.EnemyAnimationId;
 import net.dp.rpg.game.dialogue.DialogueController;
 import net.dp.rpg.game.enemy.EnemyDef;
 import net.dp.rpg.game.enemy.GameEnemies;
 import net.dp.rpg.game.entity.EnemyEntityCreator;
+import net.dp.rpg.game.event.BossHealthChangeEvent;
 import net.dp.rpg.game.level.TileFloor;
 import net.dp.rpg.game.level.TileRoom;
 
@@ -71,6 +74,7 @@ public class BoneKingScript extends EnemyScript implements Disposable {
   @Override
   public void onDamage() {
     super.onDamage();
+    Engine.eventBus.publish(BossHealthChangeEvent.class, e -> e.currentHealth = getComponent(HealthComponent.class).health);
     spawning = false;
   }
 

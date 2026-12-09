@@ -34,6 +34,7 @@ import net.dp.rpg.engine.core.EntityScript;
 import net.dp.rpg.engine.core.Script;
 import net.dp.rpg.engine.event.GameEvent;
 import net.dp.rpg.engine.event.GameEventListener;
+import net.dp.rpg.engine.floor.type.RoomType;
 import net.dp.rpg.engine.input.InputListener;
 import net.dp.rpg.engine.tile.room.Direction;
 import net.dp.rpg.engine.util.Utils;
@@ -44,18 +45,7 @@ import net.dp.rpg.game.dialogue.GameDialogues;
 import net.dp.rpg.game.enemy.EnemyDef;
 import net.dp.rpg.game.entity.ItemPickupCreator;
 import net.dp.rpg.game.entity.SpellCreator;
-import net.dp.rpg.game.event.EnterRoomEvent;
-import net.dp.rpg.game.event.GameMessageEvent;
-import net.dp.rpg.game.event.HealthChangeEvent;
-import net.dp.rpg.game.event.InteractEvent;
-import net.dp.rpg.game.event.ItemHoverEvent;
-import net.dp.rpg.game.event.ItemPickedEvent;
-import net.dp.rpg.game.event.PlayerDamagedEvent;
-import net.dp.rpg.game.event.PlayerDeathEvent;
-import net.dp.rpg.game.event.PotionUsedEvent;
-import net.dp.rpg.game.event.SkillPointUsedEvent;
-import net.dp.rpg.game.event.SkillPointsAvailableEvent;
-import net.dp.rpg.game.event.SkillWindowToggleEvent;
+import net.dp.rpg.game.event.*;
 import net.dp.rpg.game.item.ItemCategory;
 import net.dp.rpg.game.item.ItemDef;
 import net.dp.rpg.game.item.PlayerStats;
@@ -239,7 +229,8 @@ public class PlayerScript extends EntityScript implements InputListener, GameEve
         return;
       }
       Script script = scriptComponent.script;
-      if (script instanceof DoorScript doorScript) {
+      if (script instanceof DoorScript doorScript && !doorScript.isSealed() && doorScript.isClosed()) {
+        message("[E] Open the door");
         doorReached = doorScript;
       }
     } else if (isCategory(otherCategory, NPC) && isCategory(category, SENSOR)) {
@@ -332,8 +323,6 @@ public class PlayerScript extends EntityScript implements InputListener, GameEve
         e.yPos = tempVector3.y;
       });
       isSkillWindowOpen = !isSkillWindowOpen;
-    } else if (keycode == Input.Keys.Z) {
-      addSkillPoint();
     } else {
       return false;
     }
@@ -348,7 +337,7 @@ public class PlayerScript extends EntityScript implements InputListener, GameEve
   @Override
   public void onDamage() {
     HealthComponent health = getComponent(HealthComponent.class);
-    Engine.eventBus.publish(HealthChangeEvent.class, e -> e.currentHealth = health.health);
+    Engine.eventBus.publish(PlayerHealthChangeEvent.class, e -> e.currentHealth = health.health);
     float amount = lastDamage;
 
     String source = lastDamageSource;
@@ -445,6 +434,8 @@ public class PlayerScript extends EntityScript implements InputListener, GameEve
   public void onEvent(GameEvent event) {
     if (event instanceof EnterRoomEvent enterRoomEvent) {
       currentRoom = enterRoomEvent.room;
+      if (enterRoomEvent.room.node().type() == RoomType.BOSS)
+        Engine.eventBus.publish(BossRoomEnterEvent.class, e -> e.bossHealth = 700);
     } else if (event instanceof SkillPointUsedEvent skillPointEvent) {
       Stat stat = Stat.of(skillPointEvent.skillType);
       stats.setBase(stat, Math.max(stats.base(stat), skillPointEvent.level));
@@ -520,7 +511,7 @@ public class PlayerScript extends EntityScript implements InputListener, GameEve
   }
 
   private void removePickups(ItemPickupScript taken) {
-    getScene().setToDelete(taken.getEntity());
+    getScene().setEntityToDelete(taken.getEntity());
     if (taken.group() == null) {
       return;
     }
@@ -528,7 +519,7 @@ public class PlayerScript extends EntityScript implements InputListener, GameEve
     for (int i = 0; i < scripts.size(); i++) {
       if (scripts.getByIndex(i).script instanceof ItemPickupScript other && other != taken
           && taken.group().equals(other.group())) {
-        getScene().setToDelete(other.getEntity());
+        getScene().setEntityToDelete(other.getEntity());
       }
     }
   }
@@ -546,7 +537,7 @@ public class PlayerScript extends EntityScript implements InputListener, GameEve
     if (heal > 0) {
       HealthComponent health = getComponent(HealthComponent.class);
       health.addHealth(heal);
-      Engine.eventBus.publish(HealthChangeEvent.class, e -> e.currentHealth = health.health);
+      Engine.eventBus.publish(PlayerHealthChangeEvent.class, e -> e.currentHealth = health.health);
     }
     Engine.eventBus.publish(PotionUsedEvent.class, e -> {
       e.potion = potion;

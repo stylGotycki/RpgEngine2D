@@ -93,14 +93,14 @@ public class TileConverter {
     }
 
     int firstX = x;
-    int firxtY = y;
+    int firstY = y;
 
     addVertex(vertices, x, y);
     int maxSteps = 4 * (tempWidth + 2) * (tempHeight + 2);
     int steps = 0;
     while (true) {
       if (++steps > maxSteps) {
-        Gdx.app.error("TileConverter", "Wall contour from (" + firstX + ", " + firxtY + ") does not close; skipped");
+        Gdx.app.error("TileConverter", "Wall contour from (" + firstX + ", " + firstY + ") does not close; skipped");
         shape.dispose();
         return null;
       }
@@ -118,7 +118,7 @@ public class TileConverter {
         case WEST -> x--;
       }
 
-      if ((x == firstX && y == firxtY)) {
+      if ((x == firstX && y == firstY)) {
         break;
       }
       switch (direction) {

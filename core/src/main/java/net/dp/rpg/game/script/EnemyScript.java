@@ -77,7 +77,7 @@ public class EnemyScript extends EntityScript {
       return;
     }
     dead = true;
-    getScene().setToDelete(getEntity());
+    getScene().setEntityToDelete(getEntity());
     Engine.eventBus.publish(EnemyKilledEvent.class, e -> {
       e.enemy = enemy;
       e.room = home;

@@ -8,29 +8,13 @@ import com.badlogic.gdx.graphics.g2d.ParticleEffect;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.scenes.scene2d.ui.ProgressBar;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 import net.dp.rpg.engine.core.AbstractGame;
 import net.dp.rpg.engine.core.Engine;
 import net.dp.rpg.engine.core.Scene;
 import net.dp.rpg.game.debug.AtlasCheck;
-import net.dp.rpg.game.event.DialogueChoiceEvent;
-import net.dp.rpg.game.event.DialogueEndedEvent;
-import net.dp.rpg.game.event.EnemyKilledEvent;
-import net.dp.rpg.game.event.EnterRoomEvent;
-import net.dp.rpg.game.event.GameMessageEvent;
-import net.dp.rpg.game.event.HealthChangeEvent;
-import net.dp.rpg.game.event.InteractEvent;
-import net.dp.rpg.game.event.ItemHoverEvent;
-import net.dp.rpg.game.event.ItemPickedEvent;
-import net.dp.rpg.game.event.NpcActionEvent;
-import net.dp.rpg.game.event.PlayerDamagedEvent;
-import net.dp.rpg.game.event.PlayerDeathEvent;
-import net.dp.rpg.game.event.PotionUsedEvent;
-import net.dp.rpg.game.event.PuzzleSolvedEvent;
-import net.dp.rpg.game.event.QuestEvent;
-import net.dp.rpg.game.event.SkillPointUsedEvent;
-import net.dp.rpg.game.event.SkillPointsAvailableEvent;
-import net.dp.rpg.game.event.SkillWindowToggleEvent;
+import net.dp.rpg.game.event.*;
 import net.dp.rpg.game.hud.GameFonts;
 import net.dp.rpg.game.menu.MenuBuilder;
 import net.dp.rpg.game.script.GlobalScript;
@@ -48,7 +32,7 @@ public class Game extends AbstractGame {
     getEngine().getAssetManager().load("particles/button_dust.p", ParticleEffect.class, param);
     getEngine().getAssetManager().load("particles/menu_dust.p", ParticleEffect.class, param);
 
-    Engine.poolManager.addPool(HealthChangeEvent.class, HealthChangeEvent::new);
+    Engine.poolManager.addPool(PlayerHealthChangeEvent.class, PlayerHealthChangeEvent::new);
     Engine.poolManager.addPool(EnterRoomEvent.class, EnterRoomEvent::new);
     Engine.poolManager.addPool(SkillWindowToggleEvent.class, SkillWindowToggleEvent::new);
     Engine.poolManager.addPool(SkillPointsAvailableEvent.class, SkillPointsAvailableEvent::new);
@@ -66,6 +50,8 @@ public class Game extends AbstractGame {
     Engine.poolManager.addPool(InteractEvent.class, InteractEvent::new);
     Engine.poolManager.addPool(PuzzleSolvedEvent.class, PuzzleSolvedEvent::new);
     Engine.poolManager.addPool(PlayerDeathEvent.class, PlayerDeathEvent::new);
+    Engine.poolManager.addPool(BossHealthChangeEvent.class, BossHealthChangeEvent::new);
+    Engine.poolManager.addPool(BossRoomEnterEvent.class, BossRoomEnterEvent::new);
 
     getEngine().getAssetManager().finishLoading();
 
@@ -90,6 +76,15 @@ public class Game extends AbstractGame {
     patch = patchDrawable.getPatch();
     patch.scale(healthBarScale, healthBarScale);
     patchDrawable.setPatch(patch);
+
+    ProgressBar.ProgressBarStyle bossHealthBarStyle = skin.get("boss-health-bar", ProgressBar.ProgressBarStyle.class);
+    patchDrawable = (NinePatchDrawable) bossHealthBarStyle.knobBefore;
+    patch = patchDrawable.getPatch();
+    patch.scale(healthBarScale, healthBarScale);
+    patchDrawable.setPatch(patch);
+    Drawable skullDrawable = bossHealthBarStyle.knob;
+    skullDrawable.setMinWidth(skullDrawable.getMinWidth()*healthBarScale);
+    skullDrawable.setMinHeight(skullDrawable.getMinHeight()*healthBarScale);
 
     getEngine().setTextureFilters(Texture.TextureFilter.Linear, Texture.TextureFilter.Nearest);
     AtlasCheck.report(atlasFile);

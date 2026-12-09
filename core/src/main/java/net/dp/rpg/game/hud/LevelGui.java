@@ -10,11 +10,7 @@ import net.dp.rpg.engine.core.EngineServices;
 import net.dp.rpg.engine.core.Gui;
 import net.dp.rpg.engine.core.Scene;
 import net.dp.rpg.game.dialogue.DialogueController;
-import net.dp.rpg.game.event.GameMessageEvent;
-import net.dp.rpg.game.event.HealthChangeEvent;
-import net.dp.rpg.game.event.ItemHoverEvent;
-import net.dp.rpg.game.event.SkillPointsAvailableEvent;
-import net.dp.rpg.game.event.SkillWindowToggleEvent;
+import net.dp.rpg.game.event.*;
 import net.dp.rpg.game.item.PlayerStats;
 import net.dp.rpg.game.minimap.MinimapWidget;
 import net.dp.rpg.game.quest.QuestTracker;
@@ -62,11 +58,19 @@ public class LevelGui {
     skillWindow.showLevels(stats);
     table.top().left();
     HealthComponent playerHealth = scene.getComponentStorage(HealthComponent.class).getByEntity(playerId);
-    HealthBar healthBar = new HealthBar(playerHealth.maxHealth, skin);
-    Engine.eventBus.subscribe(healthBar, HealthChangeEvent.class);
+    PlayerHealthBar healthBar = new PlayerHealthBar(playerHealth.maxHealth, skin);
+    Engine.eventBus.subscribe(healthBar, PlayerHealthChangeEvent.class);
     table.add(healthBar).pad(16).padBottom(8).left().row();
     table.add(new InventoryWidget(stats, atlas, skin)).padLeft(16).padBottom(8).left().row();
     table.add(new StatBarsWidget(stats, atlas, skin)).padLeft(16).left();
+    BossHealthBar bossHealthBar = new BossHealthBar(100, skin);
+    Engine.eventBus.subscribe(bossHealthBar, BossRoomEnterEvent.class);
+    Engine.eventBus.subscribe(bossHealthBar, BossHealthChangeEvent.class);
+    Table bossTable = new Table();
+    bossTable.bottom();
+    bossTable.add(bossHealthBar).padBottom(16);
+    stack.add(bossTable);
+    bossHealthBar.hide();
     healthBar.update(playerHealth.health);
   }
 }

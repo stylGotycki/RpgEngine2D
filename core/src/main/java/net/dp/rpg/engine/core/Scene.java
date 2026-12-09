@@ -72,7 +72,7 @@ public class Scene implements Disposable {
       new OrthographicCamera(20, (float) Gdx.graphics.getHeight() / Gdx.graphics.getWidth() * 20);
 
   private int nextEntity = 0;
-  private final IntArray freeEntity = new IntArray();
+  private final IntArray freeEntities = new IntArray();
   private final BitSet validEntities = new BitSet();
   private final Array<ComponentStorage<? extends Component>> componentStorages = new Array<>();
   private final IntArray toDeleteEntities = new IntArray();
@@ -127,7 +127,7 @@ public class Scene implements Disposable {
     RayHandler.useDiffuseLight(true);
   }
 
-  public void addComponentStorage(ComponentStorage<? extends Component> storage) {
+  public <T extends Component> void addComponentStorage(ComponentStorage<T> storage) {
     if(getComponentStorage(storage.getComponentClass()) == null)
       componentStorages.add(storage);
   }
@@ -247,8 +247,8 @@ public class Scene implements Disposable {
 
   public int createEntity() {
     int entity;
-    if (!freeEntity.isEmpty()) {
-      entity = freeEntity.pop();
+    if (!freeEntities.isEmpty()) {
+      entity = freeEntities.pop();
     } else {
       entity = nextEntity++;
     }
@@ -257,7 +257,7 @@ public class Scene implements Disposable {
     return entity;
   }
 
-  public void setToDelete(int entityId) {
+  public void setEntityToDelete(int entityId) {
     toDeleteEntities.add(entityId);
   }
 
@@ -276,7 +276,7 @@ public class Scene implements Disposable {
     if (!validEntities.get(entityId)) {
       return;
     }
-    freeEntity.add(entityId);
+    freeEntities.add(entityId);
     validEntities.clear(entityId);
     for (ComponentStorage<? extends Component> componentStorage : componentStorages) {
       if (componentStorage.getComponentClass() == PhysicalBodyComponent.class

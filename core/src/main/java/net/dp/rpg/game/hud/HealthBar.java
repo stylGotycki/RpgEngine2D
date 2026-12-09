@@ -6,21 +6,16 @@ import com.badlogic.gdx.scenes.scene2d.utils.Drawable;
 import net.dp.rpg.engine.event.GameEvent;
 import net.dp.rpg.engine.event.GameEventListener;
 import net.dp.rpg.game.UiConfig;
-import net.dp.rpg.game.event.HealthChangeEvent;
+import net.dp.rpg.game.event.PlayerHealthChangeEvent;
 
-public class HealthBar extends ProgressBar implements GameEventListener {
+public class HealthBar extends ProgressBar {
   private final float scale = UiConfig.HEALTH_BAR_SCALE;
   private boolean knobBeforeDisable = false;
+  private int width = 100;
 
-  public HealthBar(float max, Skin skin) {
-    super(0, max, 1, false, skin, "health-bar");
-    getBackgroundDrawable().setMinHeight(8 * scale);
-    getKnobBeforeDrawable().setMinHeight(6 * scale);
-    getBackgroundDrawable().setMinWidth((max + 2) * scale);
-    getKnobBeforeDrawable().setMinWidth(100);
-    setWidth((max + 2) * scale);
-    setStepSize(1);
-    layout();
+  public HealthBar(float max, Skin skin, String style) {
+    super(0, max, 1, false, skin, style);
+    setWidth(width);
   }
 
   public void update(float value) {
@@ -32,12 +27,38 @@ public class HealthBar extends ProgressBar implements GameEventListener {
     this.setValue(value);
   }
 
+  public void setMax(float max) {
+    setRange(0, max);
+  }
+
+  public void setWidth(int width) {
+    this.width = width;
+    getBackgroundDrawable().setMinHeight(8 * scale);
+    getKnobBeforeDrawable().setMinHeight(6 * scale);
+    getBackgroundDrawable().setMinWidth(width+2 * scale);
+    getKnobBeforeDrawable().setMinWidth(width);
+    setWidth(width+2 * scale);
+    setStepSize(getMaxValue()*scale/width);
+    layout();
+  }
+
+
   @Override
   protected Drawable getKnobBeforeDrawable() {
     if (knobBeforeDisable) {
       return null;
     }
     return super.getKnobBeforeDrawable();
+  }
+
+  @Override
+  public float getPrefWidth() {
+    return (width+2) * scale;
+  }
+
+  @Override
+  public float getPrefHeight() {
+    return 8 * scale;
   }
 
   @Override
@@ -49,12 +70,5 @@ public class HealthBar extends ProgressBar implements GameEventListener {
       setStepSize(getMaxValue() / (getWidth() / 8 - 2));
     }
     update(getValue());
-  }
-
-  @Override
-  public void onEvent(GameEvent event) {
-    if (event instanceof HealthChangeEvent change) {
-      update(change.currentHealth);
-    }
   }
 }

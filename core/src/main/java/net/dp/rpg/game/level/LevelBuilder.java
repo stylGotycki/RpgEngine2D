@@ -83,7 +83,6 @@ import net.dp.rpg.game.script.PuzzleScript;
 public class LevelBuilder {
   public static final String SEED_PROPERTY = "rpg.seed";
 
-  private final float playerMaxHealth = 100;
   private final long seed;
   private final PlayerStats stats;
   private final GameSession session;

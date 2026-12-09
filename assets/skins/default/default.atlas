@@ -4,6 +4,13 @@ size: 2048, 2048
 format: RGBA8888
 filter: Linear, Linear
 repeat: none
+bossHealthSkull
+  rotate: false
+  xy: 35, 43
+  size: 7, 7
+  orig: 7, 7
+  offset: 0, 0
+  index: -1
 check-off
   rotate: false
   xy: 35, 52
@@ -43,7 +50,7 @@ default
   index: -1
 default-pane
   rotate: false
-  xy: 35, 47
+  xy: 51, 63
   size: 5, 3
   split: 1, 1, 1, 1
   orig: 5, 3
@@ -51,7 +58,7 @@ default-pane
   index: -1
 default-rect-pad
   rotate: false
-  xy: 35, 47
+  xy: 51, 63
   size: 5, 3
   split: 1, 1, 1, 1
   orig: 5, 3
@@ -59,7 +66,7 @@ default-rect-pad
   index: -1
 default-pane-noborder
   rotate: false
-  xy: 814, 1015
+  xy: 1037, 1092
   size: 1, 1
   split: 0, 0, 0, 0
   orig: 1, 1
@@ -75,7 +82,7 @@ default-rect
   index: -1
 default-rect-down
   rotate: false
-  xy: 531, 900
+  xy: 549, 918
   size: 3, 3
   split: 1, 1, 1, 1
   orig: 3, 3
@@ -125,7 +132,7 @@ default-select
   index: -1
 default-select-selection
   rotate: false
-  xy: 549, 918
+  xy: 565, 934
   size: 3, 3
   split: 1, 1, 1, 1
   orig: 3, 3
@@ -148,7 +155,7 @@ default-slider-knob
   index: -1
 default-splitpane
   rotate: false
-  xy: 51, 63
+  xy: 515, 884
   size: 5, 3
   split: 0, 5, 0, 0
   orig: 5, 3
@@ -156,7 +163,7 @@ default-splitpane
   index: -1
 default-splitpane-vertical
   rotate: false
-  xy: 565, 932
+  xy: 771, 973
   size: 3, 5
   split: 0, 0, 0, 5
   orig: 3, 5
@@ -172,7 +179,7 @@ default-window
   index: -1
 selection
   rotate: false
-  xy: 1023, 1070
+  xy: 1090, 1157
   size: 1, 1
   orig: 1, 1
   offset: 0, 0
@@ -193,7 +200,7 @@ tree-plus
   index: -1
 white
   rotate: false
-  xy: 771, 975
+  xy: 787, 991
   size: 3, 3
   orig: 3, 3
   offset: 0, 0
@@ -233,6 +240,15 @@ activeSkill
   orig: 32, 32
   offset: 0, 0
   index: -1
+boss-health
+  rotate: false
+  xy: 1023, 1068
+  size: 3, 3
+  split: 1, 1, 1, 1
+  pad: 0, 0, 0, 0
+  orig: 3, 3
+  offset: 0, 0
+  index: -1
 button
   rotate: false
   xy: 1057, 1127
@@ -251,7 +267,7 @@ buttonDown
   index: -1
 health
   rotate: false
-  xy: 787, 991
+  xy: 814, 1013
   size: 3, 3
   split: 1, 1, 1, 1
   pad: 0, 0, 0, 0
@@ -260,7 +276,7 @@ health
   index: -1
 health-bar
   rotate: false
-  xy: 515, 882
+  xy: 531, 898
   size: 5, 5
   split: 2, 2, 2, 2
   pad: 1, 1, 1, 1

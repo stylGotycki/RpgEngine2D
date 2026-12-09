@@ -31,7 +31,7 @@ public class SpellScript extends EntityScript {
   @Override
   public void onCollision(int otherEntity, short category, short otherCategory) {
     if (isCategory(otherCategory, ENEMY, WALL, OBSTACLE)) {
-      getScene().setToDelete(getEntity());
+      getScene().setEntityToDelete(getEntity());
     }
   }
 }

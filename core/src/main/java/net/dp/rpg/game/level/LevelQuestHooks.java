@@ -17,7 +17,7 @@ import net.dp.rpg.game.enemy.EnemyRegistry;
 import net.dp.rpg.game.entity.EnemyEntityCreator;
 import net.dp.rpg.game.entity.ItemPickupCreator;
 import net.dp.rpg.game.event.GameMessageEvent;
-import net.dp.rpg.game.event.HealthChangeEvent;
+import net.dp.rpg.game.event.PlayerHealthChangeEvent;
 import net.dp.rpg.game.item.ItemDef;
 import net.dp.rpg.game.item.LootTable;
 import net.dp.rpg.game.item.PlayerStats;
@@ -72,7 +72,7 @@ final class LevelQuestHooks implements QuestHooks {
       case HEAL -> {
         HealthComponent health = scene.getComponentStorage(HealthComponent.class).getByEntity(player);
         health.addHealth(health.maxHealth);
-        Engine.eventBus.publish(HealthChangeEvent.class, e -> e.currentHealth = health.health);
+        Engine.eventBus.publish(PlayerHealthChangeEvent.class, e -> e.currentHealth = health.health);
         yield "full healing";
       }
     };
