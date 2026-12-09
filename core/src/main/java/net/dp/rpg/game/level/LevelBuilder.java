@@ -20,12 +20,7 @@ import java.util.Map;
 import java.util.Random;
 import net.dp.rpg.engine.adaptation.Adaptation;
 import net.dp.rpg.engine.adaptation.AdaptiveSession;
-import net.dp.rpg.engine.component.BoundingComponent;
-import net.dp.rpg.engine.component.CameraComponent;
-import net.dp.rpg.engine.component.FollowComponent;
-import net.dp.rpg.engine.component.HealthComponent;
-import net.dp.rpg.engine.component.ScriptComponent;
-import net.dp.rpg.engine.component.SpriteComponent;
+import net.dp.rpg.engine.component.*;
 import net.dp.rpg.engine.content.ContentSpot;
 import net.dp.rpg.engine.content.ContentTags;
 import net.dp.rpg.engine.core.Engine;
@@ -154,14 +149,38 @@ public class LevelBuilder {
         fixtureDef.filter.categoryBits = FixtureCategory.OBSTACLE;
         position.set(x + fieldSize / 2, y + fieldSize / 2);
         PolygonShape shape = new PolygonShape();
-        shape.setAsBox(fieldSize / 2, fieldSize / 2, position, 0);
+        shape.setAsBox(fieldSize / 2, fieldSize / 2);
         fixtureDef.shape = shape;
         int doorId = scene.createEntity();
         scene.createBodyComponent(doorId, tileBodyDef);
         Fixture doorFixture = scene.createFixture(doorId, fixtureDef);
 
+        Vector2 center = new Vector2(worldX(room, x), worldY(room, y));
+
+        scene.getComponent(doorId, TransformComponent.class).setPosition(center);
+
+        String path = "";
+        switch (door.direction()) {
+          case NORTH -> path = "u";
+          case EAST -> path = "r";
+          case SOUTH -> path = "d";
+          case WEST -> path = "l";
+        }
+        path = "level/door_" + path;
+        Sprite sprite = atlas.createSprite(path);
+        if (sprite == null) {
+          throw new IllegalStateException("No sprite " + path + " in the atlas");
+        }
+
+        sprite.setAlpha(0);
+        sprite.setSize(1,1);
+        sprite.setOriginCenter();
+        sprite.setOriginBasedPosition(center.x, center.y);
+        SpriteComponent spriteComponent = new SpriteComponent(sprite, true);
+        scene.addComponent(doorId, spriteComponent);
+
         DoorScript script = new DoorScript(room, door.direction(), doorFixture, room.doorType(door) == DoorType.LOCKED,
-            new Vector2(worldX(room, x), worldY(room, y)), floor.roomBehind(room, door));
+            new Vector2(worldX(room, x), worldY(room, y)), floor.roomBehind(room, door), atlas);
         scene.addComponent(doorId, new ScriptComponent(script));
         doorManager.addDoor(room.id(), script);
       }

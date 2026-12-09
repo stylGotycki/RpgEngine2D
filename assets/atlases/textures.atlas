@@ -55,14 +55,14 @@ items/balance_breaker
   index: -1
 items/chainmail
   rotate: false
-  xy: 72, 2
+  xy: 108, 14
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/dragon_yawn
   rotate: false
-  xy: 396, 116
+  xy: 432, 116
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
@@ -76,21 +76,21 @@ items/enchanted_blade
   index: -1
 items/greatsword
   rotate: false
-  xy: 84, 14
+  xy: 120, 14
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/knives
   rotate: false
-  xy: 84, 2
+  xy: 120, 2
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/leather_tunic
   rotate: false
-  xy: 408, 116
+  xy: 444, 116
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
@@ -104,14 +104,14 @@ items/magic_robe
   index: -1
 items/plate_armor
   rotate: false
-  xy: 96, 2
+  xy: 132, 2
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/potion_heal_big
   rotate: false
-  xy: 420, 116
+  xy: 456, 116
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
@@ -125,156 +125,184 @@ items/potion_heal_small
   index: -1
 items/potion_invisibility_big
   rotate: false
-  xy: 108, 14
+  xy: 144, 14
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/potion_invisibility_small
   rotate: false
-  xy: 108, 2
+  xy: 144, 2
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/potion_speed_big
   rotate: false
-  xy: 432, 116
+  xy: 468, 116
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/potion_speed_small
   rotate: false
-  xy: 120, 14
+  xy: 390, 98
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/potion_strength_big
   rotate: false
-  xy: 120, 2
+  xy: 156, 14
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/potion_strength_small
   rotate: false
-  xy: 444, 116
+  xy: 156, 2
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/potion_wisdom_big
   rotate: false
-  xy: 132, 14
+  xy: 480, 116
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/potion_wisdom_small
   rotate: false
-  xy: 132, 2
+  xy: 402, 98
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/quest_herb
   rotate: false
-  xy: 468, 116
+  xy: 414, 98
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/quest_letter
   rotate: false
-  xy: 156, 14
+  xy: 180, 14
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/quest_ore
   rotate: false
-  xy: 156, 2
+  xy: 180, 2
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/quest_relic
   rotate: false
-  xy: 480, 116
+  xy: 192, 14
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/ring_knowledge
   rotate: false
-  xy: 168, 14
+  xy: 192, 2
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/ring_might
   rotate: false
-  xy: 168, 2
+  xy: 204, 14
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/ring_thief
   rotate: false
-  xy: 492, 116
+  xy: 204, 2
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/royal_lance
   rotate: false
-  xy: 180, 14
+  xy: 216, 14
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/silent_trousers
   rotate: false
-  xy: 192, 14
+  xy: 228, 14
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/staff
   rotate: false
-  xy: 192, 2
+  xy: 228, 2
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/sword
   rotate: false
-  xy: 204, 2
+  xy: 240, 2
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/vault_key
   rotate: false
-  xy: 242, 2
+  xy: 252, 2
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/wand
   rotate: false
-  xy: 216, 2
+  xy: 264, 14
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 items/weightless_sabre
   rotate: false
-  xy: 228, 14
+  xy: 264, 2
   size: 10, 10
   orig: 10, 10
+  offset: 0, 0
+  index: -1
+level/door_d
+  rotate: false
+  xy: 342, 110
+  size: 16, 16
+  orig: 16, 16
+  offset: 0, 0
+  index: -1
+level/door_l
+  rotate: false
+  xy: 36, 8
+  size: 16, 16
+  orig: 16, 16
+  offset: 0, 0
+  index: -1
+level/door_r
+  rotate: false
+  xy: 308, 58
+  size: 16, 16
+  orig: 16, 16
+  offset: 0, 0
+  index: -1
+level/door_u
+  rotate: false
+  xy: 360, 110
+  size: 16, 16
+  orig: 16, 16
   offset: 0, 0
   index: -1
 level/hatch
@@ -300,21 +328,21 @@ miniboss/walk
   index: 2
 minimap/boss
   rotate: false
-  xy: 72, 14
+  xy: 308, 28
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 minimap/collectible
   rotate: false
-  xy: 308, 28
+  xy: 108, 2
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 minimap/miniboss
   rotate: false
-  xy: 96, 14
+  xy: 132, 14
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
@@ -328,42 +356,42 @@ minimap/pixel
   index: -1
 minimap/power_field
   rotate: false
-  xy: 456, 116
+  xy: 168, 14
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 minimap/puzzle
   rotate: false
-  xy: 144, 14
+  xy: 168, 2
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 minimap/quest
   rotate: false
-  xy: 144, 2
+  xy: 492, 116
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 minimap/shop
   rotate: false
-  xy: 180, 2
+  xy: 216, 2
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 minimap/start
   rotate: false
-  xy: 204, 14
+  xy: 240, 14
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
   index: -1
 minimap/vault
   rotate: false
-  xy: 216, 14
+  xy: 252, 14
   size: 10, 10
   orig: 10, 10
   offset: 0, 0
@@ -517,49 +545,49 @@ puzzle/crystal
   index: -1
 puzzle/pipe_corner
   rotate: false
-  xy: 342, 110
+  xy: 54, 8
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 puzzle/pipe_straight
   rotate: false
-  xy: 36, 8
+  xy: 308, 40
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 puzzle/plate_off
   rotate: false
-  xy: 308, 58
+  xy: 378, 110
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 puzzle/plate_on
   rotate: false
-  xy: 360, 110
+  xy: 72, 8
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 puzzle/plate_reset
   rotate: false
-  xy: 54, 8
+  xy: 396, 110
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 puzzle/plate_rune
   rotate: false
-  xy: 308, 40
+  xy: 90, 8
   size: 16, 16
   orig: 16, 16
   offset: 0, 0
   index: -1
 puzzle/plate_start
   rotate: false
-  xy: 378, 110
+  xy: 414, 110
   size: 16, 16
   orig: 16, 16
   offset: 0, 0

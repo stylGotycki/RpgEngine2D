@@ -1,9 +1,13 @@
 package net.dp.rpg.game.script;
 
+import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.physics.box2d.Fixture;
 import lombok.Getter;
 import lombok.Setter;
+import net.dp.rpg.engine.component.SpriteComponent;
+import net.dp.rpg.engine.component.TransformComponent;
 import net.dp.rpg.engine.core.EntityScript;
 import net.dp.rpg.engine.tile.room.Direction;
 import net.dp.rpg.game.level.TileRoom;
@@ -33,14 +37,17 @@ public class DoorScript extends EntityScript {
   @Setter
   private DoorScript twin;
 
+  private TextureAtlas atlas;
+
   public DoorScript(TileRoom room, Direction roomEdge, Fixture fixture, boolean locked, Vector2 center,
-      TileRoom behind) {
+      TileRoom behind, TextureAtlas atlas) {
     this.room = room;
     this.behind = behind;
     this.center = new Vector2(center);
     this.roomEdge = roomEdge;
     this.fixture = fixture;
     this.locked = locked;
+    this.atlas = atlas;
   }
 
   @Override
@@ -51,6 +58,7 @@ public class DoorScript extends EntityScript {
     if (locked || sealed) {
       return false;
     }
+    getComponent(SpriteComponent.class).sprite.setAlpha(0);
     closed = false;
     fixture.setSensor(true);
     return true;
@@ -73,6 +81,7 @@ public class DoorScript extends EntityScript {
   }
 
   public void close() {
+    getComponent(SpriteComponent.class).sprite.setAlpha(1);
     closed = true;
     fixture.setSensor(false);
   }
