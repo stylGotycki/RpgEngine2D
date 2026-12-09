@@ -166,6 +166,7 @@ public class TileConverter {
       fixtureDef.shape = shape;
       return fixtureDef;
     }
+    shape.dispose();
     return null;
   }
 
