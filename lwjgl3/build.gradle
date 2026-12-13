@@ -240,3 +240,30 @@ tasks.register('runFloorInteriorDemo', JavaExec) {
     jvmArgs += "--enable-native-access=ALL-UNNAMED"
     if (os.contains('mac')) jvmArgs += "-XstartOnFirstThread"
 }
+
+tasks.register('runAdaptationDemo', JavaExec) {
+    group = 'application'
+    description = 'Compares floors generated for a chosen player profile with floors for the neutral profile'
+    mainClass = 'net.dp.rpg.demo.adaptation.AdaptationDemoLauncher'
+    classpath = sourceSets.main.runtimeClasspath
+    workingDir = rootProject.file('assets').path
+    jvmArgs += "--enable-native-access=ALL-UNNAMED"
+    if (os.contains('mac')) jvmArgs += "-XstartOnFirstThread"
+}
+
+// Measurement tools from net.dp.rpg.tools.measure. They run without a window and write CSV files into measurements/.
+// Options go in one property, e.g.: gradlew lwjgl3:measureTiming -PmeasureArgs="--seeds=500 --floors=1-4"
+[measureParameters: 'ParameterSweep', measureMaps: 'MapSweep', measureTiming: 'TimingSweep'].each { taskName, toolClass ->
+    tasks.register(taskName, JavaExec) {
+        group = 'measurement'
+        description = "Runs net.dp.rpg.tools.measure.${toolClass}; options are passed with -PmeasureArgs=\"--name=value ...\""
+        mainClass = "net.dp.rpg.tools.measure.${toolClass}"
+        classpath = sourceSets.main.runtimeClasspath
+        workingDir = rootProject.file('assets').path
+        systemProperty 'rpg.measure.out', rootProject.file('measurements').path
+        jvmArgs += "--enable-native-access=ALL-UNNAMED"
+        if (project.hasProperty('measureArgs')) {
+            args project.property('measureArgs').toString().trim().split('\\s+')
+        }
+    }
+}
